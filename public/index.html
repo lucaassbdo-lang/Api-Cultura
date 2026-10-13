@@ -945,6 +945,114 @@ html[data-skin="terminal"] .sombtn{border-radius:0}
 .realm>*{min-width:0}
 @media (max-width:860px){.searchbtn span{display:none}.searchbtn{padding:9px}.brand b{font-size:16px;white-space:nowrap}.top .wrap{gap:8px 8px}}
 .realm>div{grid-template-columns:minmax(0,1fr)}.display,.sh-name{min-width:0;max-width:100%}
+/* reinos */
+#reinosBox{display:grid;gap:18px}
+.rtop{justify-content:flex-start}
+.realm .brasao{width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--lc) 50%,transparent))}
+.brasao.mini{width:44px;height:44px;object-fit:contain}
+.rbtns{margin-top:4px}.rbtns .btn{padding:6px 12px;font-size:13px}
+.rmeta{display:grid;gap:8px;margin-top:6px;font-size:14px;color:var(--muted)}
+.rmeta b{color:var(--fg);font-weight:600;margin-right:8px}
+.rmeta .chips{display:inline-flex}.rmeta .chip{padding:4px 10px;font-size:12.5px;margin-right:4px}
+.rform{display:grid;gap:14px;border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.rform .chip{font-size:13px;padding:6px 12px}
+.field label.btn{font:600 14px/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--fg)}
+.rtipo{padding:2px 7px;border-radius:999px;border:1px solid currentColor;margin-right:2px}
+
+/* ===================== QoL ===================== */
+/* customização do site */
+html[data-fs="p"] body{zoom:.92}
+html[data-fs="g"] body{zoom:1.1}
+html[data-anim="leve"] *,html[data-anim="leve"] *::before,html[data-anim="leve"] *::after{animation-duration:.18s!important;animation-iteration-count:1!important;transition-duration:.12s!important}
+html[data-anim="leve"] .hero .emblem,html[data-anim="leve"] body::after{animation:none!important}
+html[data-anim="off"] *,html[data-anim="off"] *::before,html[data-anim="off"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.sp-sw{padding:2px 8px 6px;gap:6px}.sp-sw button{width:26px;height:26px}
+.swdef{background:var(--bg3)!important;color:var(--fg);font-size:14px;display:grid;place-items:center}
+.sp-seg{margin:2px 8px 8px;display:flex}.sp-seg button{flex:1;padding:6px 8px;font-size:13px}
+.skinpop{max-height:calc(100vh - 90px);overflow:auto}
+
+/* molduras */
+.fpic,.sh-port{transition:clip-path .3s,border-radius .3s,box-shadow .3s}
+.mold-redonda :is(.fpic,.sh-port),:is(.fpic,.sh-port).mold-redonda,.mold-redonda.fpic{border-radius:50%!important}
+.mold-hexagono :is(.fpic,.sh-port),.mold-hexagono.fpic{clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);border-radius:0!important}
+.mold-carta :is(.fpic,.sh-port),.mold-carta.fpic{border-radius:10px!important;outline:2px solid color-mix(in srgb,var(--acc) 70%,#fff);outline-offset:-8px}
+.mold-polaroid :is(.fpic,.sh-port),.mold-polaroid.fpic{border-radius:3px!important;border:8px solid #f6f1e6!important;border-bottom-width:26px!important;transform:rotate(-1.5deg)}
+.mold-glow :is(.fpic,.sh-port),.mold-glow.fpic{box-shadow:0 0 0 2px var(--acc),0 0 28px -6px var(--acc)}
+.mold-hexagono.mold-glow :is(.fpic,.sh-port),.mold-hexagono.mold-glow.fpic{box-shadow:none;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--acc) 70%,transparent))}
+.moldgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+.moldopt{display:grid;gap:8px;justify-items:center;padding:12px 8px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;font:inherit;transition:border-color .2s}
+.moldopt .fpic{width:72px;height:72px;border-radius:12px;overflow:hidden;display:block}
+.moldopt small{font-size:12.5px;color:var(--muted)}
+.moldopt[aria-pressed="true"]{border-color:var(--aether);box-shadow:0 0 0 2px var(--aether)}
+.moldopt:hover{border-color:var(--aether)}
+
+/* fundo da ficha */
+.sheet.has-bg{position:relative;isolation:isolate}
+.sheet.has-bg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--sbg) center 30%/min(900px,90vw) auto no-repeat;opacity:.09;filter:blur(1px) saturate(.8);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+html[data-skin="dossie"] .sheet.has-bg::before{opacity:.12;filter:sepia(.6)}
+html[data-skin="terminal"] .sheet.has-bg::before{filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(3);opacity:.1}
+
+/* mesa */
+.mesagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:12px}
+.mbox{display:grid;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0000002e}
+.mbox .ctl input{width:110px;font-size:20px}
+.dmgrow{display:flex;gap:6px;flex-wrap:wrap}
+.dmgrow input{width:90px;flex:none;font:500 15px var(--mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+.dmgrow .btn{padding:7px 12px;font-size:13px}
+.bar .track i.low{background:linear-gradient(90deg,#7a0d1c,#ff3348)!important;box-shadow:0 0 10px #ff3348!important;animation:lowhp .7s steps(2) infinite}
+.sh-head.hurt{animation:hurt .4s}
+@keyframes hurt{20%{transform:translateX(-6px);box-shadow:inset 0 0 60px #ff334866}50%{transform:translateX(5px)}80%{transform:translateX(-2px)}}
+.sh-mesa textarea{min-height:90px}
+
+/* histórico */
+.histl{list-style:none;margin:0;padding:0;display:grid}
+.histl li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.histl time{font:500 11.5px/1.6 var(--mono);color:var(--muted)}
+
+/* lista de fichas */
+.fbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.fbar .ffq{flex:1 1 220px;font:500 15px var(--body);color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:10px 16px}
+.fbar select{flex:0 1 auto;width:auto;border-radius:999px;padding:9px 12px;font-size:14px}
+.fjog{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.kbdhint kbd,.ctrl-tips kbd{font:500 11px var(--mono);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+@media (hover:none){.kbdhint{display:none}}
+
+/* card modal */
+.cardbox{width:min(900px,100%);padding:16px;gap:12px}
+.cardbox img{width:100%;height:auto;border-radius:12px;display:block}
+
+/* dados */
+.dicewrap{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:35}
+.dicefab{width:50px;height:50px;border-radius:50%;border:1px solid color-mix(in srgb,var(--aether) 50%,transparent);background:var(--bg2);font-size:24px;cursor:pointer;box-shadow:0 0 22px -8px var(--aether);transition:transform .25s}
+.dicefab:hover{transform:rotate(-15deg) scale(1.06)}
+.dicepop{position:absolute;left:0;bottom:62px;width:min(320px,calc(100vw - 32px));display:grid;gap:10px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--bg2);box-shadow:0 24px 60px #000b;animation:popIn .2s ease}
+.dp-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dp-h small{font-size:12px}
+.dp-ctl{display:flex;gap:10px}.dp-ctl label{display:flex;align-items:center;gap:6px;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.dp-ctl input{width:64px;font:500 15px var(--mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px}
+.dp-dice{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dp-dice button{padding:10px 0;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:700 15px var(--mono);cursor:pointer;transition:all .15s}
+.dp-dice button:hover{border-color:var(--aether);color:var(--aether)}
+.dp-dice button:active{transform:scale(.92)}
+.dp-dice button[data-dado="20"]{grid-column:span 2;border-color:color-mix(in srgb,var(--aether) 50%,var(--line))}
+.dp-out{display:grid;gap:4px;max-height:200px;overflow:auto}
+.dl{display:flex;gap:10px;align-items:baseline;padding:6px 8px;border-radius:8px}
+.dl b{font:900 22px var(--serif);min-width:2.2ch;text-align:right}
+.dl span{font:500 12px var(--mono);color:var(--muted)}
+.dl.novo{background:color-mix(in srgb,var(--aether) 10%,transparent);animation:popIn .3s ease}
+.dl.novo b{font-size:30px;color:var(--aether);text-shadow:0 0 12px var(--aether)}
+.dl.nat b{color:var(--brass)!important;text-shadow:0 0 14px var(--brass)!important}
+.dl.um b{color:var(--oxide)!important;text-shadow:none!important}
+html[data-skin="terminal"] :is(.dicefab,.dicepop,.dp-dice button,.dp-ctl input,.mbox,.fbar .ffq,.fbar select,.moldopt){border-radius:0}
+html[data-skin="menu"] :is(.dicepop,.mbox,.moldopt){background:linear-gradient(180deg,#1d2b86,#0a1142)!important;border:2px solid #dfe4fb!important;border-radius:8px}
+html[data-skin="dossie"] :is(.dicepop,.mbox,.moldopt){background:#f7f0dc!important;border-color:#b9a77f!important}
+@media (max-width:860px){.dicewrap{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@media print{.dicewrap,.sh-mesa .dmgrow{display:none!important}}
+body:has(.wz-foot) .dicewrap{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.rolls{font-size:14px;min-height:1.4em}.rolls s{opacity:.6}
+.lvlrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lvln{font:900 30px/1 var(--serif);min-width:2ch;color:var(--acc)}
+.lvlrow .btn{padding:7px 12px;font-size:13px}
+.lvlrow .btn.armed{background:var(--aether);color:var(--bg);border-color:var(--aether)}
 
 </style>
 
@@ -1224,7 +1332,7 @@ function vMundo(){
   <section class="sechead"><h1 class="display" style="font-size:clamp(44px,11vw,120px)">O mundo</h1>
     <p class="lead">${RACAS_INTRO[0]}</p></section>
   <div class="doc">
-    <nav class="toc" aria-label="Nesta página"><a href="#mundo.classificacao">A classificação</a><a href="#mundo.ouro">Linhagens de Ouro</a><a href="#mundo.infimos">Ínfimos</a><a href="#mundo.fontes">Fontes de poder</a><a href="#mundo.reinos">Reinos</a></nav>
+    <nav class="toc" aria-label="Nesta página"><a href="#mundo.classificacao">A classificação</a><a href="#mundo.ouro">Linhagens de Ouro</a><a href="#mundo.infimos">Ínfimos</a><a href="#mundo.fontes">Fontes de poder</a><a href="#mundo.reinos">Reinos e cidades</a></nav>
     <div class="body">
       <section id="classificacao"><div class="sechead"><h2 class="sec">A classificação</h2></div><div class="prose"><p>${RACAS_INTRO[1]}</p></div></section>
       <section id="ouro" class="ouro"><div class="sechead"><h2 class="sec">${LIN.ouro.nome}</h2></div><div class="prose">${LIN.ouro.texto.map(t=>`<p>${t}</p>`).join("")}</div>
@@ -1233,10 +1341,8 @@ function vMundo(){
         <div class="chips">${RACAS.filter(r=>r.lin==="infimo").map(r=>`<a class="chip" href="#raca-${r.id}">${r.nome}</a>`).join("")}</div></section>
       <section id="fontes"><div class="sechead"><h2 class="sec">Fontes de poder</h2><p class="muted" style="max-width:60ch">Como cada energia aparece nas raças e classes. Quem não tem a afinidade natural precisa de um catalisador.</p></div>
         <div class="glist">${FONTES.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join("")}</div></section>
-      <section id="reinos"><div class="sechead"><h2 class="sec">Reinos</h2><p class="muted" style="max-width:60ch">Cada jogador cria uma nação para o mundo: lore, relações e figuras importantes. A moeda corrente entre todos eles é o Zenix.</p></div>
-        <div class="realm infimo"><div style="display:grid;gap:10px;align-content:start"><span class="eyebrow" style="color:var(--lc)">Reino dos Maliss · por Lucas</span><h3 class="display">Rosiemary</h3><span class="muted">O Antigo Reino Ascendido</span></div>
-          <div class="prose"><p>Reino ascendido fundado há milhares de anos por uma revolta dos ínfimos contra a linhagem de ouro, liderada por Frederic Van Seri Louivert, um Maliss. Caiu numa guerra civil quando o meio-irmão Guilhermus Judaah traiu Frederic, ao lado de Bituart Floyd e das linhagens de ouro, que hoje chamam aquele tempo de Era Sombria.</p><p>A Rosiemary original não existe mais, e pouca gente no mundo sabe dela.</p></div></div>
-        <p class="note">Os reinos dos outros jogadores entram aqui conforme forem criados.</p></section>
+      <section id="reinos"><div class="sechead"><h2 class="sec">Reinos e cidades</h2><p class="muted" style="max-width:60ch">Cada jogador cria um lugar pro mundo (reino, cidade ou vilarejo) com lore, relações e figuras importantes. A moeda corrente entre todos eles é o Zenix.</p></div>
+        <div id="reinosBox">${reinosHTML()}</div></section>
     </div>
   </div>`;
 }
@@ -1534,7 +1640,7 @@ function vNada(){return `<section class="sechead"><span class="eyebrow">Página 
 
 /* =================== ESTILOS =================== */
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const reduce=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+const reduce=()=>matchMedia("(prefers-reduced-motion:reduce)").matches||document.documentElement.dataset.anim==="off";
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 const SKINS=[
  {id:"api",nome:"API//CULTURA",desc:"Preto, estrelas e brilho azul-gelo do server."},
@@ -1549,7 +1655,7 @@ function skinFor(v){const f=v&&v.startsWith("ficha-")?FID(v.slice(6)):null;apply
 function paintSkinPop(){
   const p=$("#skinpop"); if(!p)return; const cur=document.documentElement.dataset.skin;
   const f=curF(), own=f&&f.skin;
-  p.innerHTML=`<span class="sp-h">Estilo do site</span>${SKINS.map(s=>`<button type="button" class="skopt" role="menuitemradio" aria-checked="${SKIN===s.id}" data-skin-pick="${s.id}"><span class="pv pv-${s.id}"></span><b>${s.nome}</b><small>${s.desc}</small></button>`).join("")}<span class="sp-h">Sons do site</span><div class="somrow"><label class="chk"><input type="checkbox" id="somOn" ${UIS.on?"checked":""}> Ligados</label><input type="range" id="somVol" min="0" max="1" step=".05" value="${UIS.vol}" aria-label="Volume" ${UIS.on?"":"disabled"}></div>${own?`<span class="sp-h">Esta ficha usa ${esc(SKINS.find(s=>s.id===own).nome)}. Mude no passo Estilo.</span>`:""}`;
+  p.innerHTML=`<span class="sp-h">Estilo do site</span>${SKINS.map(s=>`<button type="button" class="skopt" role="menuitemradio" aria-checked="${SKIN===s.id}" data-skin-pick="${s.id}"><span class="pv pv-${s.id}"></span><b>${s.nome}</b><small>${s.desc}</small></button>`).join("")}${uiCustomHTML()}<span class="sp-h">Sons do site</span><div class="somrow"><label class="chk"><input type="checkbox" id="somOn" ${UIS.on?"checked":""}> Ligados</label><input type="range" id="somVol" min="0" max="1" step=".05" value="${UIS.vol}" aria-label="Volume" ${UIS.on?"":"disabled"}></div>${own?`<span class="sp-h">Esta ficha usa ${esc(SKINS.find(s=>s.id===own).nome)}. Mude no passo Estilo.</span>`:""}`;
 }
 $("#openSkin").onclick=e=>{e.stopPropagation();const p=$("#skinpop"),open=p.hidden;p.hidden=!open;$("#openSkin").setAttribute("aria-expanded",open);if(open){paintSkinPop();const b=p.querySelector('[aria-checked="true"]');b&&b.focus()}};
 document.addEventListener("click",e=>{const p=$("#skinpop");if(!p.hidden&&!e.target.closest(".skinwrap")){p.hidden=true;$("#openSkin").setAttribute("aria-expanded","false")}});
@@ -1565,11 +1671,11 @@ const FID=id=>FICHAS.find(f=>f.id===id);
 const newId=()=>Math.random().toString(36).slice(2,9);
 const nomeF=f=>[f.nome,f.sobrenome].join(" ").trim()||"Sem nome";
 function curF(){const h=(location.hash||"").slice(1).split(".")[0];return h.startsWith("ficha-")?FID(h.slice(6)):null}
-function novaFicha(){return {id:newId(),criada:Date.now(),step:0,nome:"",sobrenome:"",alcunha:"",jogador:"",idade:"",peso:"",altura:"",foto:"",raca:"",vari:0,classe:"",nivel:1,rolou:false,vit:0,a:{for:0,con:0,agi:0,pod:0,int:0,sor:0,car:0},unica:{nome:"",tipo:"passiva",nivel:1,efeito:""},arma:{nome:"",desc:""},aparencia:"",personalidade:"",historia:"",objetivo:"",inventario:"",skin:"",cor:"#8fdcff",retrato:"classe"}}
-function fixF(f){const b=novaFicha();const o=Object.assign(b,f||{});o.a=Object.assign(b.a,(f||{}).a||{});o.unica=Object.assign(novaFicha().unica,(f||{}).unica||{});o.arma=Object.assign(novaFicha().arma,(f||{}).arma||{});return o}
+function novaFicha(){return {id:newId(),criada:Date.now(),step:0,nome:"",sobrenome:"",alcunha:"",jogador:"",idade:"",peso:"",altura:"",foto:"",raca:"",vari:0,classe:"",nivel:1,rolou:false,vit:0,a:{for:0,con:0,agi:0,pod:0,int:0,sor:0,car:0},unica:{nome:"",tipo:"passiva",nivel:1,efeito:""},arma:{nome:"",desc:""},aparencia:"",personalidade:"",historia:"",objetivo:"",origem:"",inventario:"",skin:"",cor:"#8fdcff",retrato:"classe",moldura:"quadrada",brilho:true,fundo:"nenhum",mesa:{hp:null,zenix:0,notas:""},hist:[]}}
+function fixF(f){const b=novaFicha();const o=Object.assign(b,f||{});o.a=Object.assign(b.a,(f||{}).a||{});o.unica=Object.assign(novaFicha().unica,(f||{}).unica||{});o.arma=Object.assign(novaFicha().arma,(f||{}).arma||{});o.mesa=Object.assign(novaFicha().mesa,(f||{}).mesa||{});if(!Array.isArray(o.hist))o.hist=[];return o}
 FICHAS=FICHAS.map(fixF);
 let sT=null;
-function saveNow(){const ok=LS.set("comp:fichas",FICHAS);const s=$("#saveSt");if(s)s.textContent=ok?"Salvo neste navegador":"Não salvou aqui. Use Baixar .json";if(typeof syncKick==="function")syncKick();return ok}
+function saveNow(){const ok=LS.set("comp:fichas",FICHAS);const s=$("#saveSt");if(s)s.textContent=ok?"Salvo neste navegador":"Não salvou aqui. Use Baixar .json";if(typeof syncKick==="function")syncKick();if(typeof qolTrack==="function")qolTrack();return ok}
 function queueSave(){const s=$("#saveSt");if(s)s.textContent="Salvando…";clearTimeout(sT);sT=setTimeout(saveNow,400)}
 const getP=(o,p)=>p.split(".").reduce((a,k)=>a==null?a:a[k],o);
 function setP(o,p,v){const ks=p.split("."),l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v}
@@ -1584,7 +1690,7 @@ function stepOk(f,k){
   if(k==="classe")return !!CID(f.classe);
   if(k==="status"){const x=calcF(f);return !!x&&x.o.gasto===x.o.pool}
   if(k==="unica")return !!f.unica.nome.trim()&&!!f.unica.efeito.trim();
-  if(k==="lore")return !!(f.historia.trim()||f.aparencia.trim());
+  if(k==="lore")return !!((f.historia||"").trim()||(f.aparencia||"").trim());
   if(k==="estilo")return !!f.estiloVisto;
   return false;
 }
@@ -1634,13 +1740,18 @@ function vFichas(){
     <p class="lead">Monte o personagem passo a passo: raça, d20 de nível, classe, status e habilidade única, com todas as contas feitas pelo sistema. Cada ficha pode ter o próprio estilo de menu.</p></section>
   <section>
     ${CLOUD?cloudBox():""}
-    <div class="fgrid">
-      <button type="button" class="fcard novo" data-act="nova"><span class="plus">+</span><b>Nova ficha</b><small>Começa pela identidade</small></button>
-      ${FICHAS.map((f,i)=>{const r=RID(f.raca),c=CID(f.classe);return `<a class="fcard" style="--i:${i+1};--acc:${esc(f.cor)}" href="#ficha-${f.id}"><span class="fpic">${retrato(f)}</span><b>${esc(nomeF(f))}</b><small>${[r?(r.vars?r.vars[f.vari||0].nome:r.sing):"Sem raça",c?c.nome:"sem classe","Nv "+(f.nivel||1)].join(" · ")}</small>${CLOUD&&SY.held&&SY.held.includes(f.id)?`<span class="soaqui">Só neste navegador</span>`:""}<span class="fprog" title="${Math.round(prog(f)*100)}% pronta"><i style="width:${Math.round(prog(f)*100)}%"></i></span></a>`}).join("")}
-    </div>
-    <div class="btns"><label class="btn">Importar .json<input type="file" accept=".json,application/json" id="impF"></label>${FICHAS.length?`<button class="btn" type="button" data-act="baixartodas" data-dl>Baixar todas (.json)</button>`:""}</div>
+    ${filtroBar()}
+    <div class="fgrid" id="fgrid">${fichaCards()}</div>
+    <div class="btns"><label class="btn">Importar ficha (.json ou .html)<input type="file" accept=".json,.html,.htm,application/json,text/html" id="impF" multiple></label>${FICHAS.length?`<button class="btn" type="button" data-act="baixartodas" data-dl>Baixar todas (.json)</button>`:""}</div>
     ${CLOUD?"":cloudBox()}
+    <p class="note kbdhint">Atalho: <kbd>N</kbd> cria uma ficha nova.</p>
   </section>`;
+}
+function fichaCards(){
+  const L=fichasFiltradas();
+  return `<button type="button" class="fcard novo" data-act="nova"><span class="plus">+</span><b>Nova ficha</b><small>Começa pela identidade</small></button>
+      ${L.map((f,i)=>{const r=RID(f.raca),c=CID(f.classe);return `<a class="fcard ${moldCls(f)}" style="--i:${i+1};--acc:${esc(f.cor)}" href="#ficha-${f.id}"><span class="fpic">${retrato(f)}</span><b>${esc(nomeF(f))}</b><small>${[r?(r.vars?r.vars[f.vari||0].nome:r.sing):"Sem raça",c?c.nome:"sem classe","Nv "+(f.nivel||1)].join(" · ")}${f.jogador?`<br><span class="fjog">${esc(f.jogador)}</span>`:""}</small>${CLOUD&&SY.held&&SY.held.includes(f.id)?`<span class="soaqui">Só neste navegador</span>`:""}<span class="fprog" title="${Math.round(prog(f)*100)}% pronta"><i style="width:${Math.round(prog(f)*100)}%"></i></span></a>`}).join("")}
+      ${FICHAS.length&&!L.length?`<p class="muted" style="align-self:center">Nenhuma ficha com esse filtro.</p>`:""}`;
 }
 
 let stepDir="";
@@ -1668,7 +1779,7 @@ function precisa(f,o){const falta=[];if(!RID(f.raca))falta.push(["1","raça"]);i
 
 function fotoBox(f){
   const fit=(f.fit||(f.foto&&f.cortar!==false?"inteira":"cobrir"));
-  return `<div class="fotobox"><span class="fpic big" id="fotoPrev" style="--acc:${esc(f.cor)}">${retrato(f)}</span>
+  return `<div class="fotobox"><span class="fpic big ${moldCls(f)}" id="fotoPrev" style="--acc:${esc(f.cor)}">${retrato(f)}</span>
   <div class="fotoctl"><span class="lbl">Retrato</span>
     <div class="btns"><label class="btn">${f.foto?"Trocar imagem":"Enviar imagem"}<input type="file" accept="image/*" id="fotoIn"></label>${f.foto?`<button class="btn" type="button" data-act="tirarfoto">Remover</button>`:""}</div>
     ${f.foto?`<label class="chk"><input type="checkbox" id="cutChk" ${f.cortar!==false?"checked":""}> Tirar o fundo automaticamente</label>
@@ -1694,10 +1805,10 @@ raca:f=>{const r=RID(f.raca);return `<div class="wz-card"><span class="eyebrow">
     ${traits(r.tracos.concat(r.vars?r.vars[f.vari||0].tracos:[]))}
     <div class="abil">${abItem("passiva",(r.vars?r.vars[f.vari||0].racial:r.racial).nome,null,(r.vars?r.vars[f.vari||0].racial:r.racial).texto,null,"racial")}${(r.contras||[]).map(t=>`<div class="ab-i contra"><div class="tg"><span class="tag contra">!! Desvantagem</span></div><div class="bd"><p>${t}</p></div></div>`).join("")}</div></div></div></div>`:""}`},
 
-nivel:f=>`<div class="wz-card center"><span class="eyebrow">Passo 3</span><h2 class="sec">Nível inicial</h2><p class="muted">Gire um d20. O resultado é o seu nível. Na mesa, vale a rolagem que o mestre aceitar.</p>
+nivel:f=>`<div class="wz-card center"><span class="eyebrow">Passo 3</span><h2 class="sec">Nível inicial</h2><p class="muted">Gire um d20: o resultado é o seu nível inicial. São só <b>2 rolagens</b>, e a segunda substitui a primeira.</p>
   <div class="d20 ${f.rolou&&f.nivel===20?"nat20":""}" id="d20"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--aether)" stop-opacity=".55"/><stop offset="1" stop-color="var(--bg3)" stop-opacity=".95"/></linearGradient></defs><polygon points="50,3 93,27 93,73 50,97 7,73 7,27" fill="url(#dg)" stroke="var(--aether)" stroke-width="1.5"/><polygon points="50,22 76,66 24,66" fill="none" stroke="var(--aether)" stroke-opacity=".7" stroke-width="1.2"/><path d="M50 3 50 22M93 27 76 66M7 27 24 66M50 97 76 66M50 97 24 66M93 73 76 66M7 73 24 66M93 27 50 22M7 27 50 22" stroke="var(--aether)" stroke-opacity=".35" stroke-width="1"/></svg><span class="num" id="d20n">${f.rolou||f.nivel>1?f.nivel:"?"}</span></div>
-  <div class="btns" style="justify-content:center"><button class="btn pri big" type="button" data-act="rolar">${f.rolou?"Rolar de novo":"Rolar d20"}</button></div>
-  <div class="field" style="width:200px"><label for="f-nivel">Ou digite o nível</label><input type="number" min="1" max="999" id="f-nivel" data-fx="nivel" data-num value="${f.nivel}"></div>
+  <div class="btns" style="justify-content:center">${rolagensRest(f)>0?`<button class="btn pri big" type="button" data-act="rolar">${rolagensUsadas(f)?"Rolar de novo":"Rolar d20"}</button>`:`<button class="btn big" type="button" disabled>Rolagens usadas</button>`}</div>
+  <div class="rolls" id="rollsTxt" aria-live="polite">${rollsTxt(f)}</div>
   <p id="critMsg">${f.rolou&&f.nivel===20?`<span class="crit">20 natural!</span>`:""}</p></div>`,
 
 classe:f=>{const c=CID(f.classe);return `<div class="wz-card"><span class="eyebrow">Passo 4</span><h2 class="sec">Escolha a classe</h2><p class="muted">Combate em vermelho, Magia em azul, Perícia em dourado.</p>
@@ -1729,13 +1840,18 @@ unica:f=>{const c=CID(f.classe);return `<div class="wz-card"><span class="eyebro
     <div class="fields f3">${fld(f,"arma.nome","Nome da arma","Ex.: Raiz & Copa")}</div>${fld(f,"arma.desc","Descrição","Material, forma, origem.","ta")}</div>`:""}`},
 
 lore:f=>`<div class="wz-card"><span class="eyebrow">Passo 7</span><h2 class="sec">História</h2><p class="muted">Escreve do teu jeito. Dá pra deixar curto e completar depois.</p>
-  ${fld(f,"aparencia","Aparência","Como ele parece, roupa, marcas.","ta")}${fld(f,"personalidade","Personalidade","Jeito, manias, medos.","ta")}${fld(f,"historia","História","De onde veio e o que aconteceu.","ta")}${fld(f,"objetivo","Objetivo","O que ele quer.","ta")}${fld(f,"inventario","Inventário","Um item por linha.","ta")}</div>`,
+  ${fld(f,"aparencia","Aparência","Como ele parece, roupa, marcas.","ta")}${fld(f,"personalidade","Personalidade","Jeito, manias, medos.","ta")}${fld(f,"historia","História","De onde veio e o que aconteceu.","ta")}${fld(f,"objetivo","Objetivo","O que ele quer.","ta")}${fld(f,"origem","Origem","Reino, cidade, povo ou facção de onde ele vem.","ta")}${fld(f,"inventario","Inventário","Um item por linha.","ta")}</div>`,
 
 estilo:f=>`<div class="wz-card"><span class="eyebrow">Passo 8</span><h2 class="sec">Estilo da ficha</h2><p class="muted">O tipo de menu que aparece quando essa ficha tá aberta. Clica pra ver na hora.</p>
   <div class="skgrid"><button type="button" class="skcard" data-fskin="" aria-pressed="${!f.skin}"><span class="pv pv-site"></span><b>Igual ao site</b><small>Segue o estilo escolhido no topo.</small></button>${SKINS.map(s=>`<button type="button" class="skcard" data-fskin="${s.id}" aria-pressed="${f.skin===s.id}"><span class="pv pv-${s.id}"></span><b>${s.nome}</b><small>${s.desc}</small></button>`).join("")}</div></div>
   <div class="wz-card"><h2 class="sec">Cor de destaque</h2><p class="muted">Barras, moldura do retrato, nome e habilidade única.</p>
   <div class="swatches">${CORES.map(c=>`<button type="button" style="--c:${c}" data-cor="${c}" aria-pressed="${f.cor===c}" aria-label="Cor ${c}"></button>`).join("")}<input type="color" value="${esc(f.cor)}" data-fx="cor" aria-label="Outra cor"></div></div>
-  <div class="wz-card"><h2 class="sec">Retrato</h2><div class="seg" role="group">${f.foto?`<button type="button" data-retrato="foto" aria-pressed="true">Minha imagem</button>`:""}<button type="button" data-retrato="classe" aria-pressed="${!f.foto&&f.retrato!=="raca"}" ${f.foto?"disabled":""}>Arte da classe</button><button type="button" data-retrato="raca" aria-pressed="${!f.foto&&f.retrato==="raca"}" ${f.foto?"disabled":""}>Arte da raça</button></div>${f.foto?`<p class="note">Tem imagem enviada. Remova no passo 1 pra usar as artes.</p>`:""}</div>`,
+  <div class="wz-card"><h2 class="sec">Retrato</h2><div class="seg" role="group">${f.foto?`<button type="button" data-retrato="foto" aria-pressed="true">Minha imagem</button>`:""}<button type="button" data-retrato="classe" aria-pressed="${!f.foto&&f.retrato!=="raca"}" ${f.foto?"disabled":""}>Arte da classe</button><button type="button" data-retrato="raca" aria-pressed="${!f.foto&&f.retrato==="raca"}" ${f.foto?"disabled":""}>Arte da raça</button></div>${f.foto?`<p class="note">Tem imagem enviada. Remova no passo 1 pra usar as artes.</p>`:""}</div>
+  <div class="wz-card"><h2 class="sec">Moldura do retrato</h2>
+   <div class="moldgrid">${MOLDURAS.map(([k,l])=>`<button type="button" class="moldopt ${moldCls(Object.assign({},f,{moldura:k}))}" data-mold="${k}" aria-pressed="${(f.moldura||"quadrada")===k}" style="--acc:${esc(f.cor)}"><span class="fpic">${retrato(f)}</span><small>${l}</small></button>`).join("")}</div>
+   <label class="chk"><input type="checkbox" id="brilhoChk" ${f.brilho!==false?"checked":""}> Brilho na cor de destaque em volta</label></div>
+  <div class="wz-card"><h2 class="sec">Fundo da ficha</h2><p class="muted">Uma arte bem apagada atrás da ficha pronta.</p>
+   <div class="seg" role="group">${[["nenhum","Nenhum"],["raca","Arte da raça"],["classe","Arte da classe"],["retrato","O retrato"]].map(([k,l])=>`<button type="button" data-fundo="${k}" aria-pressed="${(f.fundo||"nenhum")===k}">${l}</button>`).join("")}</div></div>`,
 
 pronta:f=>sheetHTML(f)
 };
@@ -1745,19 +1861,29 @@ function sheetHTML(f){
   if(!x)return `<div class="wz-card"><h2 class="sec">Quase lá</h2>${precisa(f,"A ficha precisa de raça e classe pra calcular os números.")}<div class="btns"><button class="btn" type="button" data-act="duplicar">Duplicar</button><button class="btn danger" type="button" data-act="apagar">Apagar ficha</button></div></div>`;
   const {r,c,o}=x, varNome=r.vars?r.vars[f.vari||0].nome:r.sing, rac=r.vars?r.vars[f.vari||0].racial:r.racial;
   const linha=(t,v,hl)=>`<div class="${hl?"hl":""}"><dt>${t}</dt><dd>${v}</dd></div>`;
-  const lore=[["Aparência",f.aparencia],["Personalidade",f.personalidade],["História",f.historia],["Objetivo",f.objetivo],["Inventário",f.inventario]].filter(z=>z[1]&&z[1].trim());
+  const lore=[["Aparência",f.aparencia],["Personalidade",f.personalidade],["História",f.historia],["Objetivo",f.objetivo],["Origem",f.origem],["Inventário",f.inventario]].filter(z=>z[1]&&z[1].trim());
   const sobra=o.pool-o.gasto;
-  return `<article class="sheet" style="--acc:${esc(f.cor)}">
+  const hpMax=o.hp,hpCur=f.mesa.hp==null?hpMax:Math.max(0,Math.min(hpMax,+f.mesa.hp)),bg=fundoSrc(f);
+  return `<article class="sheet ${moldCls(f)} ${bg?"has-bg":""}" style="--acc:${esc(f.cor)}${bg?`;--sbg:url('${bg}')`:""}">
   <div class="sh-main">
     <header class="win sh-head" data-t="PERSONAGEM" style="--i:0"><span class="sh-port">${retrato(f)}</span>
       <div class="sh-id"><span class="eyebrow" style="color:${r.lin==="ouro"?"var(--brass)":"var(--oxide)"}">${LIN[r.lin].curto}${f.alcunha?` · ${esc(f.alcunha)}`:""}</span>
         <h2 class="sh-name">${esc(nomeF(f))}</h2>
         <div class="sh-tags"><span>${varNome}</span><span>${c.nome}</span><span>Nível ${x.n}</span>${x.vit?`<span>${x.vit} vitórias</span>`:""}${f.idade?`<span>${esc(f.idade)}</span>`:""}${f.altura?`<span>${esc(f.altura)}</span>`:""}${f.peso?`<span>${esc(f.peso)}</span>`:""}</div>
-        <div class="bar hp"><b>HP</b><span class="track"><i style="width:${o.hp>0?100:0}%"></i></span><span>${fmt(o.hp)}</span></div>
+        <div class="bar hp"><b>HP</b><span class="track"><i id="hpBar" class="${hpCur<hpMax*.25?"low":""}" style="width:${hpMax>0?hpCur/hpMax*100:0}%"></i></span><span id="hpTxt">${fmt(hpCur)} / ${fmt(hpMax)}</span></div>
         <div class="bar ac"><b>AÇ</b><span class="track"><i style="width:${Math.min(100,o.acoes/4*100)}%"></i></span><span>${o.acoes} por turno</span></div>
         ${sobra?`<p class="note" style="color:var(--oxide)">${sobra>0?`Sobram ${sobra} pontos pra distribuir.`:`Passou ${-sobra} pontos do limite.`}</p>`:""}
       </div></header>
-    <section class="win" id="sh-status" data-t="STATUS" style="--i:1"><h3 class="sh-h">Status</h3>
+    <section class="win sh-mesa" id="sh-mesa" data-t="MESA" style="--i:1"><h3 class="sh-h">Na mesa</h3>
+      <div class="mesagrid">
+        <div class="mbox"><span class="lbl">HP atual</span><div class="ctl"><button type="button" data-hp="-1" aria-label="Tirar HP">−</button><input type="number" id="hpIn" value="${hpCur}" min="0" max="${hpMax}" aria-label="HP atual"><button type="button" data-hp="1" aria-label="Somar HP">+</button></div>
+          <div class="dmgrow"><input type="number" id="dmgIn" min="0" placeholder="Valor" aria-label="Valor de dano ou cura"><button class="btn danger" type="button" data-hpq="dano">Dano</button><button class="btn" type="button" data-hpq="cura">Cura</button><button class="btn ghost" type="button" data-hpq="cheio" title="Encher a vida">Cheio</button></div></div>
+        <div class="mbox"><span class="lbl">Nível</span><div class="lvlrow"><b class="lvln">${x.n}</b><button class="btn" type="button" data-act="lvlup">Subir de nível</button><button class="btn ghost" type="button" data-act="lvldown" title="Corrigir um nível a mais">−1</button></div><small class="muted">Cada nível dá ${r.livres} pontos pra distribuir no passo Status.</small></div>
+        <div class="mbox"><span class="lbl">Zenix</span><div class="ctl"><button type="button" data-zx="-1" aria-label="Tirar Zenix">−</button><input type="number" id="zxIn" value="${+f.mesa.zenix||0}" min="0" aria-label="Zenix"><button type="button" data-zx="1" aria-label="Somar Zenix">+</button></div><small class="muted">Shift + clique soma de 10 em 10</small></div>
+      </div>
+      <div class="field"><label for="f-mesa.notas">Notas da sessão</label><textarea id="f-mesa.notas" data-fx="mesa.notas" placeholder="O que rolou, pistas, dívidas, quem ficou devendo quem…">${esc(f.mesa.notas||"")}</textarea></div>
+    </section>
+    <section class="win" id="sh-status" data-t="STATUS" style="--i:2"><h3 class="sh-h">Status</h3>
       <div class="sh-stats">${STATS.map(st=>`<div class="sh-stat"><span class="orb"></span><b>${x.base[st.k]}</b><small title="${st.nome}">${st.nome}</small></div>`).join("")}</div>
       <dl class="sh-dl">${linha("Resistência",`${fmt(o.res)} <small class="muted">/ ${fmt(o.res*2)}</small>`)}${linha("Golpe corpo a corpo",fmt(o.fis+o.skcac),1)}${linha("Tiro / arremesso",fmt(o.dist+o.skdist),1)}${linha("Dano mágico",fmt(o.mag))}${linha("Dano místico",fmt(o.mist))}${linha("Crítico",`+${fmt(o.crit)} ×${o.critMult.toFixed(1).replace(".",",")}`)}${linha("Crita a partir do",o.critEm)}${linha("Proficiência",o.prof)}${linha("Bônus no dado",c.dado)}</dl>
       ${x.notas.length?`<ul class="sub" style="margin-top:14px;color:var(--muted);font-size:14px">${x.notas.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}
@@ -1769,11 +1895,12 @@ function sheetHTML(f){
       ${(r.contras||[]).map(t=>`<div class="ab-i contra"><div class="tg"><span class="tag contra">!! ${r.sing}</span></div><div class="bd"><p>${t}</p></div></div>`).join("")}
       ${c.h.map(h=>abItem(h[0],h[1],h[2],h[3],h[4])).join("")}
     </div></section>
+    ${(f.hist||[]).length?`<section class="win sh-hist" id="sh-hist" data-t="HISTÓRICO" style="--i:4"><h3 class="sh-h">Histórico</h3><ol class="histl">${f.hist.slice(-15).reverse().map(h=>`<li><time>${quando(h.t)}</time><span>${esc(h.txt)}</span></li>`).join("")}</ol></section>`:""}
     ${lore.length?`<section class="win sh-lore" id="sh-lore" data-t="HISTÓRIA" style="--i:3"><h3 class="sh-h">História</h3>${lore.map(([t,v])=>`<div><h4>${t}</h4><p>${esc(v)}</p></div>`).join("")}</section>`:""}
   </div>
   <aside class="sh-side">
-    <nav class="win sh-menu" data-t="MENU" aria-label="Seções da ficha"><button type="button" data-jump="sh-status">Status</button><button type="button" data-jump="sh-hab">Habilidades</button>${lore.length?`<button type="button" data-jump="sh-lore">História</button>`:""}</nav>
-    <div class="win sh-acts" data-t="AÇÕES"><button class="btn pri" type="button" data-act="copiarF">Copiar texto</button><button class="btn" type="button" data-act="baixarF" data-dl>Baixar .json</button><button class="btn" type="button" data-act="baixarMd" data-dl>Baixar texto (.md)</button><button class="btn" type="button" data-act="imprimir">Imprimir / PDF</button><button class="btn" type="button" data-act="duplicar">Duplicar</button><button class="btn danger" type="button" data-act="apagar">Apagar ficha</button></div>
+    <nav class="win sh-menu" data-t="MENU" aria-label="Seções da ficha"><button type="button" data-jump="sh-mesa">Na mesa</button><button type="button" data-jump="sh-status">Status</button><button type="button" data-jump="sh-hab">Habilidades</button>${lore.length?`<button type="button" data-jump="sh-lore">História</button>`:""}${(f.hist||[]).length?`<button type="button" data-jump="sh-hist">Histórico</button>`:""}</nav>
+    <div class="win sh-acts" data-t="AÇÕES"><button class="btn pri" type="button" data-act="cardPng">Card pra compartilhar</button><button class="btn" type="button" data-act="copiarF">Copiar texto</button><button class="btn" type="button" data-act="baixarF" data-dl>Baixar .json</button><button class="btn" type="button" data-act="baixarMd" data-dl>Baixar texto (.md)</button><button class="btn" type="button" data-act="imprimir">Imprimir / PDF</button><button class="btn" type="button" data-act="duplicar">Duplicar</button><button class="btn danger" type="button" data-act="apagar">Apagar ficha</button></div>
   </aside></article>`;
 }
 
@@ -1785,7 +1912,7 @@ function textoF(f){
   if(f.unica.nome)L.push(`✯ ${f.unica.nome} (única, ${f.unica.tipo}, nível ${f.unica.nivel}): ${f.unica.efeito}`);
   if(c.id==="guerreiro"&&f.arma.nome)L.push(`Arma assinatura: ${f.arma.nome}. ${f.arma.desc}`);
   L.push(`Racial: ${rac.nome}. ${rac.texto}`);
-  [["Aparência",f.aparencia],["Personalidade",f.personalidade],["História",f.historia],["Objetivo",f.objetivo],["Inventário",f.inventario]].forEach(([t,v])=>{if(v&&v.trim())L.push("",t.toUpperCase(),v.trim())});
+  [["Aparência",f.aparencia],["Personalidade",f.personalidade],["História",f.historia],["Objetivo",f.objetivo],["Origem",f.origem],["Inventário",f.inventario]].forEach(([t,v])=>{if(v&&v.trim())L.push("",t.toUpperCase(),v.trim())});
   return L.filter((l,i,a)=>!(l===""&&a[i-1]==="")).join("\n");
 }
 
@@ -1798,6 +1925,37 @@ function paintF(f){
     <dl class="ro"><dt>Resistência</dt><dd>${fmt(o.res)}</dd><dt class="hl">Golpe corpo a corpo</dt><dd class="hl">${fmt(o.fis+o.skcac)}</dd><dt class="hl">Tiro / arremesso</dt><dd class="hl">${fmt(o.dist+o.skdist)}</dd><dt>Dano mágico</dt><dd>${fmt(o.mag)}</dd><dt>Dano místico</dt><dd>${fmt(o.mist)}</dd><dt>Crítico</dt><dd>+${fmt(o.crit)}<small>×${o.critMult.toFixed(1).replace(".",",")}</small></dd><dt>Proficiência</dt><dd>${o.prof}</dd></dl>`;
 }
 
+/* importar: .json do construtor ou a ficha .html antiga (modelo da ficha do Dias) */
+const lerTexto=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsText(f)});
+function estadoDeHtml(txt){const m=txt.match(/<script[^>]*id=["']state["'][^>]*>([\s\S]*?)<\/script>/i);if(!m)return null;try{return JSON.parse(m[1])}catch(e){return null}}
+function fichaDeAntiga(S){
+  const b=S.base||{},L=S.lore||{},f=novaFicha();
+  f.nome=(b.nome||"").trim();f.alcunha=(b.alcunha||"").trim();f.jogador=(b.jogador||"").trim();f.idade=(b.idade||"").trim();f.peso=(b.peso||"").trim();f.altura=(b.altura||"").trim();
+  const rid=RID(S.racaId)?S.racaId:(RACAS.find(r=>norm(r.sing)===norm(b.raca||"")||norm(r.nome)===norm(b.raca||""))||{}).id||"";
+  const cid=CID(S.classeId)?S.classeId:(CLASSES.find(c=>norm(c.nome)===norm(b.classe||""))||{}).id||"";
+  f.raca=rid;f.classe=cid;const R=RID(rid);
+  if(R&&R.vars){const v=norm(String(S.racaVar||""));f.vari=/lun/.test(v)||v==="1"?1:0}
+  f.nivel=Math.max(1,+S.nivel||1);f.rolou=true;f.vit=+S.vitorias||0;
+  const st=S.stats||{};K7.forEach(k=>{const fixo=R?((R.fixo.all||0)+(R.fixo[k]||0))*f.nivel:0;f.a[k]=Math.max(0,(+st[k]||0)-fixo)});
+  const sk=S.skills||[],u=sk.find(s=>s.tipo==="unica")||sk.find(s=>s.tipo==="outra");
+  if(u){f.unica={nome:String(u.nome||"").replace(/^[✯★\s]+/,"").trim(),tipo:/ativa/i.test(u.tag||"")?"ativa":"passiva",nivel:Math.min(3,Math.max(1,+((u.tag||"").match(/n[ií]vel\s*(\d)/i)||[])[1]||1)),efeito:String(u.texto||"").trim()}}
+  const ar=(S.armas||[]).filter(a=>a&&(a.desc||a.tipo||(a.nome&&a.nome!=="Nova arma")));
+  if(ar[0]){const a=ar[0];f.arma={nome:(a.nome&&a.nome!=="Nova arma"?a.nome:a.tipo||"Arma").trim(),desc:[a.tipo&&a.nome!=="Nova arma"?a.tipo.trim():"",a.desc,a.dano?`Dano: ${a.dano}`:""].filter(Boolean).join(". ")}}
+  f.aparencia=S.aparencia||"";f.personalidade=(L.personalidade||"").trim();f.historia=(L.historia||"").trim();f.objetivo=(L.objetivo||"").trim();f.origem=(L.rosiemary||L.origem||"").trim();
+  f.inventario=[...(S.itens||[]).map(i=>((i.qtd>1?i.qtd+"× ":"")+(i.nome||"").trim()+(i.nota?` (${i.nota.trim()})`:"")).trim()).filter(Boolean),...ar.map(a=>`${(a.nome&&a.nome!=="Nova arma"?a.nome:a.tipo||"Arma").trim()}${a.dano?` · dano ${a.dano}`:""}`)].join("\n");
+  const im=S.imgs&&S.imgs.dias;if(im&&im.length>40){f.foto=im;f.fotoOrig=im;f.cortar=false}
+  if(S.quote)f.historia=(S.quote+"\n\n"+f.historia).trim();
+  f.step=STEPS.length-1;f.estiloVisto=true;return f;
+}
+async function importarArquivos(files){
+  let n=0;
+  for(const file of files){
+    let txt;try{txt=await lerTexto(file)}catch(e){continue}
+    if(/^\s*[\[{]/.test(txt)){try{let d=JSON.parse(txt);d=Array.isArray(d)?d:[d];d.filter(x=>x&&typeof x==="object"&&("nome" in x||"raca" in x)).forEach(x=>{const k=fixF(x);k.id=newId();FICHAS.unshift(k);n++})}catch(e){}continue}
+    const S=estadoDeHtml(txt);if(S&&S.base){FICHAS.unshift(fichaDeAntiga(S));n++}
+  }
+  return n;
+}
 function goStep(f,i){
   i=Math.max(0,Math.min(STEPS.length-1,+i)); if(i===f.step)return;
   stepDir=reduce()?"":(i>f.step?"in-fwd":"in-back");
@@ -1810,33 +1968,40 @@ function rerenderKeep(){const y=scrollY;stepDir="";render();scrollTo(0,y)}
 let DL=null;
 (async()=>{try{DL=window.claude&&window.claude.use?await window.claude.use("downloads"):null}catch(e){DL=null}document.documentElement.classList.remove("nodl")})();
 function baixar(nome,data){
-  if(!DL){try{const b=new Blob([typeof data==="string"?data:JSON.stringify(data,null,2)],{type:nome.endsWith(".json")?"application/json":"text/markdown"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast("Arquivo baixado")}catch(e){toast("Não deu pra baixar. Use Copiar texto.")}return}
-  DL.save({filename:nome,data:typeof data==="string"?data:JSON.stringify(data,null,2)}).then(()=>toast("Arquivo salvo")).catch(e=>{const c=e&&e.code;if(c==="declined")return;if(c==="rate_limited"){toast("Já tem um download aberto");return}if(["unavailable","not_granted","capability_disabled","capability_removed"].includes(c)){DL=null;document.documentElement.classList.add("nodl")}toast("Não deu pra baixar aqui. Use Copiar texto.")});
+  if(!DL){try{const b=data instanceof Blob?data:new Blob([typeof data==="string"?data:JSON.stringify(data,null,2)],{type:nome.endsWith(".json")?"application/json":"text/markdown"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast("Arquivo baixado")}catch(e){toast("Não deu pra baixar. Use Copiar texto.")}return}
+  DL.save({filename:nome,data:(data instanceof Blob||typeof data==="string")?data:JSON.stringify(data,null,2)}).then(()=>toast("Arquivo salvo")).catch(e=>{const c=e&&e.code;if(c==="declined")return;if(c==="rate_limited"){toast("Já tem um download aberto");return}if(["unavailable","not_granted","capability_disabled","capability_removed"].includes(c)){DL=null;document.documentElement.classList.add("nodl")}toast("Não deu pra baixar aqui. Use Copiar texto.")});
 }
 function mdF(f){return "# "+textoF(f).replace(/\n([A-ZÁÊÍÓÚÇÃÕ ]{4,})\n/g,"\n## $1\n")}
 const slug=s=>norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"ficha";
 function copiarT(t,msg){const ok=()=>toast(msg);try{navigator.clipboard.writeText(t).then(ok,()=>fallback(t))}catch(e){fallback(t)}}
 function resizeImg(file,cb){const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const m=560,k=Math.min(1,m/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);cb(toURL(cv))};im.onerror=()=>toast("Não deu pra ler essa imagem");im.src=rd.result};rd.readAsDataURL(file)}
 let rolando=false;
+const rolagensUsadas=f=>f.rolls!=null?+f.rolls:(f.rolou||f.nivel>1?2:0);
+const rolagensRest=f=>Math.max(0,2-rolagensUsadas(f));
+function rollsTxt(f){const u=rolagensUsadas(f),log=f.rollLog||[];
+  if(!u)return `<span class="muted">2 rolagens disponíveis</span>`;
+  return `${log.length?`<span class="muted">Rolou: ${log.map((v,i)=>i===log.length-1?`<b>${v}</b>`:`<s>${v}</s>`).join(" → ")}</span> · `:""}${rolagensRest(f)?`<span>Resta 1 rolagem</span>`:`<span class="muted">Nível travado em <b>${f.nivel}</b>. Pra subir depois, use “Subir de nível” na ficha pronta.</span>`}`}
 function rolar(f){
+  if(rolagensRest(f)<=0){toast("As 2 rolagens já foram usadas");return}
   if(rolando)return; rolando=true; const d=$("#d20"),n=$("#d20n"); const fin=1+Math.floor(Math.random()*20);
   d.classList.remove("nat20");d.classList.add("rolling");snd("roll");$("#critMsg").innerHTML="";
   const t0=performance.now(),dur=reduce()?0:900;
   const tick=()=>{const e=performance.now()-t0;if(e<dur){n.textContent=1+Math.floor(Math.random()*20);setTimeout(tick,55)}else{
     n.textContent=fin;d.classList.remove("rolling");snd(fin===20?"nat20":"land");if(fin===20){d.classList.add("nat20");$("#critMsg").innerHTML=`<span class="crit">20 natural!</span>`}
-    f.nivel=fin;f.rolou=true;$("#f-nivel").value=fin;saveNow();rolando=false;
-    const b=$('[data-act="rolar"]');if(b)b.textContent="Rolar de novo";
+    const usadas=rolagensUsadas(f);f.nivel=fin;f.rolou=true;f.rolls=usadas+1;f.rollLog=(f.rollLog||[]).concat([fin]).slice(-2);saveNow();rolando=false;
+    const b=$('[data-act="rolar"]');if(b){if(rolagensRest(f)>0)b.textContent="Rolar de novo";else{b.outerHTML='<button class="btn big" type="button" disabled>Rolagens usadas</button>'}}
+    const rt=$("#rollsTxt");if(rt)rt.innerHTML=rollsTxt(f);
     const sb=document.querySelector('[data-step-go="2"]');if(sb)sb.classList.add("ok");}};
   tick();
 }
-function afterFicha(v){if(v.startsWith("ficha-")){const f=FID(v.slice(6));if(f)paintF(f)}if(typeof syStatusNow==="function")syStatusNow()}
+function afterFicha(v){if(v.startsWith("ficha-")){const f=FID(v.slice(6));if(f){paintF(f);qolOpen(f)}}if(typeof syStatusNow==="function")syStatusNow()}
 
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-act],[data-step-go],[data-pick-raca],[data-pick-classe],[data-pick-var],[data-skin-pick],[data-fskin],[data-cor],[data-jump],[data-tipo],[data-fstep],[data-retrato],[data-fit]");
   if(!t)return;
   if(t.dataset.skinPick){SKIN=t.dataset.skinPick;LS.set("comp:skin",SKIN);const f=curF();if(!(f&&f.skin))withVT(()=>applySkin(SKIN));paintSkinPop();toast(`Estilo: ${SKINS.find(s=>s.id===SKIN).nome}`);return}
   const a=t.dataset.act;
-  if(a==="nova"||a==="novaCom"){const f=novaFicha();if(t.dataset.raca)f.raca=t.dataset.raca;if(t.dataset.classe)f.classe=t.dataset.classe;FICHAS.unshift(f);saveNow();location.hash="ficha-"+f.id;return}
+  if(a==="nova"||a==="novaCom"){const f=novaFicha();f.rolls=0;f.rollLog=[];if(t.dataset.raca)f.raca=t.dataset.raca;if(t.dataset.classe)f.classe=t.dataset.classe;FICHAS.unshift(f);saveNow();location.hash="ficha-"+f.id;return}
   if(a==="baixartodas"){baixar("fichas-api-cultura.json",FICHAS);return}
   const f=curF(); if(!f)return;
   if(t.dataset.stepGo!==undefined){goStep(f,t.dataset.stepGo);return}
@@ -1853,6 +2018,8 @@ document.addEventListener("click",e=>{
   if(t.dataset.jump){const el=document.getElementById(t.dataset.jump);el&&el.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"start"});return}
   if(t.dataset.fstep){const k=t.dataset.fstep,d=+t.dataset.d*(e.shiftKey?5:1);f.a[k]=Math.max(0,(+f.a[k]||0)+d);$("#fa-"+k).value=f.a[k];paintF(f);queueSave();return}
   if(a==="rolar"){rolar(f);return}
+  if(a==="lvlup"||a==="lvldown"){const nv=f.nivel+(a==="lvlup"?1:-1);if(nv<1)return;if(!t.classList.contains("armed")){document.querySelectorAll('[data-act="lvlup"],[data-act="lvldown"]').forEach(b=>{b.classList.remove("armed");b.textContent=b.dataset.act==="lvlup"?"Subir de nível":"−1"});t.classList.add("armed");t.textContent=a==="lvlup"?`Confirmar nível ${nv}`:`Voltar pro ${nv}?`;setTimeout(()=>{if(t.isConnected){t.classList.remove("armed");t.textContent=a==="lvlup"?"Subir de nível":"−1"}},3500);return}
+    f.nivel=nv;saveNow();rerenderKeep();toast(a==="lvlup"?`Nível ${nv}! Distribua os pontos novos no passo Status.`:`Nível corrigido pra ${nv}`);snd(a==="lvlup"?"nat20":"back");return}
   if(a==="zerarF"){K7.forEach(k=>{f.a[k]=0;$("#fa-"+k).value=0});paintF(f);queueSave();return}
   if(a==="tirarfoto"){f.foto="";f.fotoOrig="";delete f.fit;saveNow();rerenderKeep();return}
   if(t.dataset.fit){f.fit=t.dataset.fit;saveNow();refreshPrev(f);t.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===t));return}
@@ -1883,7 +2050,7 @@ document.addEventListener("change",e=>{
   if(e.target.id==="fotoIn"&&e.target.files[0]){const f=curF();if(!f)return;const s=$("#saveSt");if(s)s.textContent="Recortando…";
     resizeImg(e.target.files[0],async u=>{f.fotoOrig=u;f.cortar=f.cortar!==false;f.fz=1;f.fx=50;f.fy=50;delete f.fit;try{await processFoto(f)}catch(err){f.foto=u}if(!saveNow())toast("Imagem grande demais pra salvar aqui");rerenderKeep()});e.target.value=""}
   if(e.target.id==="cutChk"){const f=curF();if(!f)return;f.cortar=e.target.checked;f.fotoOrig=f.fotoOrig||f.foto;delete f.fit;processFoto(f,!f.cortar).then(()=>{saveNow();rerenderKeep()})}
-  if(e.target.id==="impF"&&e.target.files[0]){const rd=new FileReader();rd.onload=()=>{try{let d=JSON.parse(rd.result);d=Array.isArray(d)?d:[d];const ok=d.filter(x=>x&&typeof x==="object"&&("nome" in x||"raca" in x)).map(x=>{const n=fixF(x);n.id=newId();return n});if(!ok.length)throw 0;FICHAS=ok.concat(FICHAS);saveNow();render();toast(ok.length>1?`${ok.length} fichas importadas`:"Ficha importada")}catch(err){toast("Esse arquivo não é uma ficha válida")}};rd.readAsText(e.target.files[0]);e.target.value=""}
+  if(e.target.id==="impF"&&e.target.files.length){const fs=[...e.target.files];e.target.value="";importarArquivos(fs).then(n=>{if(n){saveNow();render();toast(n>1?`${n} fichas importadas`:"Ficha importada")}else toast("Esse arquivo não é uma ficha válida")})}
 });
 
 /* =================== NUVEM DA MESA (Netlify) =================== */
@@ -2009,6 +2176,264 @@ document.addEventListener("click",async e=>{
   if(a==="manterAqui"){SY.held=SY.held||[];sySave();SY.keep=true;sySave();rerenderKeep();toast("Ficam só neste navegador");return}
   if(a==="restaurar"){t.disabled=true;const r=await api("/"+t.dataset.id+"/restaurar",{method:"POST"}).catch(()=>null);if(r&&r.ok){toast("Ficha restaurada");LIX=null;await syPoll();rerenderKeep()}else{t.disabled=false;toast("Não deu pra restaurar agora")}return}
 });
+
+/* =================== REINOS DA MESA =================== */
+const TIPOS_L=[["reino","Reino"],["cidade","Cidade"],["vilarejo","Vilarejo"]];
+const tipoNome=t=>(TIPOS_L.find(x=>x[0]===t)||TIPOS_L[0])[1];
+let RFILTRO="todos";
+const REINOS_SEED=[
+ {id:"rosiemary",tipo:"reino",nome:"Rosiemary",sub:"O Antigo Reino Ascendido",criador:"Lucas",personagens:"Dias Louivert",racas:["maliss"],cor:"#ff3348",
+  texto:"Reino ascendido fundado há milhares de anos por uma revolta dos ínfimos contra a linhagem de ouro, liderada por Frederic Van Seri Louivert, um Maliss. Caiu numa guerra civil quando o meio-irmão Guilhermus Judaah traiu Frederic, ao lado de Bituart Floyd e das linhagens de ouro, que hoje chamam aquele tempo de Era Sombria.\n\nA Rosiemary original não existe mais, e pouca gente no mundo sabe dela."},
+ {id:"molesta",tipo:"reino",nome:"Molesta",sub:"",criador:"loup",personagens:"Sable",racas:[],cor:"#7af0a9",
+  texto:"Terra natal de Sable, onde ele cresceu e trabalhou como médico. Hoje ele percorre o reino tratando quem até os próprios curandeiros abandonaram, atrás de registros proibidos, ingredientes raros e de uma cura para o Flagelo."}
+];
+let RSTORE=null,RLOAD=0,REDIT=null,RBUSY=false;
+async function loadReinos(force){
+  if(!force&&RSTORE&&Date.now()-RLOAD<20000)return;
+  if(CLOUD){try{const r=await fetch("/api/reinos",{cache:"no-store"});const d=await r.json();RSTORE=d.itens||[]}catch(e){RSTORE=RSTORE||LS.get("comp:reinos",[])}}
+  else RSTORE=LS.get("comp:reinos",[]);
+  RLOAD=Date.now();
+}
+function reinosLista(){
+  const st=new Map((RSTORE||[]).map(r=>[r.id,r])),out=[];
+  REINOS_SEED.forEach(s=>{const o=st.get(s.id);if(o&&o.apagado)return;out.push(o||s)});
+  (RSTORE||[]).forEach(r=>{if(!r.apagado&&!REINOS_SEED.some(s=>s.id===r.id))out.push(r)});
+  return out;
+}
+const RID_=r=>r&&r.id;
+function reinoCard(r){
+  const rc=(r.racas||[]).map(RID).filter(Boolean);
+  const ps=String(r.personagens||"").split(/[,;\n]/).map(s=>s.trim()).filter(Boolean);
+  return `<article class="realm" style="--lc:${esc(r.cor||"#8fdcff")}" id="reino-${esc(r.id)}">
+    <div style="display:grid;gap:10px;align-content:start">
+      ${r.brasao?`<img class="brasao" src="${r.brasao}" alt="Brasão de ${esc(r.nome)}">`:""}
+      <span class="eyebrow" style="color:var(--lc)"><span class="rtipo">${tipoNome(r.tipo)}</span>${r.criador?` · por ${esc(r.criador)}`:""}</span>
+      <h3 class="display">${esc(r.nome||"Sem nome")}</h3>${r.sub?`<span class="muted">${esc(r.sub)}</span>`:""}
+      <div class="btns rbtns"><button class="btn" type="button" data-rd="edit" data-id="${esc(r.id)}">Editar</button><button class="btn danger" type="button" data-rd="del" data-id="${esc(r.id)}">Apagar</button></div>
+    </div>
+    <div class="prose">${String(r.texto||"").split(/\n{2,}/).filter(Boolean).map(p=>`<p>${esc(p).replace(/\n/g,"<br>")}</p>`).join("")||`<p class="muted">Sem descrição ainda.</p>`}
+      ${ps.length||rc.length?`<div class="rmeta">${ps.length?`<span><b>Personagens</b> ${ps.map(esc).join(", ")}</span>`:""}${rc.length?`<span><b>Povos</b> ${rc.map(x=>`<a class="chip" href="#raca-${x.id}">${x.nome}</a>`).join("")}</span>`:""}</div>`:""}
+    </div></article>`;
+}
+function reinoForm(d){
+  return `<form class="rform win" id="rform" style="--acc:${esc(d.cor||"#8fdcff")}"><h3 class="sh-h">${d._novo?"Novo lugar":"Editar "+tipoNome(d.tipo).toLowerCase()}</h3>
+   <div class="field"><span class="lbl">Tipo</span><div class="seg" role="group">${TIPOS_L.map(([k,l])=>`<button type="button" data-rtipo="${k}" aria-pressed="${(d.tipo||"reino")===k}">${l}</button>`).join("")}</div></div>
+   <div class="fields f3">
+    <div class="field"><label for="rf-nome">Nome</label><input type="text" id="rf-nome" data-rf="nome" value="${esc(d.nome||"")}" placeholder="Ex.: Rosiemary" required></div>
+    <div class="field"><label for="rf-sub">Subtítulo</label><input type="text" id="rf-sub" data-rf="sub" value="${esc(d.sub||"")}" placeholder="Ex.: O Antigo Reino Ascendido"></div>
+    <div class="field"><label for="rf-criador">Criado por</label><input type="text" id="rf-criador" data-rf="criador" value="${esc(d.criador||"")}" placeholder="Jogador"></div>
+    <div class="field"><label for="rf-pers">Personagens daqui</label><input type="text" id="rf-pers" data-rf="personagens" value="${esc(d.personagens||"")}" placeholder="Separados por vírgula"></div>
+   </div>
+   <div class="field"><label for="rf-texto">Sobre o lugar</label><textarea id="rf-texto" data-rf="texto" placeholder="História, quem manda, relações, figuras importantes…">${esc(d.texto||"")}</textarea></div>
+   <div class="field"><span class="lbl">Povos ligados</span><div class="chips">${RACAS.map(x=>`<button type="button" class="chip" data-rrace="${x.id}" aria-pressed="${(d.racas||[]).includes(x.id)}">${x.nome}</button>`).join("")}</div></div>
+   <div class="field"><span class="lbl">Cor</span><div class="swatches">${CORES.map(c=>`<button type="button" style="--c:${c}" data-rcor="${c}" aria-pressed="${d.cor===c}" aria-label="Cor ${c}"></button>`).join("")}<input type="color" value="${esc(d.cor||"#8fdcff")}" data-rf="cor" aria-label="Outra cor"></div></div>
+   <div class="field"><span class="lbl">Brasão ou imagem (opcional)</span><div class="btns">${d.brasao?`<img class="brasao mini" src="${d.brasao}" alt="">`:""}<label class="btn">${d.brasao?"Trocar":"Enviar imagem"}<input type="file" accept="image/*" id="rf-img"></label>${d.brasao?`<button class="btn" type="button" data-rd="semimg">Remover</button>`:""}</div><p class="note">O fundo liso da imagem sai sozinho.</p></div>
+   <div class="btns"><button class="btn pri" type="submit">${RBUSY?"Salvando…":"Salvar"}</button><button class="btn" type="button" data-rd="cancel">Cancelar</button></div>
+  </form>`;
+}
+function reinosHTML(){
+  const L=reinosLista();
+  return `<div class="btns rtop"><button class="btn pri" type="button" data-rd="novo">+ Novo lugar</button><label class="btn">Puxar de uma ficha (.html)<input type="file" accept=".html,.htm,text/html" id="rf-imp"></label></div>
+  ${REDIT&&REDIT._novo?reinoForm(REDIT):""}
+  ${L.length&&new Set(L.map(r=>r.tipo||"reino")).size>1?`<div class="chips" role="group" aria-label="Filtrar">${[["todos","Todos"],["reino","Reinos"],["cidade","Cidades"],["vilarejo","Vilarejos"]].filter(([k])=>k==="todos"||L.some(r=>(r.tipo||"reino")===k)).map(([k,l])=>`<button type="button" class="chip" data-rfilt="${k}" aria-pressed="${RFILTRO===k}">${l}<span class="n">${k==="todos"?L.length:L.filter(r=>(r.tipo||"reino")===k).length}</span></button>`).join("")}</div>`:""}
+  ${RSTORE===null?`<p class="muted">Carregando…</p>`:L.filter(r=>RFILTRO==="todos"||(r.tipo||"reino")===RFILTRO).map(r=>REDIT&&REDIT.id===r.id&&!REDIT._novo?reinoForm(REDIT):reinoCard(r)).join("")}
+  ${CLOUD?`<p class="note">Tudo aqui fica salvo na mesa: o que um jogador cria aparece pra todo mundo.</p>`:`<p class="note">Aqui no claude.ai os lugares ficam salvos só neste navegador.</p>`}`;
+}
+function paintReinos(){const b=$("#reinosBox");if(!b)return;b.innerHTML=reinosHTML();fitTitles()}
+function afterMundo(v){if(v!=="mundo")return;loadReinos().then(paintReinos)}
+async function salvarReino(d){
+  const r=Object.assign({},d);delete r._novo;
+  if(!r.id)r.id=(slug(r.nome||"reino")+"-"+Math.random().toString(36).slice(2,6)).slice(0,40);
+  RBUSY=true;paintReinos();
+  try{
+    if(CLOUD){const x=await fetch("/api/reinos/"+r.id,{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(r)});if(!x.ok)throw 0}
+    else{const L=LS.get("comp:reinos",[]).filter(o=>o.id!==r.id);r.upd=Date.now();L.push(r);if(!LS.set("comp:reinos",L))throw 0}
+    RSTORE=(RSTORE||[]).filter(o=>o.id!==r.id).concat([r]);REDIT=null;toast(CLOUD?`${tipoNome(r.tipo)} salvo na mesa`:`${tipoNome(r.tipo)} salvo`);snd("ok");
+  }catch(e){toast("Não deu pra salvar o reino agora");snd("err")}
+  RBUSY=false;paintReinos();
+  requestAnimationFrame(()=>{const el=document.getElementById("reino-"+r.id);el&&el.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"center"})});
+}
+async function apagarReino(id){
+  try{
+    if(CLOUD){const x=await fetch("/api/reinos/"+id,{method:"DELETE"});if(!x.ok)throw 0}
+    else{const L=LS.get("comp:reinos",[]).filter(o=>o.id!==id);L.push({id,apagado:true,upd:Date.now()});LS.set("comp:reinos",L)}
+    RSTORE=(RSTORE||[]).filter(o=>o.id!==id).concat([{id,apagado:true}]);toast("Apagado");
+  }catch(e){toast("Não deu pra apagar agora")}
+  paintReinos();
+}
+function reinoDeFicha(S){
+  const b=S.base||{},L=S.lore||{},orig=(L.rosiemary||L.origem||"").trim();
+  const caps=(orig.match(/\b[A-ZÀ-Ý]{4,}\b/)||(L.historia||"").match(/\b[A-ZÀ-Ý]{4,}\b/)||[])[0];
+  const nome=caps?caps[0]+caps.slice(1).toLowerCase():"";
+  const rid=RID(S.racaId)?[S.racaId]:[];
+  const tipo=/vilarejo|vila\b|aldeia/i.test(orig)?"vilarejo":/cidade/i.test(orig)?"cidade":"reino";
+  return {_novo:true,tipo,nome,sub:"",criador:(b.jogador||"").trim(),personagens:(b.nome||"").trim(),racas:[],cor:"#8fdcff",texto:orig,_dica:rid};
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-rd],[data-rrace],[data-rcor],[data-rtipo],[data-rfilt]");if(!t||!$("#reinosBox"))return;
+  if(t.dataset.rfilt){RFILTRO=t.dataset.rfilt;paintReinos();return}
+  if(t.dataset.rtipo){REDIT.tipo=t.dataset.rtipo;t.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===t));const h=$("#rform .sh-h");if(h&&!REDIT._novo)h.textContent="Editar "+tipoNome(REDIT.tipo).toLowerCase();return}
+  if(t.dataset.rrace){const x=t.dataset.rrace;REDIT.racas=REDIT.racas||[];REDIT.racas=REDIT.racas.includes(x)?REDIT.racas.filter(y=>y!==x):REDIT.racas.concat([x]);t.setAttribute("aria-pressed",REDIT.racas.includes(x));return}
+  if(t.dataset.rcor){REDIT.cor=t.dataset.rcor;document.querySelectorAll("[data-rcor]").forEach(b=>b.setAttribute("aria-pressed",b===t));const f=$("#rform");f&&f.style.setProperty("--acc",REDIT.cor);const ci=document.querySelector('[data-rf="cor"]');if(ci)ci.value=REDIT.cor;return}
+  const a=t.dataset.rd,id=t.dataset.id;
+  if(a==="novo"){REDIT={_novo:true,tipo:"reino",nome:"",sub:"",criador:"",personagens:"",racas:[],cor:"#8fdcff",texto:""};paintReinos();requestAnimationFrame(()=>{const i=$("#rf-nome");i&&i.focus()});return}
+  if(a==="edit"){const r=reinosLista().find(x=>x.id===id);REDIT=JSON.parse(JSON.stringify(r));paintReinos();requestAnimationFrame(()=>{const f=$("#rform");f&&f.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"start"})});return}
+  if(a==="cancel"){REDIT=null;paintReinos();return}
+  if(a==="semimg"){delete REDIT.brasao;paintReinos();return}
+  if(a==="del"){if(!t.classList.contains("armed")){t.classList.add("armed");t.textContent="Clique de novo";setTimeout(()=>{if(t.isConnected){t.classList.remove("armed");t.textContent="Apagar"}},3000);return}apagarReino(id);return}
+});
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.rf;if(!k||!REDIT)return;REDIT[k]=e.target.value;if(k==="cor"){const f=$("#rform");f&&f.style.setProperty("--acc",REDIT.cor)}if(e.target.tagName==="TEXTAREA"){e.target.style.height="auto";e.target.style.height=e.target.scrollHeight+"px"}});
+document.addEventListener("submit",e=>{if(e.target.id!=="rform")return;e.preventDefault();if(!REDIT||RBUSY)return;if(!String(REDIT.nome||"").trim()){toast("Dá um nome pro lugar");$("#rf-nome").focus();return}salvarReino(REDIT)});
+document.addEventListener("change",async e=>{
+  if(e.target.id==="rf-img"&&e.target.files[0]&&REDIT){const f=e.target.files[0];e.target.value="";resizeImg(f,async u=>{try{const im=await loadImg(u);const cv=document.createElement("canvas");cv.width=im.width;cv.height=im.height;cv.getContext("2d").drawImage(im,0,0);const r=cutBg(cv,32);REDIT.brasao=toURL(r.canvas)}catch(err){REDIT.brasao=u}paintReinos()})}
+  if(e.target.id==="rf-imp"&&e.target.files[0]){const f=e.target.files[0];e.target.value="";try{const S=estadoDeHtml(await lerTexto(f));if(!S||!S.base)throw 0;REDIT=reinoDeFicha(S);paintReinos();toast(REDIT.nome?`Achei "${REDIT.nome}" (${tipoNome(REDIT.tipo).toLowerCase()}). Confere e salva.`:`Puxei a origem da ficha como ${tipoNome(REDIT.tipo).toLowerCase()}. Dá um nome e salva.`);requestAnimationFrame(()=>{const fm=$("#rform");fm&&fm.scrollIntoView({behavior:reduce()?"auto":"smooth",block:"start"})})}catch(err){toast("Esse arquivo não parece uma ficha")}}
+});
+
+/* =================== QoL & CUSTOMIZAÇÃO =================== */
+const MOLDURAS=[["quadrada","Quadrada"],["redonda","Redonda"],["hexagono","Hexágono"],["carta","Carta"],["polaroid","Polaroid"]];
+const moldCls=f=>`mold-${(MOLDURAS.find(m=>m[0]===f.moldura)||MOLDURAS[0])[0]}${f.brilho!==false?" mold-glow":""}`;
+function fundoSrc(f){const k=f.fundo||"nenhum";if(k==="raca"&&ART.has(f.raca))return `img/a-${f.raca}.webp`;if(k==="classe"&&ART.has(f.classe))return `img/a-${f.classe}.webp`;if(k==="retrato"){const m=retrato(f).match(/src="([^"]+)"/);return m?m[1]:""}return ""}
+function quando(t){const s=(Date.now()-t)/1000;if(s<60)return "agora";if(s<3600)return Math.round(s/60)+" min";if(s<86400)return Math.round(s/3600)+" h";const d=new Date(t);return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}
+
+/* ---------- busca e filtro de fichas ---------- */
+const FF=Object.assign({q:"",raca:"",classe:"",jog:"",ord:"recente"},LS.get("comp:ffilt",{}));FF.q="";
+function fichasFiltradas(){
+  const q=norm(FF.q.trim());
+  let L=FICHAS.filter(f=>(!q||norm([nomeF(f),f.alcunha,f.jogador,(RID(f.raca)||{}).nome,(CID(f.classe)||{}).nome].join(" ")).includes(q))&&(!FF.raca||f.raca===FF.raca)&&(!FF.classe||f.classe===FF.classe)&&(!FF.jog||(f.jogador||"").trim()===FF.jog));
+  const by={recente:(a,b)=>(b.upd||b.criada||0)-(a.upd||a.criada||0),nome:(a,b)=>nomeF(a).localeCompare(nomeF(b),"pt-BR"),nivel:(a,b)=>(b.nivel||1)-(a.nivel||1)}[FF.ord]||(()=>0);
+  return L.slice().sort(by);
+}
+function filtroBar(){
+  if(FICHAS.length<2)return "";
+  const jogs=[...new Set(FICHAS.map(f=>(f.jogador||"").trim()).filter(Boolean))].sort();
+  const rs=RACAS.filter(r=>FICHAS.some(f=>f.raca===r.id)),cs=CLASSES.filter(c=>FICHAS.some(f=>f.classe===c.id));
+  return `<div class="fbar"><input type="search" id="ffq" class="ffq" placeholder="Buscar ficha, jogador, raça…" value="${esc(FF.q)}" aria-label="Buscar fichas">
+   <select data-ff="raca" aria-label="Raça"><option value="">Todas as raças</option>${rs.map(r=>`<option value="${r.id}" ${FF.raca===r.id?"selected":""}>${r.nome}</option>`).join("")}</select>
+   <select data-ff="classe" aria-label="Classe"><option value="">Todas as classes</option>${cs.map(c=>`<option value="${c.id}" ${FF.classe===c.id?"selected":""}>${c.nome}</option>`).join("")}</select>
+   ${jogs.length?`<select data-ff="jog" aria-label="Jogador"><option value="">Todos os jogadores</option>${jogs.map(j=>`<option ${FF.jog===j?"selected":""}>${esc(j)}</option>`).join("")}</select>`:""}
+   <select data-ff="ord" aria-label="Ordem"><option value="recente" ${FF.ord==="recente"?"selected":""}>Editadas por último</option><option value="nome" ${FF.ord==="nome"?"selected":""}>Nome</option><option value="nivel" ${FF.ord==="nivel"?"selected":""}>Maior nível</option></select></div>`;
+}
+function refreshGrid(){const g=$("#fgrid");if(g){g.innerHTML=fichaCards();wireImgs()}}
+document.addEventListener("input",e=>{if(e.target.id==="ffq"){FF.q=e.target.value;refreshGrid()}});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.ff;if(!k)return;FF[k]=e.target.value;LS.set("comp:ffilt",Object.assign({},FF,{q:""}));refreshGrid()});
+
+/* ---------- moldura, fundo, mesa ---------- */
+function setHP(f,v){const x=calcF(f);if(!x)return;const max=x.o.hp;v=Math.max(0,Math.min(max,Math.round(v)));f.mesa.hp=v===max?null:v;
+  const i=$("#hpIn");if(i)i.value=v;const b=$("#hpBar");if(b){b.style.width=(max?v/max*100:0)+"%";b.classList.toggle("low",v<max*.25)}const tx=$("#hpTxt");if(tx)tx.textContent=fmt(v)+" / "+fmt(max);queueSave()}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-mold],[data-fundo],[data-hp],[data-hpq],[data-zx],[data-act=cardPng]");if(!t)return;const f=curF();if(!f)return;
+  if(t.dataset.mold){f.moldura=t.dataset.mold;saveNow();rerenderKeep();return}
+  if(t.dataset.fundo){f.fundo=t.dataset.fundo;saveNow();t.parentNode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===t));snd("pick");return}
+  const x=calcF(f),max=x?x.o.hp:0,cur=f.mesa.hp==null?max:+f.mesa.hp;
+  if(t.dataset.hp){const st=Math.max(1,Math.round(max*(e.shiftKey?.1:.01)));setHP(f,cur+(+t.dataset.hp)*st);return}
+  if(t.dataset.hpq){const v=Math.max(0,+($("#dmgIn").value||0));const q=t.dataset.hpq;if(q==="cheio"){setHP(f,max);snd("ok");return}if(!v){toast("Digite um valor");return}setHP(f,q==="dano"?cur-v:cur+v);snd(q==="dano"?"del":"ok");$("#dmgIn").value="";const sh=$(".sh-head");if(sh&&q==="dano"&&!reduce()){sh.classList.remove("hurt");void sh.offsetWidth;sh.classList.add("hurt")}return}
+  if(t.dataset.zx){f.mesa.zenix=Math.max(0,(+f.mesa.zenix||0)+(+t.dataset.zx)*(e.shiftKey?10:1));$("#zxIn").value=f.mesa.zenix;queueSave();return}
+  if(t.dataset.act==="cardPng"){gerarCard(f);return}
+});
+document.addEventListener("change",e=>{const f=curF();if(!f)return;
+  if(e.target.id==="brilhoChk"){f.brilho=e.target.checked;saveNow();rerenderKeep()}
+  if(e.target.id==="hpIn")setHP(f,+e.target.value||0);
+  if(e.target.id==="zxIn"){f.mesa.zenix=Math.max(0,+e.target.value||0);queueSave()}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="dmgIn"){e.preventDefault();const b=document.querySelector(`[data-hpq="${e.shiftKey?"cura":"dano"}"]`);b&&b.click()}});
+
+/* ---------- histórico e desfazer ---------- */
+const HCAMPOS=[["nome","Nome"],["sobrenome","Sobrenome"],["nivel","Nível"],["raca","Raça",v=>(RID(v)||{}).sing||v||"—"],["classe","Classe",v=>(CID(v)||{}).nome||v||"—"],["vit","Vitórias"],["unica.nome","Habilidade única"],["arma.nome","Arma"],["skin","Estilo",v=>v?(SKINS.find(s=>s.id===v)||{}).nome:"igual ao site"]];
+STATS.forEach(s=>HCAMPOS.push(["a."+s.k,s.nome]));
+const HSNAP=new Map(),UNDO=new Map(),REDO=new Map();let hT=null,uT=null,uLock=false;
+const pick=f=>{const o={};HCAMPOS.forEach(([p])=>o[p]=getP(f,p));return o};
+const usnap=f=>{const o=syncObj(f);delete o.foto;delete o.fotoOrig;delete o.hist;return JSON.stringify(o)};
+function qolOpen(f){if(!HSNAP.has(f.id))HSNAP.set(f.id,pick(f));if(!UNDO.has(f.id))UNDO.set(f.id,[usnap(f)])}
+function qolTrack(){
+  const f=curF();if(!f||uLock)return;qolOpen(f);f.upd=Date.now();
+  clearTimeout(uT);uT=setTimeout(()=>{const s=usnap(f),st=UNDO.get(f.id);if(st[st.length-1]!==s){st.push(s);if(st.length>60)st.shift();REDO.set(f.id,[])}},500);
+  clearTimeout(hT);hT=setTimeout(()=>{
+    const a=HSNAP.get(f.id),b=pick(f),add=[];
+    HCAMPOS.forEach(([p,l,fm])=>{if(String(a[p]??"")!==String(b[p]??"")){const F=fm||(v=>v===""||v==null?"—":v);add.push(`${l}: ${F(a[p])} → ${F(b[p])}`)}});
+    if(add.length){f.hist=(f.hist||[]).concat(add.map(txt=>({t:Date.now(),txt}))).slice(-40);HSNAP.set(f.id,b);uLock=true;LS.set("comp:fichas",FICHAS);if(typeof syncKick==="function")syncKick();uLock=false}
+  },2200);
+}
+function desfazer(redo){
+  const f=curF();if(!f)return;qolOpen(f);const st=UNDO.get(f.id),rd=REDO.get(f.id)||[];
+  if(!redo){if(st.length<2){toast("Nada pra desfazer");return}rd.push(st.pop());REDO.set(f.id,rd)}else{if(!rd.length){toast("Nada pra refazer");return}st.push(rd.pop())}
+  const o=JSON.parse(st[st.length-1]),keep={foto:f.foto,fotoOrig:f.fotoOrig,hist:f.hist,step:f.step,estiloVisto:f.estiloVisto,id:f.id,nivel:f.nivel,rolou:f.rolou,rolls:f.rolls,rollLog:f.rollLog};
+  Object.keys(f).forEach(k=>delete f[k]);Object.assign(f,fixF(o),keep);uLock=true;saveNow();uLock=false;HSNAP.set(f.id,pick(f));rerenderKeep();toast(redo?"Refeito":"Desfeito");snd("back");
+}
+
+/* ---------- atalhos ---------- */
+document.addEventListener("keydown",e=>{
+  if(!$("#search").hidden||(window.AR&&AR.on))return;
+  const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||document.activeElement.isContentEditable;
+  const v=(location.hash||"").slice(1).split(".")[0];
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&v.startsWith("ficha-")){
+    const k=e.key.toLowerCase();
+    if(k==="z"&&!typing){e.preventDefault();desfazer(e.shiftKey);return}
+    if(k==="y"&&!typing){e.preventDefault();desfazer(true);return}
+  }
+  if(typing||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(v.startsWith("ficha-")){const f=curF();if(f&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();goStep(f,f.step+(e.key==="ArrowRight"?1:-1));snd(e.key==="ArrowRight"?"next":"back")}}
+  if(v==="ficha"&&(e.key==="n"||e.key==="N")){e.preventDefault();const b=document.querySelector('[data-act="nova"]');b&&b.click()}
+},true);
+
+/* ---------- card pra compartilhar ---------- */
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function wrap(c,txt,x,y,w,lh,max){const ws=String(txt).split(/\s+/);let line="",n=0;for(let i=0;i<ws.length;i++){const tst=line?line+" "+ws[i]:ws[i];if(c.measureText(tst).width>w&&line){if(++n>=max){c.fillText(line.replace(/[,.;:]?$/,"…"),x,y);return}c.fillText(line,x,y);y+=lh;line=ws[i]}else line=tst}c.fillText(line,x,y)}
+async function gerarCard(f){
+  const x=calcF(f);if(!x){toast("Termina raça e classe primeiro");return}
+  toast("Gerando o card…");
+  const cs=getComputedStyle(document.documentElement),V=k=>cs.getPropertyValue(k).trim();
+  const skin=document.documentElement.dataset.skin,acc=f.cor||"#8fdcff",bg=V("--bg")||"#030406",bg2=V("--bg2")||"#0a0c11",fg=V("--fg")||"#eef2fa",mu=V("--muted")||"#98a0b3";
+  const serif=skin==="terminal"?"VT323, monospace":skin==="dossie"?"'Special Elite', monospace":skin==="menu"?"Cinzel, Georgia, serif":"Merriweather, Georgia, serif";
+  const body="'Hanken Grotesk', system-ui, sans-serif";
+  try{await document.fonts.ready}catch(e){}
+  const W=1200,H=630,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,bg2);g.addColorStop(1,bg);c.fillStyle=g;c.fillRect(0,0,W,H);
+  const rg=c.createRadialGradient(250,280,10,250,280,520);rg.addColorStop(0,acc+"55");rg.addColorStop(1,"transparent");c.fillStyle=rg;c.fillRect(0,0,W,H);
+  if(skin==="terminal"){c.fillStyle="#5dff8a10";for(let y=0;y<H;y+=4)c.fillRect(0,y,W,1)}
+  c.strokeStyle=acc;c.lineWidth=3;rr(c,14,14,W-28,H-28,22);c.stroke();
+  // retrato
+  const src=(retrato(f).match(/src="([^"]+)"/)||[])[1];
+  c.save();rr(c,48,48,420,534,20);c.clip();const pg=c.createRadialGradient(258,250,20,258,300,420);pg.addColorStop(0,acc+"40");pg.addColorStop(1,bg);c.fillStyle=pg;c.fillRect(48,48,420,534);
+  if(src){try{const im=await loadImg(src);const kk=f.foto&&f.cortar!==false?Math.min(420/im.width,534/im.height):Math.max(420/im.width,534/im.height);const w=im.width*kk,h=im.height*kk;c.drawImage(im,48+(420-w)/2,48+(534-h)*(f.foto?.5:.12),w,h)}catch(e){}}
+  c.restore();c.strokeStyle=acc;c.lineWidth=4;rr(c,48,48,420,534,20);c.stroke();
+  // texto
+  const X=510;const R=x.r,C=x.c;
+  c.fillStyle=R.lin==="ouro"?"#ffd84a":"#ff3348";c.font=`600 16px ${body}`;c.fillText((LIN[R.lin].curto+(f.alcunha?" · "+f.alcunha:"")).toUpperCase(),X,92);
+  c.fillStyle=fg;let fs=64;c.font=`900 ${fs}px ${serif}`;const nm=nomeF(f);while(c.measureText(nm).width>W-X-60&&fs>30){fs-=2;c.font=`900 ${fs}px ${serif}`}
+  c.shadowColor=acc;c.shadowBlur=24;c.fillText(nm,X,92+fs);c.shadowBlur=0;
+  const y0=92+fs+44;c.font=`600 22px ${body}`;c.fillStyle=acc;c.fillText([R.vars?R.vars[f.vari||0].nome:R.sing,C.nome,"Nível "+x.n].join("  ·  "),X,y0);
+  // stats
+  const sy=y0+34,cw=(W-X-60)/4;STATS.forEach((s,i)=>{const cx=X+(i%4)*cw,cy=sy+Math.floor(i/4)*86;c.fillStyle=bg2;rr(c,cx,cy,cw-12,74,12);c.fill();c.strokeStyle=acc+"55";c.lineWidth=1.5;c.stroke();c.fillStyle=fg;c.font=`700 34px ${body}`;c.fillText(String(x.base[s.k]),cx+16,cy+42);c.fillStyle=mu;c.font=`600 13px ${body}`;c.fillText(s.nome.toUpperCase(),cx+16,cy+62)});
+  const hy=sy+86*2+8;c.fillStyle=fg;c.font=`700 20px ${body}`;c.fillText(`HP ${fmt(x.o.hp)}   ·   ${x.o.acoes} ações por turno   ·   Golpe ${fmt(x.o.fis+x.o.skcac)}`,X,hy+8);
+  if(f.unica.nome){c.fillStyle=acc;c.font=`700 20px ${serif}`;c.fillText("✯ "+f.unica.nome,X,hy+50);c.fillStyle=mu;c.font=`400 17px ${body}`;wrap(c,f.unica.efeito||"",X,hy+76,W-X-60,24,2)}
+  // marca
+  try{const ic=await loadImg("img/a-icone.webp");c.drawImage(ic,W-96,H-92,52,52)}catch(e){}
+  c.fillStyle=mu;c.font=`600 15px ${body}`;c.textAlign="right";c.fillText("API//CULTURA"+(f.jogador?"  ·  jogador: "+f.jogador:""),W-104,H-58);c.textAlign="left";
+  cv.toBlob(b=>{if(!b){toast("Não deu pra gerar a imagem");return}mostrarCard(cv.toDataURL("image/png"),b,slug(nm)+".png")},"image/png");
+}
+function mostrarCard(url,blob,nome){
+  let m=$("#cardModal");if(!m){m=document.createElement("div");m.id="cardModal";m.className="search";document.body.appendChild(m)}
+  m.innerHTML=`<div class="sbox cardbox" role="dialog" aria-label="Card da ficha"><img src="${url}" alt="Card da ficha"><div class="btns"><button class="btn pri" type="button" data-cm="baixar">Baixar .png</button><button class="btn" type="button" data-cm="copiar">Copiar imagem</button><button class="btn" type="button" data-cm="fechar">Fechar</button></div><p class="note">Dá pra colar direto no Discord depois de copiar.</p></div>`;
+  m.hidden=false;snd("ok");
+  m.onclick=async e=>{const a=e.target.closest("[data-cm]");if(e.target===m||a&&a.dataset.cm==="fechar"){m.hidden=true;return}if(!a)return;
+    if(a.dataset.cm==="baixar")baixar(nome,blob);
+    if(a.dataset.cm==="copiar"){try{await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);toast("Imagem copiada")}catch(err){toast("O navegador não deixou copiar. Usa Baixar.")}}};
+}
+document.addEventListener("keydown",e=>{const m=$("#cardModal");if(e.key==="Escape"&&m&&!m.hidden)m.hidden=true});
+
+/* ---------- customização do site ---------- */
+const UIC=Object.assign({acc:"",anim:"cheia",fs:"m"},LS.get("comp:ui",{}));
+function applyUI(){const r=document.documentElement;if(UIC.acc){r.style.setProperty("--aether",UIC.acc)}else r.style.removeProperty("--aether");r.dataset.anim=UIC.anim;r.dataset.fs=UIC.fs}
+applyUI();
+function uiCustomHTML(){
+  return `<span class="sp-h">Cor de destaque do site</span><div class="swatches sp-sw"><button type="button" class="swdef" data-uiacc="" aria-pressed="${!UIC.acc}" aria-label="Padrão do estilo">↺</button>${CORES.map(c=>`<button type="button" style="--c:${c}" data-uiacc="${c}" aria-pressed="${UIC.acc===c}" aria-label="Cor ${c}"></button>`).join("")}</div>
+  <span class="sp-h">Animações</span><div class="seg sp-seg">${[["cheia","Cheias"],["leve","Leves"],["off","Nenhuma"]].map(([k,l])=>`<button type="button" data-uianim="${k}" aria-pressed="${UIC.anim===k}">${l}</button>`).join("")}</div>
+  <span class="sp-h">Tamanho do texto</span><div class="seg sp-seg">${[["p","Menor"],["m","Normal"],["g","Maior"]].map(([k,l])=>`<button type="button" data-uifs="${k}" aria-pressed="${UIC.fs===k}">${l}</button>`).join("")}</div>`;
+}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-uiacc],[data-uianim],[data-uifs]");if(!t)return;e.stopPropagation();
+  if(t.dataset.uiacc!==undefined)UIC.acc=t.dataset.uiacc;if(t.dataset.uianim)UIC.anim=t.dataset.uianim;if(t.dataset.uifs)UIC.fs=t.dataset.uifs;
+  LS.set("comp:ui",UIC);applyUI();paintSkinPop();snd("click");setTimeout(()=>{if(typeof fitTitles==="function")fitTitles()},60)},true);
+
 
 /* =================== SONS DO SITE =================== */
 const UIS=Object.assign({on:true,vol:.55},LS.get("comp:som",{}));
@@ -2701,7 +3126,7 @@ function render(){
   if(lastV!==v){view.style.animation="none";void view.offsetWidth;view.style.animation=""}
   document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.r===top)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   const cur=$("#nav a[aria-current]"); if(cur&&cur.scrollIntoView){try{cur.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}}
-  wireImgs(); fitTitles(); skinFor(v); afterFicha(v); if(v==="arena")startArena();
+  wireImgs(); fitTitles(); skinFor(v); afterMundo(v); afterFicha(v); if(v==="arena")startArena();
   if(v==="simulador")bindSim();
   if(v==="classes")document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;try{localStorage.setItem("comp:filtro",filtro)}catch(e){}const y=scrollY;render();scrollTo(0,y)});
   const t=v.startsWith("raca-")?RID(v.slice(5)):v.startsWith("classe-")?CID(v.slice(7)):v.startsWith("ficha-")&&FID(v.slice(6))?{nome:nomeF(FID(v.slice(6)))}:null;
@@ -2741,7 +3166,7 @@ FUSOES.forEach(([a,b,n])=>IDX.push({t:n,s:`Mistura Astética · ${a} + ${b}`,h:"
 STATS.forEach(s=>IDX.push({t:s.nome,s:`Status · ${s.ab}`,h:"atributos.stat-"+s.k,k:s.desc+Object.values(s.marcos).join(" "),kind:"Status"}));
 [["Criação de ficha","criacao","nome sobrenome peso altura d20 nível inicial"],["Habilidade única","unica","passiva ativa um efeito nível 3"],["Corrente do turno","corrente","ordem ações ataque parado quebra magia defesa recuo"],["Dano e crítico","dano","crítico 20 natural resistência defender"],["Vida zerada","queda","morte dt d20 queda"],["Progressão","progressao","proficiência marcos"],["Conceitos básicos","basicos","dono do turno pontos por nível ações zenix"]].forEach(([t,a,k])=>IDX.push({t,s:"Regra",h:"regras."+a,k,kind:"Regra"}));
 GLOSS.forEach(([t,d])=>IDX.push({t,s:"Glossário",h:"regras.glossario",k:d,kind:"Termo"}));
-IDX.push({t:"Rosiemary",s:"Reino · Mundo",h:"mundo.reinos",k:"maliss frederic louivert era sombria reino ascendido",kind:"Reino"});
+REINOS_SEED.forEach(r=>IDX.push({t:r.nome,s:"Reino · Mundo",h:"mundo.reinos",k:r.texto+" "+r.criador+" "+r.personagens,kind:"Reino"}));
 FONTES.forEach(([t,d])=>IDX.push({t,s:"Fonte de poder",h:"mundo.fontes",k:d,kind:"Mundo"}));
 IDX.forEach(i=>{i.nt=norm(i.t);i.nk=norm(i.s+" "+i.k)});
 let sel=0,res=[];

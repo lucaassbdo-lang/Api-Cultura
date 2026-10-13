@@ -20,4 +20,11 @@ O `netlify.toml` manda publicar a pasta `public`, então não importa o que esti
 - Salva sozinho; quem está com a ficha aberta recebe mudanças em ~12 s.
 - Se duas pessoas mexem ao mesmo tempo, junta campo por campo (se for o mesmo campo, vale o último a salvar).
 - Fichas apagadas ficam na Lixeira por 30 dias.
-- Os dados ficam em Netlify → teu projeto → Blobs → store `fichas-mesa`.
+- Os dados ficam em Netlify → teu projeto → Blobs → stores `fichas-mesa` e `reinos-mesa`.
+
+## Reinos
+- Em Mundo → Reinos: criar, editar e apagar reinos direto no site (sem GitHub).
+- "Puxar de uma ficha (.html)" lê a ficha antiga e preenche o reino com a origem do personagem.
+
+## Importar fichas antigas
+- Em Fichas → "Importar ficha (.json ou .html)": aceita as fichas .html no modelo da ficha do Dias e converte pro construtor.
