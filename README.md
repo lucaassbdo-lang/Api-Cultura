@@ -1,32 +1,23 @@
 # API//CULTURA · Compêndio
 
-Site estático. Não precisa de build.
+Site do sistema do mestre j.ky, com fichas salvas na nuvem do Netlify.
 
-## Subir no Netlify
+## Estrutura
+- `public/` — o site (index.html, imagens, manifest)
+- `netlify/functions/fichas.mjs` — a API que guarda as fichas no Netlify Blobs
+- `package.json` — diz ao Netlify pra instalar o `@netlify/blobs`
+- `netlify.toml` — configuração (publica a pasta `public`, função em `netlify/functions`)
 
-**Jeito mais rápido:** abra https://app.netlify.com/drop e arraste esta pasta inteira (a que tem o `index.html`).
+## Como atualizar pelo GitHub
+1. No repositório, apague os arquivos antigos da raiz que não existem mais aqui (`index.html`, `img/`, `manifest.webmanifest`).
+2. Add file → Upload files → arraste TODO o conteúdo desta pasta (as pastas `public` e `netlify` inteiras + os arquivos soltos).
+3. Commit. O Netlify publica sozinho.
 
-**Com repositório (atualiza sozinho a cada push):**
-1. Suba esta pasta num repositório do GitHub.
-2. No Netlify: Add new site → Import an existing project → escolha o repositório.
-3. Build command: deixe vazio. Publish directory: `.`
-4. Deploy.
+O `netlify.toml` manda publicar a pasta `public`, então não importa o que estiver escrito no painel em "Publish directory".
 
-## O que tem aqui
-- `index.html`: o site inteiro (rotas por `#`, então não precisa de redirect).
-- `img/`: artes, banners, ícones.
-- `manifest.webmanifest`: permite instalar como app no celular.
-- `netlify.toml`: cache longo nas imagens.
-
-## Arena
-- Aba **⚔ Arena**: luta 3D pra 2 jogadores no mesmo PC (teclado ou dois controles).
-- O motor 3D (three.js) carrega do cdnjs na primeira vez que alguém abre a Arena.
-
-## Retratos
-- Imagem enviada na ficha tem o fundo liso removido automaticamente no navegador, com controle de força do recorte, zoom e posição.
-- O fundo atrás dos retratos muda conforme o estilo (API//CULTURA, Menu clássico, Dossiê, Terminal).
-
-## Observações
-- As fichas ficam salvas no navegador de quem monta (localStorage). Pra trocar de aparelho, use **Baixar .json** e **Importar .json**.
-- Fichas montadas na versão do claude.ai não aparecem aqui automaticamente: baixe o .json lá e importe aqui.
-- Pra trocar uma imagem, substitua o arquivo em `img/` com o mesmo nome (`a-` = arte, `b-` = banner).
+## Fichas na nuvem
+- Todo mundo com o link vê e edita todas as fichas.
+- Salva sozinho; quem está com a ficha aberta recebe mudanças em ~12 s.
+- Se duas pessoas mexem ao mesmo tempo, junta campo por campo (se for o mesmo campo, vale o último a salvar).
+- Fichas apagadas ficam na Lixeira por 30 dias.
+- Os dados ficam em Netlify → teu projeto → Blobs → store `fichas-mesa`.
