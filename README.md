@@ -27,4 +27,7 @@ O `netlify.toml` manda publicar a pasta `public`, então não importa o que esti
 - "Puxar de uma ficha (.html)" lê a ficha antiga e preenche o reino com a origem do personagem.
 
 ## Importar fichas antigas
-- Em Fichas → "Importar ficha (.json ou .html)": aceita as fichas .html no modelo da ficha do Dias e converte pro construtor.
+- Em Fichas → "Importar ficha (.json ou .html)": aceita as fichas .html no modelo da ficha do Dias.
+- A ficha entra inteira (mapa, imagens, arsenal, companions, arena) e abre com o visual dela. O botão "🎨 Usar o visual do site" troca pro modelo do site e volta.
+- Dá pra escolher junto o `data/ficha.json` do site da ficha: se ele for mais novo, os dados dele entram.
+- O que mudar dentro da ficha salva na mesa como qualquer outra ficha.
