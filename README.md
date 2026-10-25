@@ -1,33 +1,40 @@
-# API//CULTURA · Compêndio
+# Mounteria · Compêndio
 
-Site do sistema do mestre j.ky, com fichas salvas na nuvem do Netlify.
+Site do sistema Mounteria, com contas, fichas, hall ao vivo, guildas e party salvos na nuvem do Netlify.
 
 ## Estrutura
 - `public/` — o site (index.html, imagens, manifest)
-- `netlify/functions/fichas.mjs` — a API que guarda as fichas no Netlify Blobs
+- `netlify/functions/` — a API: fichas, lugares, 2d20, contas, party, guildas, hall e backup do mestre
+- `netlify/lib/` — peças usadas pelas funções (`auth.mjs` das contas e `trava.mjs` do 2d20)
 - `package.json` — diz ao Netlify pra instalar o `@netlify/blobs`
-- `netlify.toml` — configuração (publica a pasta `public`, função em `netlify/functions`)
+- `netlify.toml` — publica a pasta `public` e usa as funções de `netlify/functions`
 
-## Como atualizar pelo GitHub
-1. No repositório, apague os arquivos antigos da raiz que não existem mais aqui (`index.html`, `img/`, `manifest.webmanifest`).
-2. Add file → Upload files → arraste TODO o conteúdo desta pasta (as pastas `public` e `netlify` inteiras + os arquivos soltos).
-3. Commit. O Netlify publica sozinho.
+## Subir pelo GitHub
+1. Repositório separado do API//CULTURA.
+2. Add file → Upload files → **arraste** as pastas `public` e `netlify` inteiras e os arquivos soltos (`package.json`, `netlify.toml`, `README.md`). Não use o seletor de arquivos: ele não pega pastas.
+3. No Netlify: Add new project → Import an existing project → GitHub → esse repositório. Não precisa mexer no Configure.
 
-O `netlify.toml` manda publicar a pasta `public`, então não importa o que estiver escrito no painel em "Publish directory".
+## Primeiro acesso do mestre
+1. Abra o site, clique em **Entrar ou criar conta** → **Criar conta** e marque **Sou o mestre da mesa**.
+2. A primeira conta marcada vira o mestre. Depois disso, só o mestre promove outras contas (Party → Contas da mesa).
+3. Opcional: em Netlify → Site configuration → Environment variables, crie `SESSAO_SEGREDO` com um texto longo qualquer. Sem ela, o site gera um segredo sozinho e guarda na nuvem.
 
-## Fichas na nuvem
-- Todo mundo com o link vê e edita todas as fichas.
-- Salva sozinho; quem está com a ficha aberta recebe mudanças em ~12 s.
-- Se duas pessoas mexem ao mesmo tempo, junta campo por campo (se for o mesmo campo, vale o último a salvar).
-- Fichas apagadas ficam na Lixeira por 30 dias.
-- Os dados ficam em Netlify → teu projeto → Blobs → stores `fichas-mesa` e `reinos-mesa`.
+## O que o mestre pode
+- Abrir e mexer em qualquer ficha. Na ficha aparece a caixa **Mestre**: dar skill, dar item, moedas, contribuição, trocar o dono e zerar o 2d20 do dono.
+- Criar party e passar o código. Na party ele vê todas as fichas com HP, mana e sanidade, zera o 2d20 de raça ou de classe de quem quiser e tira gente da party.
+- Hall do RPG: editar os locais, narrar, publicar missões no mural (com destaque) e avisos, limpar a conversa de um local.
+- Backup: baixa tudo da mesa num .json e restaura de volta.
 
-## Reinos
-- Em Mundo → Reinos: criar, editar e apagar reinos direto no site (sem GitHub).
-- "Puxar de uma ficha (.html)" lê a ficha antiga e preenche o reino com a origem do personagem.
+## Players
+- Cada player cria a conta dele. A ficha fica com o dono: outros players só veem.
+- Entram na party com o código, jogam no hall e criam guildas com chat.
 
-## Importar fichas antigas
-- Em Fichas → "Importar ficha (.json ou .html)": aceita as fichas .html no modelo da ficha do Dias.
-- A ficha entra inteira (mapa, imagens, arsenal, companions, arena) e abre com o visual dela. O botão "🎨 Usar o visual do site" troca pro modelo do site e volta.
-- Dá pra escolher junto o `data/ficha.json` do site da ficha: se ele for mais novo, os dados dele entram.
-- O que mudar dentro da ficha salva na mesa como qualquer outra ficha.
+## Nuvem
+- Fichas apagadas ficam 30 dias na Lixeira.
+- Stores no Netlify → projeto → Blobs: `fichas-mounteria`, `lugares-mounteria`, `rolagens-mounteria`, `contas-mounteria` e `social-mounteria`.
+- Senhas são guardadas com hash (scrypt), nunca em texto.
+
+## 2d20
+- Raça e classe: 2d20, vale o maior dado. Cada um tem 2 chances e fica o melhor resultado. Quem rola é o servidor.
+- Vale por conta e por PC: as chances usadas numa conta ficam gravadas naquele PC também. Só o mestre zera.
+- O IP não é guardado: vira um código embaralhado (hash). Gente na mesma rede divide a rolagem do PC.

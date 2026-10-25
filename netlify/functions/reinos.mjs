@@ -6,7 +6,7 @@ import { getStore } from "@netlify/blobs";
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 const okId = (id) => typeof id === "string" && /^[a-z0-9-]{2,40}$/.test(id);
 export default async (req) => {
-  const store = getStore({ name: "reinos-mesa", consistency: "strong" });
+  const store = getStore({ name: "lugares-mounteria", consistency: "strong" });
   const id = new URL(req.url).pathname.replace(/^\/api\/reinos\/?/, "").split("/").filter(Boolean)[0];
   try {
     if (!id) {

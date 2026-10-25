@@ -1,10 +1,10 @@
 {
-  "name": "API//CULTURA · Compêndio",
-  "short_name": "API//CULTURA",
+  "name": "Mounteria · Compêndio",
+  "short_name": "Mounteria",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#030406",
-  "theme_color": "#030406",
+  "background_color": "#0c0712",
+  "theme_color": "#0c0712",
   "lang": "pt-BR",
   "icons": [
     {

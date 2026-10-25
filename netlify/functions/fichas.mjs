@@ -6,6 +6,8 @@
 // DELETE /api/fichas/:id                → manda pra lixeira
 // POST   /api/fichas/:id/restaurar      → tira da lixeira
 import { getStore } from "@netlify/blobs";
+import { ipDe, chave, lerRolagem, maior, TIPOS } from "../lib/trava.mjs";
+import { quem, ehMestre, contas, slugNome } from "../lib/auth.mjs";
 
 const MAX = 4 * 1024 * 1024;
 const TRINTA_DIAS = 30 * 24 * 3600 * 1000;
@@ -27,8 +29,8 @@ async function lerComEtag(store, key) {
 }
 const okId = (id) => typeof id === "string" && /^[a-z0-9]{4,24}$/.test(id);
 
-export default async (req) => {
-  const store = getStore({ name: "fichas-mesa", consistency: "strong" });
+export default async (req, ctx) => {
+  const store = getStore({ name: "fichas-mounteria", consistency: "strong" });
   const url = new URL(req.url);
   const [id, acao] = url.pathname.replace(/^\/api\/fichas\/?/, "").split("/").filter(Boolean);
   try {
@@ -57,6 +59,9 @@ export default async (req) => {
       return json({ ficha: r.data, etag: r.etag });
     }
 
+    const eu = req.method === "GET" ? null : await quem(req);
+    if (req.method !== "GET" && !eu) return json({ erro: "Entre na sua conta pra mexer nas fichas.", login: true }, 401);
+    const pode = (d) => !d || !d.dono || d.dono === eu.id || ehMestre(eu);
     if (req.method === "PUT") {
       const txt = await req.text();
       if (txt.length > MAX) return json({ erro: "ficha grande demais" }, 413);
@@ -64,6 +69,36 @@ export default async (req) => {
       const f = body && body.ficha;
       if (!f || typeof f !== "object" || Array.isArray(f)) return json({ erro: "ficha inválida" }, 400);
       f.id = id; f.upd = Date.now();
+      // sub-raça e sub-classe só passam se o 3d20 DESTE PC alcança o dado
+      const ant = await lerComEtag(store, key);
+      const velho = (ant && ant.data) || {};
+      if (ant && !pode(velho)) return json({ semPermissao: true, erro: "Só o dono da ficha ou o mestre podem mexer nela.", ficha: velho, etag: ant.etag }, 403);
+      if (ehMestre(eu) && f.dono && f.dono !== velho.dono) {
+        const c = await contas().get("c/" + slugNome(f.dono), { type: "json" });
+        f.dono = c ? c.id : velho.dono || eu.id; f.donoNome = c ? c.nome : velho.donoNome || eu.nome;
+      } else { f.dono = velho.dono || eu.id; f.donoNome = velho.donoNome || (velho.dono ? "" : eu.nome); }
+      f.trava = Object.assign({}, velho.trava || {});
+      let rol = null;
+      for (const campo of ["raca", "classe"]) {
+        const req2 = TIPOS[campo][f[campo]];
+        if (!req2) { delete f.trava[campo]; continue; }
+        if (velho[campo] === f[campo] && velho.trava && velho.trava[campo]) continue; // já validada antes
+        if (ehMestre(eu)) { f.trava[campo] = "mestre"; continue; } // o mestre pode dar qualquer uma
+        rol = rol || (await lerRolagem(chave(ipDe(req, ctx)), eu.id));
+        if (maior(rol[campo]) < req2) {
+          return json({ bloqueado: true, campo, volta: velho[campo] || "", precisa: req2, tirou: maior(rol[campo]) }, 403);
+        }
+        f.trava[campo] = chave(ipDe(req, ctx)).slice(0, 6);
+      }
+      // nível, rank, contribuição e skills: só o mestre mexe
+      let corrigida = false;
+      if (!ehMestre(eu)) {
+        const vm = velho.mesa || {}, antes = JSON.stringify([f.nivel, f.mesa && f.mesa.rank, f.mesa && f.mesa.contrib, f.mesa && (+f.mesa.fe || 0), f.skills || []]);
+        f.nivel = ant ? (velho.nivel || 1) : 1;
+        f.mesa = Object.assign({}, f.mesa || {}, { rank: ant ? (vm.rank || "F") : "F", contrib: ant ? (+vm.contrib || 0) : 0, fe: ant ? (+vm.fe || 0) : 0 });
+        f.skills = ant ? (velho.skills || []) : [];
+        corrigida = antes !== JSON.stringify([f.nivel, f.mesa.rank, f.mesa.contrib, +f.mesa.fe || 0, f.skills]);
+      }
       const opts = body.etag ? { onlyIfMatch: body.etag } : { onlyIfNew: true };
       const w = await store.setJSON(key, f, opts);
       if (!w.modified) {
@@ -74,11 +109,12 @@ export default async (req) => {
         }
         return json({ conflito: true, ficha: cur.data, etag: cur.etag }, 409);
       }
-      return json({ etag: w.etag });
+      return json(corrigida ? { etag: w.etag, corrigida: true, ficha: f } : { etag: w.etag });
     }
 
     if (req.method === "DELETE") {
       const cur = await store.get(key, { type: "json" });
+      if (cur && !pode(cur)) return json({ erro: "Só o dono da ficha ou o mestre podem apagar." }, 403);
       if (cur) { cur._apagada = Date.now(); await store.setJSON("t/" + id, cur); await store.delete(key); }
       return json({ ok: true });
     }
@@ -86,6 +122,7 @@ export default async (req) => {
     if (req.method === "POST" && acao === "restaurar") {
       const t = await store.get("t/" + id, { type: "json" });
       if (!t) return json({ erro: "não está na lixeira" }, 404);
+      if (!pode(t)) return json({ erro: "Só o dono da ficha ou o mestre podem restaurar." }, 403);
       delete t._apagada; t.upd = Date.now();
       const w = await store.setJSON(key, t, { onlyIfNew: true });
       if (!w.modified) return json({ erro: "já existe uma ficha com esse id" }, 409);
