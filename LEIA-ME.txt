@@ -1,0 +1,44 @@
+API//CULTURA · terminal — pronto pro GitHub + Netlify
+=====================================================
+
+O QUE TEM AQUI (76 arquivos, cabe num envio só do GitHub)
+  site/                     o site (o que os jogadores abrem)
+  netlify/functions/mesa.mjs  o "servidor" da mesa: guarda TUDO que é criado
+  netlify.toml              diz pro Netlify onde está o site e o servidor
+  package.json              a única peça que o servidor precisa (@netlify/blobs)
+  fonte.zip                 código-fonte pra editar depois (python3 build.py)
+
+PASSO A PASSO
+  1. GitHub: crie um repositório novo (pode ser privado).
+  2. "Add file" > "Upload files". Arraste TUDO que está DENTRO desta pasta
+     (site, netlify, netlify.toml, package.json, fonte.zip, LEIA-ME.txt).
+     O netlify.toml e o package.json têm que ficar na raiz do repositório.
+     Clique "Commit changes".
+  3. Netlify: "Add new project" > "Import an existing project" > GitHub >
+     escolha o repositório. Não precisa mexer em nada: o netlify.toml já
+     diz tudo (Build command vazio, Publish directory "site"). Clique Deploy.
+  4. Pronto. Abra o link que o Netlify der. Nos Créditos > bastidores aparece
+     "conectado ao Netlify". O armazenamento (Netlify Blobs) é criado sozinho
+     na primeira gravação, sem conta nem chave.
+
+NÃO use o "Netlify Drop" (arrastar a pasta): ele não liga o servidor e nada salva.
+
+O QUE FICA SALVO PRA TODO MUNDO
+  fichas, níveis, pontos e ganhos que o mestre dá, pedidos, inventário, itens,
+  habilidades, perks, companions, lojas, anúncios, canais e missões, jornais,
+  reinos, linha do tempo, calendário e diário de viagem, arquivos e sessões,
+  ZYX, Ao-Connect, chat, figurinhas, disquetes customizados, imagens e vídeos
+  (até 5 MB cada). As mudanças chegam pros outros em poucos segundos.
+  Não funciona no Netlify: ligação de voz do chat.
+
+CRÉDITOS DO PLANO GRÁTIS DO NETLIFY
+  Cada publicação nova gasta 15 créditos (de 300 por mês). Junte as mudanças
+  antes de publicar. O uso normal da mesa gasta pouco.
+
+ECONOMIA DE CRÉDITOS (já ligada)
+  - Aba escondida por mais de 5 min: o site para de perguntar e atualiza na hora quando a pessoa volta.
+  - Parado há 2 min: pergunta a cada 12 s; no primeiro clique atualiza na hora.
+  - O Netlify guarda a resposta de "mudou algo?" por 3 s e entrega a mesma pra todo mundo.
+  - Músicas grandes só baixam quando forem tocar.
+  - Imagens, vídeos e sons ficam guardados no navegador por 7 dias.
+    Trocou uma imagem? Dá um nome novo pro arquivo, senão quem já abriu vê a antiga por até 7 dias.

@@ -1,17 +1,12 @@
+# API//CULTURA — o site fica em "site/" e o servidor da mesa em "netlify/functions/"
 [build]
-  publish = "public"
+  publish = "site"
+  functions = "netlify/functions"
 
 [functions]
-  directory = "netlify/functions"
   node_bundler = "esbuild"
 
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-
-# imagens, vídeos e sons: o navegador guarda por 7 dias e não pergunta de novo
+# imagens, vídeos e sons: o navegador guarda por 7 dias e não pergunta de novo a cada visita
 [[headers]]
   for = "/som/*"
   [headers.values]
@@ -29,7 +24,15 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 [[headers]]
+  for = "/menu/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
   for = "/aoconnect.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/arauto.webp"
   [headers.values]
     Cache-Control = "public, max-age=604800"
 [[headers]]
@@ -50,6 +53,18 @@
     Cache-Control = "public, max-age=604800"
 [[headers]]
   for = "/fundo.webm"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/ic-bib.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/ic-cws.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/ic-merc.webp"
   [headers.values]
     Cache-Control = "public, max-age=604800"
 [[headers]]

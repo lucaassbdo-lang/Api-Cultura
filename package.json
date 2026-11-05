@@ -1,6 +1,8 @@
 {
-  "name": "api-cultura-mesa",
+  "name": "api-cultura",
   "private": true,
   "type": "module",
-  "dependencies": { "@netlify/blobs": "^11.1.4" }
+  "dependencies": {
+    "@netlify/blobs": "^9.1.6"
+  }
 }
