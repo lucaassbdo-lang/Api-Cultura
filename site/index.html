@@ -5539,6 +5539,9 @@ div.mwAd{cursor:default}
 .gnUndo{font:inherit;font-size:11px;padding:3px 7px;cursor:pointer;border:1px solid rgba(255,122,122,.5);background:transparent;color:#ff9a9a}
 .gnUndo[data-certo="1"]{background:#ff5a5a;color:#0a0f14}
 
+.gnFalta{display:grid;gap:6px;padding:10px 12px;margin-bottom:10px;border:1px solid #ff8a4a;background:rgba(255,138,74,.08)}
+.gnFalta b{color:#ffb07a}.gnFalta span{font-size:12px;opacity:.8}.gnFalta .sysBt{justify-self:start}
+
 /* ================= ARQUIVO DE DISQUETES ================= */
 #scFichas{--sel:#6ff0ff;background:#050608;color:var(--fg);overflow:hidden}
 .dsSala{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
@@ -15288,9 +15291,20 @@ function gnRegraClasse(f){ /* os pontos da classe só podem morar nos status que
   const fora=STATS.filter(s=>c.emK.indexOf(s.k)<0).reduce((a,s)=>a+Math.max(0,(+f.st[s.k]||0)-piso[s.k]),0);
   return {c, livre:Math.max(0,acima-c.pts), fora};
 }
+/* quanto a ficha devia ter no total (livres × nível + classe + pontos do mestre) contra o que ela tem.
+   Ficha importada às vezes chega sem os pontos da classe: aqui dá pra receber o que falta. */
+function gnFalta(f){
+  const r=RID(f.raca)||{}, c=CID(f.classe)||{}, d=fx(f), piso=gnPiso(f), nv=Math.max(1,+f.nv||1);
+  const doMestre=(d.ganhos||[]).reduce((a,g)=>a+(g.tipo==="pontos"?(+g.v||0):0),0);
+  const esperado=(r.livres||3)*nv+(+c.pts||0)+doMestre;
+  const tem=STATS.reduce((a,s)=>a+Math.max(0,(+f.st[s.k]||0)-piso[s.k]),0)+Math.max(0,+d.guardados||0);
+  return Math.max(0,esperado-tem);
+}
 function blocoPontos(f){
   const d=fx(f), g=Math.max(0,+d.guardados||0), piso=gnPiso(f), aberto=GN_ED||g>0, rc=gnRegraClasse(f);
   return `<div class="sysBloco gnPts"><h4>pontos de status <button type="button" class="admBt" data-gned="1">${GN_ED?"pronto":"editar pontos"}</button></h4>
+    ${gnFalta(f)?`<div class="gnFalta"><b>faltam ${gnFalta(f)} pontos nessa ficha</b><span>${esc(String((RID(f.raca)||{}).livres||3))} livres × nível ${Math.max(1,+f.nv||1)} + ${+(CID(f.classe)||{}).pts||0} da classe${(fx(f).ganhos||[]).some(g=>g.tipo==="pontos")?" + pontos do mestre":""}. Ficha importada costuma chegar sem os da classe.</span>
+      <button type="button" class="sysBt" data-gnfalta="1">receber ${gnFalta(f)} pontos</button></div>`:""}
     <div class="gnGuard"><b>${g} ponto${g===1?"":"s"} livre${g===1?"":"s"}</b><span>${aberto?"+ põe, − tira e devolve pro banco":"toca em editar pra mexer"}</span></div>
     ${aberto?`<div class="gnEd">${STATS.map(s=>{const v=+f.st[s.k]||0,pode=v>piso[s.k];
       const bloq=rc&&rc.c.emK.indexOf(s.k)<0&&rc.fora>=rc.livre;
@@ -15314,6 +15328,9 @@ function blocoGanhos(f){
 }
 document.addEventListener("click",e=>{
   const t=e.target, f=S.ficha; if(!f||!t.closest)return;
+  if(t.closest("[data-gnfalta]")){const n=gnFalta(f);if(!n)return;const d=fx(f);d.guardados=(+d.guardados||0)+n;GN_ED=true;
+    d.ganhos=d.ganhos||[];d.ganhos.unshift({at:Date.now(),visto:true,id:"g"+Date.now().toString(36),tipo:"outro",txt:"acerto da ficha: +"+n+" pontos",acerto:n,R:{guard:n},motivo:"pontos que faltavam (livres × nível + classe)"});
+    sOk&&sOk();fichaSalva&&fichaSalva(f);gnRepinta();return}
   if(t.closest("[data-gned]")){GN_ED=!GN_ED;tClick&&tClick();gnRepinta();return}
   const mais=t.closest("[data-gnmais]"); if(mais){const d=fx(f),k=mais.dataset.gnmais;if(+d.guardados>0){
       const rc=gnRegraClasse(f);if(rc&&rc.c.emK.indexOf(k)<0&&rc.fora>=rc.livre){nvToast&&nvToast("Os pontos da classe só entram em "+rc.c.em+".");return}
