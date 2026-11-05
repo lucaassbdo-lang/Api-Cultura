@@ -1637,7 +1637,7 @@ details.fcStat[open]>summary{border-bottom:1px solid var(--dkl)}
 .itCard.ch:hover{border-color:var(--dkw)}
 .itFoto{display:block;aspect-ratio:1;background:#02080d;border:1px solid var(--dkl);overflow:hidden;
   display:grid;place-items:center}
-.itFoto img{width:100%;height:100%;object-fit:cover}
+.itFoto img{width:100%;height:100%;object-fit:contain}
 .itFoto i{width:22px;height:22px;border:1px dashed var(--dkf);display:block;
   clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
 .itCard b{font:500 13px/1.25 var(--term);color:var(--dkt);font-weight:500;overflow-wrap:anywhere}
@@ -1713,7 +1713,7 @@ details.fcStat[open]>summary{border-bottom:1px solid var(--dkl)}
 .eqSlot:hover{border-color:var(--dk);transform:translateY(-2px)}
 .eqSlot .eqFoto{display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;
   background:#02080d;border:1px solid var(--dkl)}
-.eqSlot .eqFoto img{width:100%;height:100%;object-fit:cover}
+.eqSlot .eqFoto img{width:100%;height:100%;object-fit:contain}
 .eqSlot .eqFoto i{width:26px;height:26px;border:1px dashed var(--dkf);display:block;
   clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
 .eqSlot small{font:400 10.5px/1 var(--term);letter-spacing:.09em;text-transform:uppercase;color:var(--dkw)}
@@ -1822,7 +1822,7 @@ details.fcStat[open]>summary{border-bottom:1px solid var(--dkl)}
 .janFoto{display:grid;gap:7px;justify-items:center;width:126px}
 .janRet{width:126px;aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;
   background:#02080d;border:1px solid var(--dkf)}
-.janRet img{width:100%;height:100%;object-fit:cover}
+.janRet img{width:100%;height:100%;object-fit:contain}
 .janRet i{font-style:normal;font:400 10px/1.2 var(--term);letter-spacing:.08em;color:var(--dkf)}
 .janUp,.janTira{width:100%;text-align:center;padding:6px 8px;border:1px solid var(--dkf);cursor:pointer;
   background:none;color:var(--dkd);font:400 10.5px/1 var(--term);letter-spacing:.08em;
@@ -1892,6 +1892,17 @@ details.pkSec[open]>summary i{transform:rotate(-135deg) translateY(-2px);border-
 .fcImpAviso{margin:0;font:400 11.5px/1.5 var(--term);color:var(--dkf);font-style:italic}
 .fcImpAviso.ok{color:var(--dkok);font-style:normal}
 .fcImpAviso.ruim{color:var(--dkr);font-style:normal}
+
+/* fotos de item, companion e forma: a imagem cabe inteira na caixa (ajuste no editor) */
+.eqSlot .eqFoto,.itFoto,.cpFoto,.janRet{position:relative}
+.eqSlot .eqFoto img.fAj,.itFoto img.fAj,.cpFoto img.fAj,.janRet img.fAj{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.fAjBox{display:grid;gap:6px;margin-top:8px;padding:8px;border:1px solid var(--dkl);background:rgba(0,0,0,.25)}
+.fAjModo{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.fAjModo button,.fAjZera{font:inherit;font-size:11px;letter-spacing:.06em;padding:5px 4px;cursor:pointer;border:1px solid var(--dkl);background:transparent;color:inherit;text-transform:uppercase}
+.fAjModo button.on{background:var(--dk);color:#02080d;border-color:var(--dk)}
+.fAjBox label{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:6px;font-size:11px;opacity:.85}
+.fAjBox input[type=range]{width:100%;accent-color:var(--dk)}
+.fAjZera{opacity:.7}
 
 /* ============ o monitor de fósforo: a leitura de um registro ============
    Outra máquina dentro do terminal. Verde, bojudo, com mira e onda. */
@@ -9660,7 +9671,13 @@ const G_TIPOS=[["fis","ataque básico corpo a corpo","dano físico",[]],
  ["mag","magia","dano mágico",[]],["mist","fonte mística (Almas)","dano místico",[]]];
 function golpe(f){
   const t=calcFicha(f), m=sim(f), g=m.g, c=CID(f.classe)||{}, P=id=>pkNv(f,id);
-  const dH=(S.fx&&S.fx[f.id])||{}, H=(g.hab!==""&&g.hab!=null&&(dH.hab||[])[+g.hab])||null;
+  const dH=(S.fx&&S.fx[f.id])||{};let H=null, slotA=g.armaSlot;
+  const ha=String(g.hab==null?"":g.hab).match(/^a:([^:]+):(\d+)$/);
+  if(ha){const it=(dH.eq||{})[ha[1]], h=it&&itOk(it)&&(it.habs||[])[+ha[2]];
+    if(h){const base=!h.dano||h.dano==="arma"?(it.danoTipo||"fis"):h.dano;
+      H={n:h.n,danoTipo:base,usaSkill:true,fixo:+h.fixo||0,scales:h.st&&+h.x?[{st:h.st,x:+h.x}]:[],bx:+h.bx||0};
+      if(!h.dano||h.dano==="arma")slotA=ha[1]}}
+  else H=(g.hab!==""&&g.hab!=null&&(dH.hab||[])[+g.hab])||null;
   let gt=g.tipo;
   if(H){const b=H.danoTipo||"fis";gt=b==="fis"?(H.usaSkill!==false?"skcac":"fis"):b==="dist"?(H.usaSkill!==false?"skdist":"dist"):b==="nenhum"?"nenhum":b}
   const tp=gt==="nenhum"?["nenhum","","",[]]:(G_TIPOS.find(x=>x[0]===gt)||G_TIPOS[0]), passos=[];
@@ -9668,10 +9685,12 @@ function golpe(f){
   let v=tp[2]?(t[tp[2]]||0):0; if(tp[2])passos.push([tp[2],v]);
   tp[3].forEach(k=>{v+=t[k]||0;passos.push([k,t[k]||0])});
   const sk=Math.max(0,+g.skill||0); let ar=Math.max(0,+g.arma||0), arN="scale da arma", arBx=0;
-  if(g.armaSlot){const d=(S.fx&&S.fx[f.id])||{};
-    const it=g.armaSlot==="forma"?formaAtiva(f):((d.eq||{})[g.armaSlot]);
-    if(it&&(g.armaSlot==="forma"||itOk(it))){const sc=itScale(it,t._st,t), mu=g.armaSlot==="forma"?formaMult(f,it):1;
-      ar=Math.floor(sc.v*mu); arN=(g.armaSlot==="forma"?"dano da forma ":"")+it.n+(sc.txt?" ("+sc.txt+(mu>1?" × 1,5":"")+")":""); arBx=+it.bx||0}}
+  let arPas=0, arPasN="";
+  if(slotA){const d=(S.fx&&S.fx[f.id])||{};
+    const it=slotA==="forma"?formaAtiva(f):((d.eq||{})[slotA]);
+    if(it&&(slotA==="forma"||itOk(it))){const sc=itScale(it,t._st,t), mu=slotA==="forma"?formaMult(f,it):1;
+      ar=Math.floor(sc.v*mu); arN=(slotA==="forma"?"dano da forma ":"")+it.n+(sc.txt?" ("+sc.txt+(mu>1?" × 1,5":"")+")":""); arBx=+it.bx||0;
+      if(slotA!=="forma"){arPas=itBxPassivo(it);arPasN=itHabsOk(it).filter(h=>(h.tp||"passiva")==="passiva"&&+h.bx).map(h=>h.n).join(", ")}}}
   if(H){const hs=itScale(H,t._st,t);if(hs.v){v+=hs.v;passos.push([H.n+" ("+hs.txt+")",hs.v])}}
   else if(sk){v+=sk;passos.push(["scale da skill",sk])}
   if(ar){v+=ar;passos.push([arN,ar])}
@@ -9686,6 +9705,7 @@ function golpe(f){
   if(gt==="mag"&&t.xMag)xs.push([SEM_CATALISADOR.includes(f.raca)?"Catalisador Interno":"Afinidade Primordial",t.xMag]);
   if(m.fortif)xs.push(["Fortificação Interior",.2]);
   if(arBx)xs.push(["bônus da arma",arBx]);
+  if(arPas)xs.push([arPasN||"passivas da arma",arPas]);
   if(H&&+H.bx)xs.push(["bônus da habilidade",+H.bx]);
   if(+g.bonus)xs.push(["outros bônus",+g.bonus]);
   const mult=1+xs.reduce((a,x)=>a+x[1],0);
@@ -9781,7 +9801,7 @@ function simHTML(f){
     <div class="smDuas">
       <div class="smGrupo"><b>um golpe seu</b>
         <div class="smLinha">
-          ${sl("g.hab","habilidade",String(m.g.hab==null?"":m.g.hab),[["","nenhuma"]].concat(((fx(f).hab)||[]).map((h,i)=>[String(i),h.n||"sem nome"]).filter((x,i)=>{const h=fx(f).hab[i];return h&&(h.cat==="ataque"||h.cat==="debuff"||h.cat==="controle")})))}
+          ${sl("g.hab","habilidade",String(m.g.hab==null?"":m.g.hab),[["","nenhuma"]].concat(((fx(f).hab)||[]).map((h,i)=>[String(i),h.n||"sem nome"]).filter((x,i)=>{const h=fx(f).hab[i];return h&&(h.cat==="ataque"||h.cat==="debuff"||h.cat==="controle")})).concat(equipados(f).flatMap(([k,it])=>(it.habs||[]).map((h,i)=>[h,i]).filter(([h])=>h&&h.n&&h.tp==="ativa"&&h.dano&&itHabsOk(it).includes(h)).map(([h,i])=>["a:"+k+":"+i,"⚔ "+it.n+" · "+h.n]))))}
           ${(m.g.hab===""||m.g.hab==null)?sl("g.tipo","tipo",m.g.tipo,G_TIPOS.map(x=>[x[0],x[1]])):""}
           ${sl("g.armaSlot","arma",m.g.armaSlot,[["","escrever o scale"]].concat(equipados(f).filter(([k,it])=>it.cat==="arma"||it.cat==="catalisador").map(([k,it])=>[k,it.n])).concat(formaAtiva(f)?[["forma","forma: "+formaAtiva(f).n]]:[]))}
           ${(m.g.hab===""||m.g.hab==null)?nm("g.skill","scale da skill",m.g.skill):""}${m.g.armaSlot?"":nm("g.arma","scale da arma",m.g.arma)}
@@ -10247,7 +10267,7 @@ FC_PAG.inventario=f=>{
   const slot=k=>{const s=SLOTS[k], e=d.eq[k];
     const e2=e||{};
     return `<button class="eqSlot ${e2.n?"":"vazio"} ${e2.n&&!e2.ok?"pend":""}" type="button" data-itv="eq:${k}">
-      <span class="eqFoto">${e2.foto?`<img src="${e2.foto}" alt="">`:`<i></i>`}</span>
+      <span class="eqFoto">${e2.foto?fotoImg(e2):`<i></i>`}</span>
       <small>${esc(s[0])}${e2.rank?" · rank "+esc(e2.rank):""}</small>
       <b>${esc(e2.n||"vazio")}</b>
       <u>${esc(e2.n?(itResumo(e2,calcFicha(f)._st,calcFicha(f))||[e2.dano,e2.tipo].filter(Boolean).join(" · ")||e2.info||"sem números")+(e2.ok?"":" · aguardando o mestre"):"toca pra criar")}</u></button>`};
@@ -10278,7 +10298,7 @@ function caixaItens(arr,tipo,tit,sub){
   return `<div class="sysBloco"><h4>${esc(tit)} · ${arr.length}<small class="h4s">${esc(sub)}</small></h4>
     ${arr.length?`<div class="itGrade">${arr.map((it,i)=>`
       <article class="itCard ${tipo==="chave"?"ch":""}" data-ver="${tipo}" data-i="${i}">
-        <span class="itFoto">${it.foto?`<img src="${it.foto}" alt="">`:`<i></i>`}</span>
+        <span class="itFoto">${it.foto?fotoImg(it):`<i></i>`}</span>
         <b>${esc(it.n||"sem nome")}</b>
         ${it.nota?`<u>${esc(it.nota.slice(0,56))}</u>`:""}
         <button type="button" class="x" data-del="${tipo}" data-i="${i}" aria-label="Tirar">✕</button>
@@ -10532,6 +10552,10 @@ function energias(){
   const ex=Object.values(nvPega("energias")||{}).filter(e=>e&&e.n&&!e.del).map(e=>[e.n,e.tipo||"outra",e.id]);
   return ENERGIAS_BASE.concat(ex.filter(e=>!ENERGIAS_BASE.some(b=>b[0]===e[0])));
 }
+/* foto com encaixe: inteira (padrão) ou preenchendo, com zoom e posição escolhidos no editor */
+function fotoAjCss(o){const a=(o&&o.fotoAj)||{},z=Math.max(1,Math.min(4,+a.z||1)),x=a.x==null?50:+a.x,y=a.y==null?50:+a.y;
+  return `object-fit:${a.modo==="cobrir"?"cover":"contain"};object-position:${x}% ${y}%;transform:scale(${z});transform-origin:${x}% ${y}%`}
+const fotoImg=o=>o&&o.foto?`<img class="fAj" src="${o.foto}" alt="" style="${fotoAjCss(o)}">`:"";
 const stAb=k=>(STATS.find(s=>s.k===k)||{ab:k}).ab;
 
 /* ---------- conta dos itens ---------- */
@@ -10546,6 +10570,10 @@ function itScale(it,st,t){
     .concat(so.map(k=>DANO_BASE[k]+(t?" "+num(t[DANO_BASE[k]]||0):""))).filter(Boolean).join(" + ");
   return {v,txt};
 }
+/* habilidades da arma que já liberaram (nível do item ≥ "libera no nível") */
+function itHabsOk(it){const nv=Math.max(1,+it.nv||1);return (it.habs||[]).filter(h=>h&&h.n&&(!+h.lib||+h.lib<=nv))}
+/* passivas da arma: o +x de dano entra em todo golpe com ela */
+const itBxPassivo=it=>itHabsOk(it).filter(h=>(h.tp||"passiva")==="passiva").reduce((a,h)=>a+(+h.bx||0),0);
 function equipados(f){
   const d=(S.fx&&S.fx[f.id])||{}, eq=d.eq||{};
   return Object.keys(SLOTS).map(k=>[k,eq[k]]).filter(([,it])=>itOk(it));
@@ -10556,6 +10584,7 @@ function itBonus(f){
     o.vida+=+it.vida||0; o.res+=+it.res||0; o.red+=+it.red||0;
     STATS.forEach(s=>o.st[s.k]+=+((it.st||{})[s.k])||0);
     (it.dados||[]).forEach(x=>{if(x&&(+x.v||x.txt))o.dados.push([it.n,(+x.v>0?"+":"")+(+x.v||"")+" "+(x.txt||"")])});
+    itHabsOk(it).forEach(h=>{if(+h.dado)o.dados.push([it.n+" · "+h.n,(+h.dado>0?"+":"")+(+h.dado)+" no dado"+(h.dadoEm?" de "+h.dadoEm:"")+((h.tp||"passiva")==="ativa"?" (ao usar)":"")])});
   });
   return o;
 }
@@ -10581,14 +10610,17 @@ const MOLDE={
   ["scales","scale · X por ponto","lista",[["st","status","sel",STATS.map(s=>[s.k,s.n])],["x","por ponto","num"]],o=>o.cat==="arma"||o.cat==="catalisador"],
   ["soma","scale · soma também o dano inteiro de","multi",SOMA_DANOS,o=>o.cat==="arma"||o.cat==="catalisador"],
   ["bx","bônus de dano (x)","num",null,o=>o.cat==="arma"||o.cat==="catalisador"],
-  ["sec","defesa e bônus"],
+  ["sec","defesa, status e bônus no dado"],
   ["red","redução de dano (%)","num"],["res","resistência fixa","num"],["vida","vida extra","num"],
   ["st","status (somam no número final)","stats"],
   ["dados","bônus no dado","lista",[["v","+/−","num"],["txt","em quê","txt"]]],
   ["sec","habilidades e efeitos"],
   ["habs","habilidades","lista",[["n","nome","txt"],["tp","tipo","sel",[["passiva","passiva"],["ativa","ativa"]]],["lib","libera no nível","num"],
     ["cd","cooldown (turnos)","num"],["usos","usos","sel",[["","—"],["turno","1x por turno"],["batalha","1x por batalha"],["sessao","1x por sessão"],["dia","1x por dia"]]],
-    ["sc","scale da habilidade","txt"],["ef","efeito","area"]]],
+    ["dano","dano (ativa)","sel",[["","sem dano"],["arma","golpe da arma"],["fis","físico"],["dist","à distância"],["mag","mágico"],["mist","místico (Almas)"]]],
+    ["st","scale: status","sel",[["","—"]].concat(STATS.map(s=>[s.k,s.n]))],["x","scale: X por ponto","num"],["fixo","dano fixo extra","num"],
+    ["bx","+ dano (0,1 = 10%)","num"],["dado","+ no dado","num"],["dadoEm","dado de quê","txt"],
+    ["sc","anotação do scale","txt"],["ef","efeito","area"]]],
   ["nvs","efeitos por nível","lista",[["n","nome do nível","txt"],["ef","o que faz","area"]]],
   ["debs","efeitos no inimigo","lista",[["ef","efeito","txt"],["dur","duração (turnos)","num"],["ac","acumula?","sel",[["nao","não acumula"],["sim","acumula"]]]]],
   ["sec","loja e mochila"],
@@ -10668,9 +10700,11 @@ function itPreview(){
   if(!S.ficha)return "";
   const f=S.ficha, {molde,obj}=itJan, t=calcFicha(f), st=t._st;
   if(molde==="item"&&(obj.cat==="arma"||obj.cat==="catalisador")){
-    const s=itScale(obj,st,t), bk=DANO_BASE[obj.danoTipo||"fis"], base=t[bk]||0, mx=1+(+obj.bx||0), tot=Math.floor((base+s.v)*mx);
+    const s=itScale(obj,st,t), bk=DANO_BASE[obj.danoTipo||"fis"], base=t[bk]||0, pas=itBxPassivo(obj), mx=1+(+obj.bx||0)+pas, tot=Math.floor((base+s.v)*mx);
+    const at=itHabsOk(obj).filter(h=>h.tp==="ativa"&&h.dano);
     return `<div class="itPrev"><small>ataque básico com essa arma</small><b>${num(tot)}</b>
-      <u>${esc(bk)} ${num(base)} + scale total ${num(s.v)}${mx>1?" × "+fmtX(mx):""}</u>
+      <u>${esc(bk)} ${num(base)} + scale total ${num(s.v)}${mx>1?" × "+fmtX(mx):""}${pas?" (passivas +"+fmtX(pas)+")":""}</u>
+      ${at.map(h=>`<u>${esc(h.n)}: aparece no simulador como habilidade</u>`).join("")}
       <u>scale total: ${esc(s.txt||"nenhum")}</u>
       <u>Esse é o número que entra no simulador. Skill, crítico e bônus somam por cima.</u></div>`;
   }
@@ -10700,9 +10734,12 @@ function itPinta(){
       <button type="button" class="janX" id="janX" aria-label="Fechar">✕</button></div>
     <div class="janCorpo itCorpo">
       <div class="janFoto">
-        <span class="janRet" id="janRet">${obj.foto?`<img src="${obj.foto}" alt="">`:`<i>sem foto</i>`}</span>
+        <span class="janRet" id="janRet">${obj.foto?fotoImg(obj):`<i>sem foto</i>`}</span>
         <label class="janUp">escolher foto<input type="file" accept="image/*" id="itFile" hidden></label>
-        ${obj.foto?`<button type="button" class="janTira" data-itfoto="0">tirar</button>`:""}
+        ${obj.foto?`<button type="button" class="janTira" data-itfoto="0">tirar</button>
+        <div class="fAjBox"><div class="fAjModo">${[["","inteira"],["cobrir","preencher"]].map(([k,n])=>`<button type="button" class="${((obj.fotoAj||{}).modo||"")===k?"on":""}" data-fajm="${k}">${n}</button>`).join("")}</div>
+          ${[["z","zoom",1,4,.05,1],["x","← →",0,100,1,50],["y","↑ ↓",0,100,1,50]].map(([k,n,a,b,st,pd])=>{const v=(obj.fotoAj||{})[k];return `<label><span>${n}</span><input type="range" min="${a}" max="${b}" step="${st}" value="${v==null?pd:v}" data-faj="${k}"></label>`}).join("")}
+          <button type="button" class="fAjZera" data-fajm="zera">voltar ao padrão</button></div>`:""}
         <div id="itPrev">${itPreview()}</div>
       </div>
       <div class="itSecs">${secs.map(s=>`<details class="itSec" ${["o básico","a forma","dano","números","vida e dano","efeitos calculados"].includes(s.t)?"open":""}><summary>${esc(s.t)}</summary>
@@ -10764,7 +10801,9 @@ document.addEventListener("click",e=>{
   if(t.closest("#janX")||(t.closest("#fcJan")&&!t.closest("[role=dialog]"))){itJan=null;return}
   const ad=t.closest("[data-itadd]"); if(ad){const p=ad.dataset.itadd;(itJan.obj[p]=itJan.obj[p]||[]).push({});itRepinta();return}
   const dl=t.closest("[data-itdel]"); if(dl){const ps=dl.dataset.itdel.split("."), j=+ps.pop();itGet(ps.join(".")).splice(j,1);itRepinta();return}
-  if(t.closest("[data-itfoto]")){itJan.obj.foto="";itRepinta();return}
+  if(t.closest("[data-itfoto]")){itJan.obj.foto="";itJan.obj.fotoAj=null;itRepinta();return}
+  const fm=t.closest("[data-fajm]"); if(fm){const a=itJan.obj.fotoAj=Object.assign({},itJan.obj.fotoAj||{});
+    if(fm.dataset.fajm==="zera")itJan.obj.fotoAj=null;else a.modo=fm.dataset.fajm;itRepinta();return}
   if(t.closest("[data-itsalva]")){itSalva();itJan=null;return}
   const f=S.ficha, d=f&&fx(f);
   if(t.closest("[data-itequipa]")){const s=$("#itSlot").value, velho=d.eq[s];
@@ -10793,7 +10832,7 @@ function caixaMochila(f){
   return `<div class="sysBloco"><h4>mochila · ${d.itens.length}<small class="h4s">toca num item pra abrir, editar ou equipar</small></h4>
     ${d.itens.length?`<div class="itGrade">${d.itens.map((it,i)=>`
       <article class="itCard" data-itv="itens:${i}">
-        <span class="itFoto">${it.foto?`<img src="${it.foto}" alt="">`:`<i></i>`}</span>
+        <span class="itFoto">${it.foto?fotoImg(it):`<i></i>`}</span>
         <b>${esc(it.n||"sem nome")}${+it.qtd>1?" ×"+it.qtd:""}</b>
         <u>${esc((IT_CAT.find(c=>c[0]===it.cat)||["","item"])[1])}${it.cat&&it.cat!=="outro"&&!it.ok?" · aguardando o mestre":""}${itResumo(it,st,calcFicha(f))?" · "+esc(itResumo(it,st,calcFicha(f))):""}</u>
         <button type="button" class="x" data-del="item" data-i="${i}" aria-label="Tirar">✕</button>
@@ -10817,7 +10856,7 @@ FC_PAG.companions=f=>{
     const C=compCalc(c,f), vm=C.vida, va=c.vidaAt===undefined||c.vidaAt===""?vm:+c.vidaAt;
     const habs=(c.habs||[]).filter(h=>h&&h.n).map(h=>h.n+": "+cpHabTexto(h,f,c));
     return `<article class="cpCard" data-itv="comp:${i}">
-      <span class="cpFoto">${c.foto?`<img src="${c.foto}" alt="">`:`<i>sem foto</i>`}</span>
+      <span class="cpFoto">${c.foto?fotoImg(c):`<i>sem foto</i>`}</span>
       <div class="cpTx">
         <b>${esc(c.n||"sem nome")}</b>
         <u>${esc(c.tipo||"aliado")}${c.nv?" · nv "+esc(c.nv):""} · ${c.modo==="completo"?"ficha completa":"passivo"}</u>
@@ -10836,7 +10875,7 @@ function blocoFormas(f){
   return `<div class="sysBloco"><h4>transformações · ${F2.length}<small class="h4s">transformar troca os números da ficha e do simulador</small></h4>
     ${F2.length?`<div class="cpGrade">${F2.map((fo,i)=>{const mu=formaMult(f,fo), s=itScale(fo,t._st,t);
       return `<article class="cpCard ${m.forma===i?"on":""}" data-itv="formas:${i}">
-      <span class="cpFoto">${fo.foto?`<img src="${fo.foto}" alt="">`:`<i>sem foto</i>`}</span>
+      <span class="cpFoto">${fo.foto?fotoImg(fo):`<i>sem foto</i>`}</span>
       <div class="cpTx"><b>${esc(fo.n||"sem nome")}</b>
         <u>${esc((PRESETS_FORMA.find(p=>p[0]===fo.preset)||["","forma"])[1])}${mu>1?" · ×1,5 Quimerista":""}</u>
         <p>${esc([s.v?"dano "+num(Math.floor(s.v*mu)):"",fo.attr,fo.dur].filter(Boolean).join(" · ")||(fo.ds||"").slice(0,90)||"sem descrição")}</p>
@@ -11006,6 +11045,11 @@ function cpHabTexto(h,f,c){
   return efTexto({tp:h.cat,alvo:h.alvo,fixo:v,dur:0},{classe:"",raca:"",id:f.id,st:f.st,nome:f.nome});
 }
 
+/* arrastar os controles mexe só na foto (sem redesenhar o editor inteiro) */
+document.addEventListener("input",e=>{const el=e.target;if(!itJan||!el.dataset||!el.dataset.faj)return;
+  const a=itJan.obj.fotoAj=Object.assign({},itJan.obj.fotoAj||{});a[el.dataset.faj]=+el.value;
+  const im=document.querySelector("#janRet img");if(im)im.style.cssText=fotoAjCss(itJan.obj)});
+
 /* ===== batalha.js: a aba de combate, no estilo de um HUD de RPG ===== */
 /* Tudo aqui é estado da luta (vida atual, turno, cooldowns). Não é salvo na fita. */
 
@@ -11135,7 +11179,7 @@ FC_PAG.batalha=f=>{
   </div>
 
   <div class="btEq">${equipados(f).length?equipados(f).map(([k,it])=>`<button type="button" class="btIt" data-itv="eq:${k}">
-      <span>${it.foto?`<img src="${it.foto}" alt="">`:`<i></i>`}</span><b>${esc(it.n)}</b><u>${esc(SLOTS[k][0])}${it.rank?" · "+esc(it.rank):""}</u></button>`).join("")
+      <span>${it.foto?fotoImg(it):`<i></i>`}</span><b>${esc(it.n)}</b><u>${esc(SLOTS[k][0])}${it.rank?" · "+esc(it.rank):""}</u></button>`).join("")
     :`<p class="vazio">Nada equipado. Equipa na aba Inventário (o mestre aprova).</p>`}</div>
 
   <div class="btAcoes">
