@@ -6376,6 +6376,9 @@ div.mwAd{cursor:default}
 .mxLista b{font:400 15px/1.2 "VT323",monospace;color:#ff8a7c;letter-spacing:.08em}.mxLista span{font-size:13px;color:#cfc8be}
 @media (max-width:600px){.mxLista div{grid-template-columns:1fr}}
 
+.leve #scExtras::before{background-image:url(menu/m/sala.webp)}
+.leve #scJogo .jgFundo{background:radial-gradient(60% 70% at 70% 40%,rgba(180,64,47,.1),transparent 70%),linear-gradient(90deg,rgba(40,40,42,.6),transparent 50%),url(menu/m/sala.webp) center/cover no-repeat}
+
 </style>
 
 <div id="app">
@@ -6797,6 +6800,10 @@ div.mwAd{cursor:default}
 
 <script>
 
+/* celular (principalmente iPhone): o Safari fecha a página se ela gasta memória demais.
+   No modo leve a música toca em streaming, o menu usa imagens menores e vídeo escondido fica pausado. */
+const LEVE=(()=>{try{const u=navigator.userAgent||"";return /iP(hone|ad|od)/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)||matchMedia("(pointer:coarse)").matches}catch(e){return false}})();
+if(LEVE)document.documentElement.classList.add("leve");
 /* ===== a nuvem da mesa: o que todo mundo vê ===== */
 /* Uma coleção = um conjunto de documentos {id: corpo}. Com o banco do artifact, tudo fica
    compartilhado entre quem abre o link. Sem ele (prévia, teste local), cai no navegador. */
@@ -7343,8 +7350,10 @@ function corta(buf,n){
     nb.copyToChannel(buf.getChannelData(c).subarray(atraso,atraso+n),c);
   return nb;
 }
+const MUSICAS=["ost","amb","cria","acervo","term"];
 async function carrega(nome){
   if(BUF[nome])return BUF[nome];
+  if(LEVE&&MUSICAS.includes(nome)){BUF[nome]=true;return true}   /* no celular a música não vira PCM na memória */
   if(nome==="ost"&&PRE_OST){const pb=await PRE_OST;if(pb&&!BUF[nome]){BUF[nome]=corta(pb,AMOSTRAS[nome]);return BUF[nome]}}
   const r=await fetch(SONS[nome]);
   if(!r.ok)throw new Error(nome);
@@ -7378,6 +7387,7 @@ let musQuer=null;
 function tocaMusica(nome,segs){
   segs=segs||2.4;
   if(!AC)return;
+  if(LEVE)return tocaMusicaLeve(nome,segs);
   const t=AC.currentTime;
   musQuer=nome||null;
   /* música grande só baixa quando for tocar */
@@ -7448,6 +7458,7 @@ async function ligaSom(){
   const t0=Date.now();
   try{
     if(!AC)montaGrafo();
+    if(LEVE)melPrepara();
     if(AC.state==="suspended")await AC.resume();
     await Promise.all(["entrada","hover","ok","escolha"].map(n=>carrega(n).catch(()=>{})));
     Promise.all(["thover","tclick","tdisk","tvolta","voz"].map(n=>carrega(n).catch(()=>{})));
@@ -7483,9 +7494,41 @@ const sMove=()=>bip(620,.07,"triangle",.03);
 const sVolta=()=>{if(S.som)toca("ok",{vol:.85,exclusivo:true})};
 const sDado=()=>{for(let i=0;i<7;i++)setTimeout(()=>bip(180+Math.random()*420,.05,"square",.022),i*85)};
 
+/* ---- modo leve: dois <audio> que se revezam, ligados no mesmo grafo (fade e volume iguais) ---- */
+const MEL=[];
+function melPrepara(){ /* roda dentro do clique: o iOS só deixa tocar depois elemento que já tocou num toque */
+  if(MEL.length||!AC)return;
+  for(let i=0;i<2;i++){const el=new Audio();el.preload="none";el.playsInline=true;
+    let g=null;try{const src=AC.createMediaElementSource(el);const corte=AC.createBiquadFilter();corte.type="lowshelf";corte.frequency.value=95;corte.gain.value=-3;
+      g=AC.createGain();g.gain.value=0;src.connect(corte);corte.connect(g);g.connect(gMus)}catch(e){}
+    el.src=SONS.hover;const p=el.play();if(p&&p.then)p.then(()=>el.pause()).catch(()=>{});
+    MEL.push({el,g,nome:null,t:null})}
+}
+function melSolta(m,t,segs){
+  try{m.g.gain.cancelScheduledValues(t);m.g.gain.setTargetAtTime(0,t,segs/3.2)}catch(e){}
+  clearTimeout(m.t);m.t=setTimeout(()=>{if(musNo!==m){try{m.el.pause()}catch(e){}m.nome=null}},(segs+.5)*1000);
+}
+function tocaMusicaLeve(nome,segs){
+  melPrepara(); if(!MEL.length)return;
+  const t=AC.currentTime;
+  if(!nome){MEL.forEach(m=>{if(m.nome)melSolta(m,t,segs)});musNo=null;return}
+  if(musNo&&musNo.nome===nome&&!musNo.el.paused)return;
+  const url=nome==="meuMenu"?BUF.meuMenuUrl:SONS[nome]; if(!url)return;
+  const m=MEL.find(x=>x!==musNo&&!x.nome)||MEL.find(x=>x!==musNo)||MEL[0];
+  MEL.forEach(x=>{if(x!==m&&x.nome)melSolta(x,t,segs)});
+  clearTimeout(m.t);
+  const el=m.el; m.nome=nome;
+  if(!el.src||!el.src.endsWith(url))el.src=url;
+  el.loop=nome!=="ost"; el.onended=nome==="ost"?()=>{el.currentTime=6;el.play().catch(()=>{})}:null;  /* o laço volta pros 6s, já emendado */
+  try{el.currentTime=0}catch(e){}
+  el.play().catch(()=>{});
+  if(m.g){try{m.g.gain.cancelScheduledValues(t);m.g.gain.setValueAtTime(0,t);m.g.gain.setTargetAtTime(1,t,segs/3.2)}catch(e){}}
+  musNo=m;
+}
+
 /* a trilha do menu já vem baixada e decodificada antes do clique, pra tocar junto com a abertura */
 let PRE_OST=null;
-try{const oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,48000);
+if(!LEVE)try{const oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,48000);
   PRE_OST=fetch(SONS.ost).then(r=>r.ok?r.arrayBuffer():null).then(b=>b?oc.decodeAudioData(b):null).catch(()=>null)}catch(e){}
 
 
@@ -15551,6 +15594,8 @@ async function menuTrilha(){
   if(!m){if(MUS_NOME!=="ost"){MUS_NOME="ost";if(cenaAgora==="titulo"||cenaAgora==="config"||cenaAgora==="extras")tocaMusica("ost",2.2)}return}
   const u=await midiaUrl(m.url); if(!u||!AC)return;
   if(BUF.meuMenu&&MUS_NOME==="meuMenu"&&BUF.meuMenuUrl===u)return;
+  if(LEVE){BUF.meuMenu=true;BUF.meuMenuUrl=u;MUS_NOME="meuMenu";
+    if(cenaAgora==="titulo"||cenaAgora==="config"||cenaAgora==="extras")tocaMusica("meuMenu",2.4);return}
   try{
     const r=await fetch(u); const b=await AC.decodeAudioData(await r.arrayBuffer());
     BUF.meuMenu=b; BUF.meuMenuUrl=u; MUS_NOME="meuMenu";
@@ -16830,8 +16875,8 @@ function mnTelas(){
   const box=$("#mnTvs");if(!box||box.dataset.ok)return;box.dataset.ok="1";
   box.innerHTML=Object.keys(MN_TVS).map((k,i)=>{const t=MN_TVS[k];
     const dentro=t.meio
-      ?`<div class="mnMeio"><img src="menu/simbolo.webp" alt=""><b>TERMINAL</b><small>▶ unidade z12 · aperta enter</small></div>`
-      :`<img class="mnImg" src="menu/${t.img}.webp" alt="" style="--kb:${11+i%4*2.3}s;--kd:${-i*1.7}s">`;
+      ?`<div class="mnMeio"><img src="${LEVE?"menu/m/":"menu/"}simbolo.webp" alt=""><b>TERMINAL</b><small>▶ unidade z12 · aperta enter</small></div>`
+      :`<img class="mnImg" src="${LEVE?"menu/m/":"menu/"}${t.img}.webp" alt="" style="--kb:${11+i%4*2.3}s;--kd:${-i*1.7}s">`;
     return `<div class="mnTv${t.meio?" meio":""}" data-tv="${k}" style="transform:${mnMatriz(mnAbre(t.q,1.8),MN_TW,MN_TH)};--cor:${t.cor};--on:${MN_LIGA_T[k]}s">
       <div class="mnVidro">${dentro}
         <i class="mnChuv"></i><i class="mnFaixa" style="--fx:${5+i%3*1.6}s;--fd:${-i*.9}s"></i><i class="mnScan"></i>
@@ -17079,6 +17124,14 @@ document.addEventListener("pointerover",ev=>{const b=ev.target.closest&&ev.targe
 addEventListener("keydown",ev=>{if(cenaAgora==="titulo"&&(ev.key==="ArrowDown"||ev.key==="ArrowUp")&&$("#scTitulo").classList.contains("pronto"))mnSomHover()});
 mnTelas();mnDesenha();
 if(typeof cenaAgora!=="undefined"&&cenaAgora==="titulo")mnLiga();
+
+/* ===================== vídeo que não está na tela fica pausado ===================== */
+function vidAjusta(){document.querySelectorAll("video[autoplay],#termVid").forEach(v=>{
+  const ve=!v.closest("[hidden]")&&v.getClientRects().length>0&&!document.hidden;
+  if(ve){if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()})}
+if(LEVE){const s=document.getElementById("mnSala");if(s)s.src="menu/m/sala.webp"}
+setInterval(vidAjusta,1200);document.addEventListener("visibilitychange",vidAjusta);
+{const _tcV=trocaCena;trocaCena=function(){const r=_tcV.apply(this,arguments);setTimeout(vidAjusta,60);return r}}
 
 /* ===================================================================
    CRÉDITOS e a porta do mestre.
