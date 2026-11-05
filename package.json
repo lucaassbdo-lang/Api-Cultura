@@ -1,8 +1,6 @@
 {
-  "name": "mounteria",
+  "name": "api-cultura-mesa",
   "private": true,
   "type": "module",
-  "dependencies": {
-    "@netlify/blobs": "^11.1.4"
-  }
+  "dependencies": { "@netlify/blobs": "^11.1.4" }
 }
