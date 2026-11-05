@@ -6223,6 +6223,25 @@ div.mwAd{cursor:default}
 }
 @media (prefers-reduced-motion:reduce){#mnMao,.mnImg,.mnFaixa,.mnChuv,.mnBokeh{animation:none!important}}
 
+/* ===== modo leve (celular): menos camadas pro Safari desenhar ===== */
+.leve #mnMao,.leve .mnImg,.leve .mnFaixa,.leve .mnChuv,.leve .mnBokeh,.leve .mnMeio img{animation:none!important}
+.leve .mnBokeh,.leve .mnChuv,.leve .mnFaixa,.leve #mnPulso{display:none}
+.leve .mnImg,.leve .mnMeio img{filter:none}
+.leve .mnBorrao{filter:none;opacity:.6}
+.leve .mnVidro,.leve .mnTv.foco .mnVidro,.leve .mnTv.meio .mnVidro{box-shadow:inset 0 0 40px 8px rgba(0,0,0,.8)}
+.leve #mnSala{filter:grayscale(.5) contrast(1.1) brightness(.85);transition:none}
+.leve #mnLuzSala{mix-blend-mode:normal;opacity:.3}
+.leve #mnGiro{transform-style:flat}
+.leve #mnMundo.mergulha{animation-name:mnMergL}
+@keyframes mnMergL{0%{transform:none;opacity:1}100%{transform:scale(1.18);opacity:.4}}
+.leve *,.leve *::before,.leve *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.sem-tvs #mnTvs{display:none}
+.sem-anim *,.sem-anim *::before,.sem-anim *::after{animation:none!important;transition:none!important}
+#rsAviso{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:100000;display:grid;gap:4px;padding:12px 40px 12px 14px;
+  background:#1a0606;border:1px solid #ff4a4a;color:#ffd9d9;font:13px/1.35 "VT323","Space Mono",monospace;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+#rsAviso b{color:#ff6b6b;font-size:15px}#rsAviso u{text-decoration:none;color:#fff}#rsAviso small{opacity:.75;font-size:11px;word-break:break-word}
+#rsAviso button{position:absolute;right:6px;top:6px;width:30px;height:30px;font:inherit;font-size:20px;background:none;border:0;color:#ffd9d9;cursor:pointer}
+
 /* ================= tela de espera: o drive lendo ================= */
 #scJogo{background:#060608;overflow-y:auto}
 #scJogo .jgFundo{position:absolute;inset:0;pointer-events:none;
@@ -6802,8 +6821,23 @@ div.mwAd{cursor:default}
 
 /* celular (principalmente iPhone): o Safari fecha a página se ela gasta memória demais.
    No modo leve a música toca em streaming, o menu usa imagens menores e vídeo escondido fica pausado. */
-const LEVE=(()=>{try{const u=navigator.userAgent||"";return /iP(hone|ad|od)/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)||matchMedia("(pointer:coarse)").matches}catch(e){return false}})();
+const URLQ=(()=>{try{return new URLSearchParams(location.search)}catch(e){return new URLSearchParams("")}})();
+/* ?sem=tvs,video,som,anim,zoom desliga partes (pra achar o que derruba o celular); ?leve=1 / ?leve=0 força o modo */
+const SEM=new Set((URLQ.get("sem")||"").split(",").map(x=>x.trim()).filter(Boolean));
+const LEVE=URLQ.get("leve")==="1"?true:URLQ.get("leve")==="0"?false:(()=>{try{const u=navigator.userAgent||"";return /iP(hone|ad|od)/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)||matchMedia("(pointer:coarse)").matches}catch(e){return false}})();
 if(LEVE)document.documentElement.classList.add("leve");
+SEM.forEach(x=>document.documentElement.classList.add("sem-"+x));
+/* rastro: cada etapa fica gravada. Se a página morrer (o Safari fecha sem avisar), na próxima abertura aparece onde parou */
+const RASTRO=(()=>{let ant=null;try{ant=JSON.parse(localStorage.getItem("acRastro")||"null")}catch(e){}
+  const eu={etapas:[],ini:Date.now(),fechou:false,ua:(navigator.userAgent||"").slice(0,160),leve:LEVE,sem:[...SEM]};
+  const grava=()=>{try{localStorage.setItem("acRastro",JSON.stringify(eu))}catch(e){}};
+  const passo=n=>{eu.etapas.push([n,Math.round((Date.now()-eu.ini)/100)/10]);if(eu.etapas.length>40)eu.etapas.splice(1,1);grava()};
+  addEventListener("pagehide",()=>{eu.fechou=true;grava()});
+  addEventListener("beforeunload",()=>{eu.fechou=true;grava()});
+  const caiu=ant&&!ant.fechou&&ant.etapas&&ant.etapas.length?ant:null;
+  return {passo,caiu,eu};
+})();
+RASTRO.passo("abriu");
 /* ===== a nuvem da mesa: o que todo mundo vê ===== */
 /* Uma coleção = um conjunto de documentos {id: corpo}. Com o banco do artifact, tudo fica
    compartilhado entre quem abre o link. Sem ele (prévia, teste local), cai no navegador. */
@@ -7387,6 +7421,7 @@ let musQuer=null;
 function tocaMusica(nome,segs){
   segs=segs||2.4;
   if(!AC)return;
+  if(typeof SEM!=="undefined"&&SEM.has("som"))return;
   if(LEVE)return tocaMusicaLeve(nome,segs);
   const t=AC.currentTime;
   musQuer=nome||null;
@@ -16892,10 +16927,11 @@ function mnTelas(){
 function mnFoco(){const W=innerWidth,H=innerHeight;return W<760?[W*.5,H*.33]:[W*.63,H*.5]}
 function mnPose(o){
   const W=innerWidth,H=innerHeight,k=Math.max(W/MN_W,H/MN_H),[sx,sy]=mnFoco();
-  const p=o.tv?mnCentro(o.tv):o.p, z=(o.z||1)*(W<760?1.15:1)*1.05;
+  const p=o.tv?mnCentro(o.tv):o.p;let z=(o.z||1)*(W<760?1.15:1)*1.05;
+  if(LEVE||SEM.has("zoom"))z=Math.min(z,1.9);   /* no celular a câmera chega menos perto: zoom alto obriga o Safari a desenhar a sala gigante */
   const s=k*z;let tx=sx-(p[0]+(o.dx||0))*s,ty=sy-(p[1]+(o.dy||0))*s;
   if(!o.livre){tx=Math.min(0,Math.max(W-MN_W*s,tx));ty=Math.min(0,Math.max(H-MN_H*s,ty))}
-  return {c:`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(4)})`,g:`rotateY(${o.ry||0}deg) rotateZ(${o.r||0}deg)`,z};
+  return {c:`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(4)})`,g:LEVE?`rotateZ(${o.r||0}deg)`:`rotateY(${o.ry||0}deg) rotateZ(${o.r||0}deg)`,z};
 }
 function mnMove(pl,dur,ease){
   const cena=$("#mnCena"),giro=$("#mnGiro");if(!cena||!giro)return;
@@ -17133,6 +17169,11 @@ if(LEVE){const s=document.getElementById("mnSala");if(s)s.src="menu/m/sala.webp"
 setInterval(vidAjusta,1200);document.addEventListener("visibilitychange",vidAjusta);
 {const _tcV=trocaCena;trocaCena=function(){const r=_tcV.apply(this,arguments);setTimeout(vidAjusta,60);return r}}
 
+/* celular: vídeo só em mp4 (o iPhone decodifica no chip; webm vai pro processador) */
+if(LEVE)document.querySelectorAll("video").forEach(v=>{const w=v.querySelectorAll('source[type="video/webm"]');if(w.length&&v.querySelector('source[type="video/mp4"]')){w.forEach(x=>x.remove());try{v.load()}catch(e){}}});
+if(SEM.has("video"))document.querySelectorAll("video").forEach(v=>{v.removeAttribute("autoplay");v.pause();v.querySelectorAll("source").forEach(x=>x.remove());v.removeAttribute("src");try{v.load()}catch(e){}});
+RASTRO.passo("menu montado");
+
 /* ===================================================================
    CRÉDITOS e a porta do mestre.
    A senha não mora aqui: o código só guarda um selo (hash) dela,
@@ -17367,6 +17408,25 @@ pintaAba=function(d){
   document.documentElement.dataset.dkaba=d.id;$("#dkAbaCorpo").scrollTop=0;
 };
 mxBotao();
+
+/* ===================== rastro: etapas e aviso de queda ===================== */
+RASTRO.passo("scripts carregados");
+try{const _pt=abrePortao;abrePortao=function(){RASTRO.passo("tocou pra entrar");const r=_pt.apply(this,arguments);return r};
+  const p=document.getElementById("portao");if(p){p.removeEventListener("pointerdown",_pt);p.addEventListener("pointerdown",abrePortao)}}catch(e){}
+try{const _tc=trocaCena;trocaCena=function(n){RASTRO.passo("cena "+n);return _tc.apply(this,arguments)}}catch(e){}
+try{const _tm=tocaMusica;tocaMusica=function(n){if(n)RASTRO.passo("música "+n);return _tm.apply(this,arguments)}}catch(e){}
+try{const _ad=abreDisk;abreDisk=function(id){RASTRO.passo("abriu "+id);return _ad.apply(this,arguments)}}catch(e){}
+setTimeout(()=>RASTRO.passo("10s vivo"),10000);setTimeout(()=>RASTRO.passo("40s vivo"),40000);
+(function(){const c=RASTRO.caiu;if(!c||!c.leve)return;
+  const ult=c.etapas[c.etapas.length-1]||["?",0];
+  const el=document.createElement("div");el.id="rsAviso";
+  el.innerHTML=`<b>da última vez o site fechou sozinho</b><span>parou em: <u>${esc(ult[0])}</u> (${ult[1]}s)</span>
+    <small>${esc(c.etapas.slice(-6).map(e=>e[0]+" "+e[1]+"s").join(" → "))}${c.leve?" · modo leve":""}${c.sem&&c.sem.length?" · sem "+esc(c.sem.join(",")):""}</small>
+    <small>tira print disso e manda pro mestre</small><button type="button" aria-label="fechar">×</button>`;
+  el.querySelector("button").onclick=e=>{e.stopPropagation();el.remove()};
+  el.addEventListener("pointerdown",e=>e.stopPropagation());
+  document.body.appendChild(el);
+})();
 
 </script>
 
