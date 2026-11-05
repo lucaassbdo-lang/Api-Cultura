@@ -1904,6 +1904,8 @@ details.pkSec[open]>summary i{transform:rotate(-135deg) translateY(-2px);border-
 .fAjBox input[type=range]{width:100%;accent-color:var(--dk)}
 .fAjZera{opacity:.7}
 
+.janC .enNova{margin-top:4px}
+
 /* ============ o monitor de fósforo: a leitura de um registro ============
    Outra máquina dentro do terminal. Verde, bojudo, com mira e onda. */
 #scTerm{--vs:#78ffbd; --vs2:#d6ffe9; --vsd:#3fae7c; --vsf:#1d6a4b; --vsbg:#01150d}
@@ -10551,6 +10553,13 @@ const SLOTS={arma1:["arma 1","arma"],arma2:["arma 2","arma"],catalisador:["catal
 const PRESETS_FORMA=[["besta","besta / animal"],["lunar","fera da lua cheia"],["elemental","elemental"],["espiritual","espiritual"],
   ["caos","caos / demoníaca"],["celestial","celestial"],["mecanica","mecânica"],["outra","outra"]];
 
+/* magia é habilidade, não item: converte o que veio como item */
+function magiaParaHab(o){
+  const h0=(o.habs||[]).find(h=>h&&(h.n||h.ef))||{};
+  const ef=(o.habs||[]).filter(h=>h&&h.ef).map(h=>(h.n&&h.n!==o.n?h.n+": ":"")+h.ef).join("\n");
+  return {n:o.n||"magia",tipo:(h0.tp&&h0.tp!=="—")?h0.tp:"ativa",cat:"utilidade",nv:1,jogo:"sim",energia:o.energia||"",
+    ds:[o.ds||"",ef].filter(Boolean).join("\n"),foto:o.foto||"",fotoAj:o.fotoAj||null,cd:h0.cd||"",rank:o.rank||"",origem:o.origem||"item"};
+}
 function energias(){
   const ex=Object.values(nvPega("energias")||{}).filter(e=>e&&e.n&&!e.del).map(e=>[e.n,e.tipo||"outra",e.id]);
   return ENERGIAS_BASE.concat(ex.filter(e=>!ENERGIAS_BASE.some(b=>b[0]===e[0])));
@@ -10602,7 +10611,7 @@ const formaMult=(f,fo)=>(fo&&fo.animal&&f.classe==="quimerista")?1.5:1;
 const MOLDE={
  item:[
   ["sec","o básico"],
-  ["n","nome","txt"],["cat","categoria","sel",IT_CAT],["tipoArma","tipo","sel",TIPOS_ARMA.map(x=>[x,x]),o=>o.cat==="arma"||o.cat==="catalisador"],
+  ["n","nome","txt"],["cat","categoria","catIt",IT_CAT],["tipoArma","tipo","sel",TIPOS_ARMA.map(x=>[x,x]),o=>o.cat==="arma"||o.cat==="catalisador"],
   ["tags","etiquetas","tags",IT_TAGS,o=>o.cat==="arma"||o.cat==="catalisador"],
   ["rank","rank","sel",RANKS.map(r=>[r,r||"—"])],["letra","scale (letra, só rótulo)","sel",["","D","C","B","A","S"].map(r=>[r,r||"—"])],
   ["ref","refinamento (+N)","num"],["nv","nível do item","num"],["energia","energia","energia"],
@@ -10682,10 +10691,14 @@ function itCampo(c,o){
   if(tp==="txt")return `<label class="janC"><span>${esc(rot)}</span><input data-itc="${p}" value="${esc(v||"")}" placeholder="${esc(rot)}"></label>`;
   if(tp==="num")return `<label class="janC"><span>${esc(rot)}</span><input type="number" step="any" data-itc="${p}" data-num="1" value="${v===undefined||v===""?"":esc(String(v))}"></label>`;
   if(tp==="area")return `<label class="janC larga"><span>${esc(rot)}</span><textarea data-itc="${p}">${esc(v||"")}</textarea></label>`;
+  if(tp==="catIt"){const loja=itJan&&itJan.onde==="loja";const L=ops.filter(([a])=>a!=="magia"||loja||v==="magia").map(([a,b])=>a==="magia"?[a,loja?"magia (vira habilidade na compra)":"magia (é habilidade, move ali embaixo)"]:[a,b]);
+    return `<label class="janC"><span>${esc(rot)}</span><select data-itc="${p}">${L.map(([a,b])=>`<option value="${esc(a)}" ${String(v||"")===String(a)?"selected":""}>${esc(b)}</option>`).join("")}</select></label>`}
   if(tp==="sel")return `<label class="janC"><span>${esc(rot)}</span><select data-itc="${p}">${ops.map(([a,b])=>`<option value="${esc(a)}" ${String(v||"")===String(a)?"selected":""}>${esc(b)}</option>`).join("")}</select></label>`;
   if(tp==="chk"||(tp==="chkAdm"&&ADM()))return `<label class="janC larga itChk"><input type="checkbox" data-itc="${p}" ${v?"checked":""}><span>${esc(rot)}</span></label>`;
   if(tp==="chkAdm")return `<p class="janC larga itNota">${v?"✓ aprovado pelo mestre: já entra no cálculo.":"Aguardando o mestre aprovar. Até lá, não entra no cálculo."}</p>`;
-  if(tp==="energia"){const E=energias();return `<label class="janC"><span>${esc(rot)}</span><select data-itc="${p}"><option value="">—</option>${E.map(([n,t])=>`<option value="${esc(n)}" ${v===n?"selected":""}>${esc(n)} · ${esc(t)}</option>`).join("")}</select></label>`}
+  if(tp==="energia"){const E=energias(), conhece=!v||E.some(e=>e[0]===v), nova=!conhece||(itJan&&itJan.enNova===p);
+    return `<label class="janC"><span>${esc(rot)}</span><select data-itc="${p}" data-enSel="${p}"><option value="">—</option>${E.map(([n,t])=>`<option value="${esc(n)}" ${v===n&&!nova?"selected":""}>${esc(n)} · ${esc(t)}</option>`).join("")}<option value="__nova" ${nova?"selected":""}>✎ escrever outra…</option></select>
+      ${nova?`<input class="enNova" data-ennova="${p}" maxlength="40" placeholder="nome da energia" value="${esc(conhece?"":v)}">`:""}</label>`}
   if(tp==="tags")return `<div class="janC larga"><span>${esc(rot)}</span><div class="itTags">${ops.map(t=>`<label class="itChk"><input type="checkbox" data-ittag="${esc(t)}" ${(o.tags||[]).includes(t)?"checked":""}><span>${esc(t)}</span></label>`).join("")}</div></div>`;
   if(tp==="multi")return `<div class="janC larga"><span>${esc(rot)}</span><div class="itTags">${ops.map(([a,b])=>`<label class="itChk"><input type="checkbox" data-itm="${p}|${a}" ${(Array.isArray(v)?v:[]).includes(a)?"checked":""}><span>${esc(b)}</span></label>`).join("")}</div></div>`;
   if(tp==="stats"||tp==="statsAdm"){const trava=tp==="statsAdm"&&!ADM();
@@ -10752,6 +10765,7 @@ function itPinta(){
       ${slotsOk.length&&onde==="itens"&&i>=0?`<select id="itSlot">${slotsOk.map(s=>`<option value="${s}">${esc(SLOTS[s][0])}</option>`).join("")}</select><button type="button" class="sysBt s" data-itequipa="1">equipar</button>`:""}
       ${onde==="eq"&&obj.n?`<button type="button" class="sysBt s" data-itguarda="1">tirar e guardar na mochila</button>`:""}
       ${(onde==="eq"&&obj.n)||i>=0?`<button type="button" class="sysBt s" data-itapaga="1">apagar</button>`:""}
+      ${molde==="item"&&obj.cat==="magia"&&onde!=="loja"?`<button type="button" class="sysBt s" data-itmagia="1">mover pra habilidades</button>`:""}
       <button type="button" class="sysBt" data-itsalva="1">guardar</button>
     </div></div>`;
 }
@@ -10780,6 +10794,9 @@ function itSalva(){
 }
 document.addEventListener("input",e=>{
   if(!itJan)return; const el=e.target;
+  if(el.dataset.ennova){itSet(el.dataset.ennova,el.value.trim());return}
+  if(el.dataset.itc&&el.value==="__nova"){itJan.enNova=el.dataset.itc;itSet(el.dataset.itc,"");itRepinta();setTimeout(()=>{const i=document.querySelector(`[data-ennova="${el.dataset.itc}"]`);if(i)i.focus()},30);return}
+  if(el.dataset.itc&&el.dataset.ensel&&itJan.enNova===el.dataset.itc)itJan.enNova=null;
   if(el.dataset.itc){itSet(el.dataset.itc,el.type==="checkbox"?el.checked:el.dataset.num?(el.value===""?"":+el.value):el.value);
     if(el.tagName==="SELECT"||el.type==="checkbox")itRepinta(); else{const p=$("#itPrev");if(p)p.innerHTML=itPreview();const b=$(".itCaixa .janCab b");if(b&&el.dataset.itc==="n")b.textContent=el.value||"sem nome"}}
   if(el.dataset.itm){const [p,q]=el.dataset.itm.split("|");let T=itGet(p);if(!Array.isArray(T)){T=[];itSet(p,T)}
@@ -10813,6 +10830,9 @@ document.addEventListener("click",e=>{
     d.eq[s]=itJan.obj; d.itens.splice(itJan.i,1); if(velho&&velho.n)d.itens.push(velho);
     janFecha();itJan=null;tClick();fcPinta();return}
   if(t.closest("[data-itguarda]")){d.itens.push(itJan.obj);d.eq[itJan.k]={};janFecha();itJan=null;tClick();fcPinta();return}
+  if(t.closest("[data-itmagia]")){const {onde,k,i,obj}=itJan, f=S.ficha, d=fx(f);d.hab=d.hab||[];d.hab.push(magiaParaHab(obj));
+    if(onde==="eq")d.eq[k]={};else if(i>=0)arrDe(d,onde).splice(i,1);
+    fichaSalva&&fichaSalva(f);sOk&&sOk();janFecha();itJan=null;nvToast&&nvToast("“"+(obj.n||"magia")+"” agora está em Habilidades.");fcPinta();return}
   if(t.closest("[data-itapaga]")){
     if(itJan.onde==="loja"){if(typeof ljApagaItem==="function")ljApagaItem();janFecha();itJan=null;return}
     if(itJan.onde==="eq")d.eq[itJan.k]={};else arrDe(d,itJan.onde).splice(itJan.i,1);
@@ -14540,7 +14560,8 @@ function ljCompra(vid,i,silencio){
   if((+d.dinheiro||0)<pr||ljEsgotado(x))return false;
   d.dinheiro=(+d.dinheiro||0)-pr;
   const novo=JSON.parse(JSON.stringify(x)); ["estoque","destaque","selo","desconto","nivelMin"].forEach(k=>delete novo[k]);
-  novo.qtd=1; novo.ok=true; novo.origem=v.n; d.itens.push(novo);
+  novo.qtd=1; novo.ok=true; novo.origem=v.n;
+  if(novo.cat==="magia"){d.hab=d.hab||[];d.hab.push(magiaParaHab(novo))}else d.itens.push(novo);
   d.pedidos=d.pedidos||[]; d.pedidos.unshift({n:x.n,vend:v.n,site:v.site,preco:pr,at:Date.now(),nf:"NF-"+Date.now().toString(36).toUpperCase().slice(-6)});
   if(x.estoque!==undefined&&x.estoque!==""){const v2=JSON.parse(JSON.stringify(v));v2.itens[i].estoque=Math.max(0,(+x.estoque||0)-1);nvPoe("lojas",vid,v2)}
   fichaSalva&&fichaSalva(f);
