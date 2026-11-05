@@ -2,8 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>API//CULTURA</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>API//CULTURA</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5513,6 +5512,21 @@ div.mwAd{cursor:default}
 .rsThread,.rsComp{width:100%}
 .rsC{width:100%}
 .rsBox.zw{padding:12px 16px}
+/* edição de pontos */
+.gnPts h4 .admBt,.gnBloco h4 .admBt{margin-left:8px}
+.gnEd{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:4px}
+.gnLin{display:grid;grid-template-columns:38px 34px minmax(30px,1fr) 34px;grid-template-rows:auto auto;align-items:center;gap:2px 6px;padding:6px 8px;border:1px solid rgba(255,216,74,.3);background:#0a0f14}
+.gnLin b{color:#ffd84a;font-size:13px}
+.gnLin u{text-decoration:none;text-align:center;font-size:17px;color:#e8f6ff}
+.gnLin button{font:inherit;font-size:18px;line-height:1;height:32px;cursor:pointer;border:1px solid rgba(232,246,255,.35);background:#111a22;color:#e8f6ff;touch-action:manipulation}
+.gnLin button.p{color:#7af0a9;border-color:rgba(122,240,169,.55)}.gnLin button.m{color:#ff7a7a;border-color:rgba(255,122,122,.5)}
+.gnLin button:disabled{opacity:.25;cursor:default}
+.gnLin small{grid-column:1/-1;font-size:10px;opacity:.5;min-height:0}
+.gnNota{font-size:12px;opacity:.7;margin:8px 0 0}
+.gnLista li.neg{border-color:#ff5a5a;background:rgba(255,90,90,.07)}.gnLista li.neg i{color:#ff5a5a}
+.gnLista li u{display:grid;justify-items:end;gap:4px}
+.gnUndo{font:inherit;font-size:11px;padding:3px 7px;cursor:pointer;border:1px solid rgba(255,122,122,.5);background:transparent;color:#ff9a9a}
+.gnUndo[data-certo="1"]{background:#ff5a5a;color:#0a0f14}
 
 /* ================= ARQUIVO DE DISQUETES ================= */
 #scFichas{--sel:#6ff0ff;background:#050608;color:var(--fg);overflow:hidden}
@@ -15080,38 +15094,119 @@ document.addEventListener("click",e=>{
 
 /* ======================= Log de Ganhos ======================= */
 const GN_TIPOS=[["zenix","Zenix","Ƶ"],["nivel","níveis","▲"],["pontos","pontos de status","✚"],["perk","pontos de perk","✧"],["item","item","▣"],["habilidade","habilidade","✦"],["outro","outra coisa","❖"]];
+/* o que a raça põe sozinha em cada status, por nível (esse piso ninguém tira) */
+function gnFixo1(f){const r=RID(f.raca)||{},o={},F=r.fixo||{};STATS.forEach(s=>o[s.k]=(F.all||0)+(F[s.k]||0));return o}
+function gnPiso(f){const o=gnFixo1(f),n=Math.max(1,+f.nv||1);STATS.forEach(s=>o[s.k]*=n);return o}
+/* tira n pontos: primeiro dos guardados, depois dos status (o que estiver mais acima do piso) */
+function gnTiraPontos(f,n){
+  const d=fx(f), tirou={}; let falta=Math.max(0,Math.round(n));
+  const g=Math.min(falta,Math.max(0,+d.guardados||0)); d.guardados=(+d.guardados||0)-g; falta-=g;
+  const piso=gnPiso(f);
+  while(falta>0){const k=STATS.map(s=>s.k).filter(k=>(+f.st[k]||0)>piso[k]).sort((a,b)=>((+f.st[b]||0)-piso[b])-((+f.st[a]||0)-piso[a]))[0];
+    if(!k)break; f.st[k]=(+f.st[k]||0)-1; tirou[k]=(tirou[k]||0)+1; falta--}
+  return {guard:g,st:tirou};
+}
 function ganhoAplica(f,g){
-  const d=fx(f), r=RID(f.raca)||{}, v=Math.round(+g.v||0);
-  if(g.tipo==="zenix")d.dinheiro=(+d.dinheiro||0)+v;
-  if(g.tipo==="nivel"&&v){f.nv=Math.max(1,(+f.nv||1)+v);
-    const fx2={};STATS.forEach(s=>fx2[s.k]=(r.fixo&&r.fixo.all?r.fixo.all:0)+((r.fixo||{})[s.k]||0));
-    STATS.forEach(s=>{f.st[s.k]=Math.max(0,(+f.st[s.k]||0)+fx2[s.k]*v)});
-    d.guardados=(+d.guardados||0)+(r.livres||3)*v;
-    g.det=Object.entries(fx2).filter(([,q])=>q).map(([k,q])=>"+"+q*v+" "+stAb(k)).join(" · ");
-    g.livres=(r.livres||3)*v}
-  if(g.tipo==="pontos")d.guardados=(+d.guardados||0)+v;
-  if(g.tipo==="perk")d.pkExtra=(+d.pkExtra||0)+v;
-  if(g.tipo==="item"&&g.txt)d.itens.push({n:g.txt,ds:g.ds||"",cat:"outro",ok:true,origem:"mestre"});
-  if(g.tipo==="habilidade"&&g.txt)d.hab.push({n:g.txt,ds:g.ds||"",tipo:"ativa",cat:"utilidade",jogo:"sim",nv:1});
-  d.ganhos=d.ganhos||[]; d.ganhos.unshift(Object.assign({at:Date.now(),visto:false},g));
+  const d=fx(f), r=RID(f.raca)||{}, v=Math.round(+g.v||0), R={};
+  g=Object.assign({},g);
+  if(g.tipo==="zenix"){const a=+d.dinheiro||0;d.dinheiro=Math.max(0,a+v);R.dinheiro=d.dinheiro-a}
+  if(g.tipo==="nivel"&&v){const a=+f.nv||1;f.nv=Math.max(1,a+v);const dv=f.nv-a;R.nv=dv;
+    const f1=gnFixo1(f);R.st={};
+    STATS.forEach(s=>{const q=f1[s.k]*dv;if(q){const antes=+f.st[s.k]||0;f.st[s.k]=Math.max(0,antes+q);R.st[s.k]=f.st[s.k]-antes}});
+    const L=(r.livres||3)*dv;
+    if(L>=0){d.guardados=(+d.guardados||0)+L;R.guard=L}
+    else{const t=gnTiraPontos(f,-L);R.guard=-t.guard;Object.entries(t.st).forEach(([k,q])=>R.st[k]=(R.st[k]||0)-q)}
+    g.det=Object.entries(f1).filter(([,q])=>q&&dv).map(([k,q])=>(q*dv>0?"+":"−")+Math.abs(q*dv)+" "+stAb(k)).join(" · ");
+    g.livres=L; g.v=dv}
+  if(g.tipo==="pontos"&&v){if(v>0){d.guardados=(+d.guardados||0)+v;R.guard=v}
+    else{const t=gnTiraPontos(f,-v);R.guard=-t.guard;R.st={};Object.entries(t.st).forEach(([k,q])=>R.st[k]=-q);
+      const sai=Object.entries(t.st).map(([k,q])=>"−"+q+" "+stAb(k)).join(" · ");if(sai)g.det="saiu de "+sai}}
+  if(g.tipo==="perk"){const a=+d.pkExtra||0;d.pkExtra=Math.max(0,a+v);R.pk=d.pkExtra-a}
+  if((g.tipo==="item"||g.tipo==="habilidade")&&g.txt){const L=g.tipo==="item"?d.itens:d.hab;
+    if(g.tira){const i=L.map(x=>String(x.n||"").trim().toLowerCase()).lastIndexOf(String(g.txt).trim().toLowerCase());
+      if(i>=0){R.saiu=L.splice(i,1)[0]}else{nvToast&&nvToast("Não achei “"+g.txt+"” na ficha.");return}}
+    else{const o=g.tipo==="item"?{n:g.txt,ds:g.ds||"",cat:"outro",ok:true,origem:"mestre"}:{n:g.txt,ds:g.ds||"",tipo:"ativa",cat:"utilidade",jogo:"sim",nv:1,origem:"mestre"};L.push(o);R.entrou=1}}
+  if(g.classeAntes)R.classe=g.classeAntes;
+  g.R=R; delete g.classeAntes;
+  d.ganhos=d.ganhos||[]; d.ganhos.unshift(Object.assign({at:Date.now(),visto:false,id:"g"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)},g));
   fichaSalva&&fichaSalva(f);
 }
+/* desfaz uma entrada do log: volta exatamente o que ela mexeu */
+function ganhoDesfaz(f,i){
+  const d=fx(f), G=d.ganhos||[], g=G[i]; if(!g)return;
+  const R=g.R;
+  if(R){
+    if(R.dinheiro)d.dinheiro=Math.max(0,(+d.dinheiro||0)-R.dinheiro);
+    if(R.pk)d.pkExtra=Math.max(0,(+d.pkExtra||0)-R.pk);
+    if(R.nv)f.nv=Math.max(1,(+f.nv||1)-R.nv);
+    if(R.st)Object.entries(R.st).forEach(([k,q])=>f.st[k]=Math.max(0,(+f.st[k]||0)-q));
+    if(R.guard>0){const t=gnTiraPontos(f,R.guard)}else if(R.guard<0)d.guardados=(+d.guardados||0)-R.guard;
+    if(R.entrou&&g.txt){const L=g.tipo==="item"?d.itens:d.hab;const j=L.map(x=>x.n).lastIndexOf(g.txt);if(j>=0)L.splice(j,1)}
+    if(R.saiu){(g.tipo==="item"?d.itens:d.hab).push(R.saiu)}
+    if(R.classe)f.classe=R.classe;
+  }else{ /* entrada antiga, sem registro do que mexeu: desfaz pelo tipo */
+    const v=Math.round(+g.v||0);
+    if(g.tipo==="zenix")d.dinheiro=Math.max(0,(+d.dinheiro||0)-v);
+    if(g.tipo==="perk")d.pkExtra=Math.max(0,(+d.pkExtra||0)-v);
+    if(g.tipo==="pontos"&&v>0)gnTiraPontos(f,v);
+    if(g.tipo==="nivel"&&v){const f1=gnFixo1(f);f.nv=Math.max(1,(+f.nv||1)-v);STATS.forEach(s=>f.st[s.k]=Math.max(0,(+f.st[s.k]||0)-f1[s.k]*v));gnTiraPontos(f,(g.livres||0))}
+    if((g.tipo==="item"||g.tipo==="habilidade")&&g.txt){const L=g.tipo==="item"?d.itens:d.hab;const j=L.map(x=>x.n).lastIndexOf(g.txt);if(j>=0)L.splice(j,1)}
+  }
+  G.splice(i,1);
+  fichaSalva&&fichaSalva(f);
+}
+/* ---------- edição de pontos de status: põe e tira ---------- */
+let GN_ED=false;
+/* redesenha o corpo e o cartão do lado (nível, Zenix, vida mudam junto) */
+function gnRepinta(){fcPinta();const f=S.ficha,c=document.querySelector(".fcLado .fcCart");if(f&&c)try{c.outerHTML=fcCartao(f)}catch(e){}}
+function gnRegraClasse(f){ /* os pontos da classe só podem morar nos status que ela deixa */
+  const c=CID(f.classe); if(!c||!c.pts)return null;
+  const piso=gnPiso(f), d=fx(f);
+  const acima=STATS.reduce((a,s)=>a+Math.max(0,(+f.st[s.k]||0)-piso[s.k]),0)+Math.max(0,+d.guardados||0);
+  const fora=STATS.filter(s=>c.emK.indexOf(s.k)<0).reduce((a,s)=>a+Math.max(0,(+f.st[s.k]||0)-piso[s.k]),0);
+  return {c, livre:Math.max(0,acima-c.pts), fora};
+}
+function blocoPontos(f){
+  const d=fx(f), g=Math.max(0,+d.guardados||0), piso=gnPiso(f), aberto=GN_ED||g>0, rc=gnRegraClasse(f);
+  return `<div class="sysBloco gnPts"><h4>pontos de status <button type="button" class="admBt" data-gned="1">${GN_ED?"pronto":"editar pontos"}</button></h4>
+    <div class="gnGuard"><b>${g} ponto${g===1?"":"s"} livre${g===1?"":"s"}</b><span>${aberto?"+ põe, − tira e devolve pro banco":"toca em editar pra mexer"}</span></div>
+    ${aberto?`<div class="gnEd">${STATS.map(s=>{const v=+f.st[s.k]||0,pode=v>piso[s.k];
+      const bloq=rc&&rc.c.emK.indexOf(s.k)<0&&rc.fora>=rc.livre;
+      return `<div class="gnLin"><b>${s.ab}</b><button type="button" class="m" data-gnmenos="${s.k}" ${pode?"":"disabled"} aria-label="tirar 1 de ${esc(s.n||s.ab)}">−</button>
+        <u>${v}</u><button type="button" class="p" data-gnmais="${s.k}" ${g>0&&!bloq?"":"disabled"} aria-label="pôr 1 em ${esc(s.n||s.ab)}">+</button>
+        <small>${piso[s.k]?"piso "+piso[s.k]+" da raça":""}</small></div>`}).join("")}</div>
+      ${rc?`<p class="gnNota">${rc.c.pts} pontos da classe (${esc(rc.c.n)}) só entram em ${esc(rc.c.em)}.</p>`:""}`:""}
+  </div>`;
+}
+function gnSinal(g){const T=GN_TIPOS.find(t=>t[0]===g.tipo)||GN_TIPOS[6];
+  if(g.tipo==="item"||g.tipo==="habilidade"||g.tipo==="outro")return (g.tira?"tirou: ":"")+esc(g.txt||T[1]);
+  const v=+g.v||0; return (v<0?"−":"+")+num(Math.abs(v))+" "+T[1]}
 function blocoGanhos(f){
   const d=fx(f), G=d.ganhos||[];
-  return `<div class="sysBloco gnBloco"><h4>log de ganhos ${ADM()?`<button type="button" class="admBt" data-gn="novo">+ dar algo</button>`:""}</h4>
-    ${+d.guardados?`<div class="gnGuard"><b>${d.guardados} ponto${+d.guardados===1?"":"s"} pra distribuir</b><span>toca num status pra gastar</span>
-      <div class="gnSt">${STATS.map(s=>`<button type="button" data-gnst="${s.k}">${s.ab} <u>${f.st[s.k]||0}</u> <i>+</i></button>`).join("")}</div></div>`:""}
-    ${G.length?`<ol class="gnLista">${G.slice(0,30).map(g=>{const T=GN_TIPOS.find(t=>t[0]===g.tipo)||GN_TIPOS[6];
-      return `<li class="t-${esc(g.tipo)}"><i>${T[2]}</i><div><b>${g.tipo==="item"||g.tipo==="habilidade"||g.tipo==="outro"?esc(g.txt||T[1]):"+"+num(+g.v||0)+" "+T[1]}</b>
-        ${g.det?`<span>${esc(g.det)}${g.livres?" · +"+g.livres+" livres":""}</span>`:""}${g.motivo?`<span>${esc(g.motivo)}</span>`:""}</div><u>${quando(g.at)}</u></li>`}).join("")}</ol>`
+  return `${blocoPontos(f)}<div class="sysBloco gnBloco"><h4>log de ganhos ${ADM()?`<button type="button" class="admBt" data-gn="novo">± dar ou tirar</button>`:""}</h4>
+    ${G.length?`<ol class="gnLista">${G.slice(0,30).map((g,i)=>{const T=GN_TIPOS.find(t=>t[0]===g.tipo)||GN_TIPOS[6], neg=(+g.v||0)<0||g.tira;
+      return `<li class="t-${esc(g.tipo)}${neg?" neg":""}"><i>${T[2]}</i><div><b>${gnSinal(g)}</b>
+        ${g.det||g.livres?`<span>${esc(g.det||"")}${g.livres?(g.det?" · ":"")+(g.livres>0?"+":"−")+Math.abs(g.livres)+" livres":""}</span>`:""}${g.motivo?`<span>${esc(g.motivo)}</span>`:""}</div>
+        <u>${quando(g.at)}${ADM()?`<button type="button" class="gnUndo" data-gnundo="${i}" title="desfazer isso">↶ desfazer</button>`:""}</u></li>`}).join("")}</ol>`
     :`<p class="vazio">Nada ainda. Tudo que o mestre der aparece aqui.</p>`}</div>`;
 }
 document.addEventListener("click",e=>{
   const t=e.target, f=S.ficha; if(!f||!t.closest)return;
-  const st=t.closest("[data-gnst]"); if(st){const d=fx(f);if(+d.guardados>0){f.st[st.dataset.gnst]=(+f.st[st.dataset.gnst]||0)+1;d.guardados--;sMove&&sMove();fcPinta()}return}
+  if(t.closest("[data-gned]")){GN_ED=!GN_ED;tClick&&tClick();gnRepinta();return}
+  const mais=t.closest("[data-gnmais]"); if(mais){const d=fx(f),k=mais.dataset.gnmais;if(+d.guardados>0){
+      const rc=gnRegraClasse(f);if(rc&&rc.c.emK.indexOf(k)<0&&rc.fora>=rc.livre){nvToast&&nvToast("Os pontos da classe só entram em "+rc.c.em+".");return}
+      GN_ED=true;f.st[k]=(+f.st[k]||0)+1;d.guardados=(+d.guardados||0)-1;sMove&&sMove();fichaSalvaLogo&&fichaSalvaLogo();gnRepinta()}return}
+  const menos=t.closest("[data-gnmenos]"); if(menos){const d=fx(f),k=menos.dataset.gnmenos,piso=gnPiso(f);if((+f.st[k]||0)>piso[k]){
+      GN_ED=true;f.st[k]=(+f.st[k]||0)-1;d.guardados=(+d.guardados||0)+1;sMove&&sMove();fichaSalvaLogo&&fichaSalvaLogo();gnRepinta()}return}
+  const un=t.closest("[data-gnundo]"); if(un&&ADM()){const d=fx(f),i=+un.dataset.gnundo,g=(d.ganhos||[])[i];if(!g)return;
+    if(un.dataset.certo!=="1"){un.dataset.certo="1";un.textContent="certeza? toca de novo";setTimeout(()=>{if(un.isConnected){un.dataset.certo="";un.textContent="↶ desfazer"}},3000);return}
+    ganhoDesfaz(f,i);sOk&&sOk();nvToast&&nvToast("Desfeito: "+gnSinal(g).replace(/<[^>]+>/g,""));gnRepinta();return}
   if(t.closest("[data-gn=novo]")&&ADM()){
-    admEdita("dar algo pra "+f.nome,[["tipo","o quê","sel",GN_TIPOS.map(x=>[x[0],x[1]])],["v","quantidade","num"],["txt","nome (item, habilidade ou outra coisa)","txt"],["ds","descrição","area"],["motivo","por quê (aparece no log)","txt"]],
-      {tipo:"zenix",v:0},n=>{ganhoAplica(f,n);fcPinta()});return}
+    admEdita("dar ou tirar · "+f.nome,[["acao","dar ou tirar","sel",[["dar","dar (+)"],["tirar","tirar (−)"]]],["tipo","o quê","sel",GN_TIPOS.map(x=>[x[0],x[1]])],["v","quantidade","num"],["txt","nome (item, habilidade ou outra coisa)","txt"],["ds","descrição","area"],["motivo","por quê (aparece no log)","txt"]],
+      {acao:"dar",tipo:"zenix",v:0},n=>{const tira=n.acao==="tirar";const g=Object.assign({},n);delete g.acao;
+        g.v=Math.abs(Math.round(+g.v||0))*(tira?-1:1);if(tira&&(g.tipo==="item"||g.tipo==="habilidade"))g.tira=true;
+        if(g.tipo==="outro"&&tira)g.tira=true;
+        ganhoAplica(f,g);gnRepinta()});return}
   if(t.closest("[data-gnok]")){const d=fx(f);(d.ganhos||[]).forEach(g=>g.visto=true);fichaSalva&&fichaSalva(f);const p=document.getElementById("gnPop");if(p)p.remove();sOk&&sOk();return}
 });
 /* o popup de upgrade: aparece quando a ficha abre e tem coisa nova */
@@ -15120,8 +15215,8 @@ function ganhoPop(){
   const d=fx(f), N=(d.ganhos||[]).filter(g=>!g.visto); if(!N.length)return;
   const nv=N.filter(g=>g.tipo==="nivel").reduce((a,g)=>a+(+g.v||0),0);
   const el=document.createElement("div"); el.id="gnPop";
-  el.innerHTML=`<div class="gnCx">${nv?`<div class="gnRaio"></div><small>LEVEL UP</small><h2>nível ${f.nv-nv} <i>→</i> <b>${f.nv}</b></h2>`:`<small>NOVIDADES NO DISQUETE</small><h2>${esc(f.nome)}</h2>`}
-    <ul>${N.map(g=>{const T=GN_TIPOS.find(t=>t[0]===g.tipo)||GN_TIPOS[6];return `<li style="--d:${Math.random()*.4}s"><i>${T[2]}</i><span>${g.tipo==="item"||g.tipo==="habilidade"||g.tipo==="outro"?"<b>"+esc(g.txt||"")+"</b> "+esc(T[1]):"<b>+"+num(+g.v||0)+"</b> "+esc(T[1])}${g.det?"<em>"+esc(g.det)+"</em>":""}${g.motivo?"<em>"+esc(g.motivo)+"</em>":""}</span></li>`}).join("")}</ul>
+  el.innerHTML=`<div class="gnCx">${nv?`<div class="gnRaio"></div><small>${nv>0?"LEVEL UP":"NÍVEL"}</small><h2>nível ${f.nv-nv} <i>→</i> <b>${f.nv}</b></h2>`:`<small>NOVIDADES NO DISQUETE</small><h2>${esc(f.nome)}</h2>`}
+    <ul>${N.map(g=>{const T=GN_TIPOS.find(t=>t[0]===g.tipo)||GN_TIPOS[6];return `<li style="--d:${Math.random()*.4}s"><i>${T[2]}</i><span>${g.tipo==="item"||g.tipo==="habilidade"||g.tipo==="outro"?"<b>"+esc(g.txt||"")+"</b> "+esc(T[1]):"<b>"+((+g.v||0)<0?"−":"+")+num(Math.abs(+g.v||0))+"</b> "+esc(T[1])}${g.det?"<em>"+esc(g.det)+"</em>":""}${g.motivo?"<em>"+esc(g.motivo)+"</em>":""}</span></li>`}).join("")}</ul>
     ${+d.guardados?`<p>${d.guardados} pontos esperando na aba Ficha, em Log de Ganhos.</p>`:""}
     <button type="button" data-gnok="1">receber</button></div>`;
   document.body.appendChild(el); sOk&&sOk();
@@ -15135,7 +15230,7 @@ function blocoPedidos(f){
   const P=pedidos().filter(p=>p.fid===f.id).sort((a,b)=>(b._at||0)-(a._at||0));
   const tot=STATS.reduce((a,s)=>a+(+f.st[s.k]||0),0);
   return `<div class="sysBloco pdBloco"><h4>pedidos ao mestre</h4>
-    ${!ADM()?`<div class="sysAcao"><button type="button" class="sysBt s" data-pd="redis">pedir redistribuição de status</button><button type="button" class="sysBt s" data-pd="classe">pedir troca de classe</button></div>`:""}
+    ${!ADM()?`<div class="sysAcao"><button type="button" class="sysBt s" data-pd="classe">pedir troca de classe</button></div>`:""}
     ${PD&&PD.fid===f.id?(PD.tipo==="redis"?`<div class="pdForm"><p>Move os pontos como quiser. O total tem que continuar <b>${tot}</b>.</p>
       <div class="pdSt">${STATS.map(s=>`<label><b>${s.ab}</b><input type="number" min="0" data-pdst="${s.k}" value="${PD.st[s.k]}"></label>`).join("")}</div>
       <p class="${STATS.reduce((a,s)=>a+(+PD.st[s.k]||0),0)===tot?"ok":"ruim"}">total ${STATS.reduce((a,s)=>a+(+PD.st[s.k]||0),0)} de ${tot}</p>
@@ -15155,8 +15250,8 @@ document.addEventListener("click",e=>{
     nvPoe("pedidoMestre",id,{id,fid:f.id,nome:f.nome,tipo:PD.tipo,st:PD.tipo==="redis"?PD.st:null,classe:PD.tipo==="classe"?($("#pdCl")||{}).value:"",txt:(($("#pdTx")||{}).value||"").slice(0,400),status:"pendente"});
     PD=null;sOk&&sOk();nvToast&&nvToast("Pedido enviado ao mestre.");setTimeout(fcPinta,60);return}
   if((k==="aprova"||k==="recusa")&&ADM()){const p=(nvPega("pedidoMestre")||{})[b.dataset.id];if(!p)return;
-    if(k==="aprova"){if(p.tipo==="redis"&&p.st)f.st=Object.assign({},p.st);if(p.tipo==="classe"&&p.classe)f.classe=p.classe;
-      ganhoAplica(f,{tipo:"outro",txt:p.tipo==="redis"?"Status redistribuídos":"Nova classe: "+((CID(p.classe)||{}).n||p.classe),motivo:"pedido aprovado"})}
+    if(k==="aprova"){if(p.tipo==="redis"&&p.st)f.st=Object.assign({},p.st);const antes=f.classe;if(p.tipo==="classe"&&p.classe)f.classe=p.classe;
+      ganhoAplica(f,{tipo:"outro",classeAntes:p.tipo==="classe"?antes:"",txt:p.tipo==="redis"?"Status redistribuídos":"Nova classe: "+((CID(p.classe)||{}).n||p.classe),motivo:"pedido aprovado"})}
     nvPoe("pedidoMestre",p.id,Object.assign({},p,{status:k==="aprova"?"aprovado":"recusado"}));setTimeout(fcPinta,60)}
 });
 document.addEventListener("input",e=>{const el=e.target;if(!el.dataset||!el.dataset.pdst||!PD)return;PD.st[el.dataset.pdst]=Math.max(0,Math.round(+el.value||0));
