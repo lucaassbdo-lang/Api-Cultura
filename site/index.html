@@ -6910,6 +6910,293 @@ html.leve .arResCx::before{animation:none}
 html.leve .fxHeroFundo::after,html.leve .fxId h2::after{animation:none;display:none}
 @container ficha (max-width:520px){.fxVida{grid-template-columns:auto minmax(0,1fr)}.fxVida u{justify-self:end}.fxVida .arBar{grid-column:1/-1;grid-row:2}}
 
+/* ===== s-up2.css: status com pontos, habilidades em cartão, editor novo, perks, arena com impacto ===== */
+
+/* ---------- status ---------- */
+.fxStSec>h4{gap:12px}
+.fxPts{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:4px 10px;border:1px solid var(--dkl);font:400 11.5px/1 var(--term);letter-spacing:.1em;color:var(--dkd);text-transform:uppercase}
+.fxPts i{font:400 16px/1 var(--pix);font-style:normal;color:var(--dkt)}
+.fxPts.on{border-color:var(--dkw);color:var(--dkw);background:color-mix(in srgb,var(--dkw) 10%,transparent);box-shadow:0 0 22px -8px var(--dkw);animation:fxPtsPulsa 1.8s ease-in-out infinite}
+.fxPts.on i{color:#fff3c4}
+@keyframes fxPtsPulsa{50%{box-shadow:0 0 30px -4px var(--dkw)}}
+.fxDist{padding:6px 12px;border:1px dashed var(--dkw);color:var(--dkw);font:400 11.5px/1 var(--term);letter-spacing:.12em;text-transform:uppercase;transition:.15s}
+.fxDist:hover{background:color-mix(in srgb,var(--dkw) 12%,transparent)}
+.fxDist.on{border-style:solid;background:var(--dkw);color:var(--dkbg)}
+.fxAviso{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border-left:3px solid var(--dkr);background:color-mix(in srgb,var(--dkr) 8%,transparent)}
+.fxAviso.sobra{border-left-color:var(--dkw);background:color-mix(in srgb,var(--dkw) 7%,transparent)}
+.fxAviso b{font:400 13.6px/1 var(--term);color:var(--dk2);font-weight:400;letter-spacing:.06em}
+.fxAviso span{flex:1 1 280px;font:400 12px/1.4 var(--term);color:var(--dkd)}
+.fxStats{align-items:stretch}
+.fxSt{display:grid;grid-template-rows:auto auto;padding:0;overflow:visible;position:relative;border:1px solid var(--dkl);background:var(--dkbg);transition:border-color .18s,box-shadow .18s,transform .18s;animation:fxEntra .45s calc(var(--i)*.04s) both}
+.fxStTopo{display:grid;grid-template-columns:minmax(0,1fr) 8px;grid-template-rows:auto auto auto auto;gap:4px 8px;padding:12px 10px 10px 12px;text-align:left;width:100%;background:none}
+.fxStTopo .fxStAb,.fxStTopo b,.fxStTopo .fxStProx,.fxStTopo u{grid-column:1}
+.fxStTopo .fxStProx,.fxStTopo u{grid-column:1/-1}
+.fxStTopo b{font:400 clamp(26px,3vw,36px)/1 var(--pix);color:#fff;font-weight:400;transition:transform .2s}
+.fxStTopo em{position:absolute;right:20px;top:11px;font-style:normal;font:400 10.5px/1 var(--term);color:var(--dkok)}
+.fxStTopo u{text-decoration:none;font:400 10.5px/1.1 var(--term);color:var(--dkd)}
+.fxSt:hover{border-color:var(--dkf);transform:translateY(-2px)}
+.fxSt.on{border-color:var(--dk);box-shadow:0 0 0 1px var(--dk),0 0 28px -12px var(--dk)}
+.fxSt.on::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;margin-left:-7px;background:var(--dk);clip-path:polygon(50% 100%,0 0,100% 0)}
+.fxStEd{display:grid;grid-template-columns:30px minmax(0,1fr) 30px;align-items:center;gap:4px;padding:6px;border-top:1px solid var(--dkl);background:color-mix(in srgb,var(--dkw) 4%,var(--dkbg2));animation:fxEdEntra .25s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fxEdEntra{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.fxStEd button{height:30px;display:grid;place-items:center;font:400 18px/1 var(--term);border:1px solid var(--dkl);color:var(--dkt);transition:.12s}
+.fxStEd .p{border-color:color-mix(in srgb,var(--dkok) 60%,transparent);color:var(--dkok)}
+.fxStEd .p:hover:not([disabled]){background:var(--dkok);color:var(--dkbg);box-shadow:0 0 16px -4px var(--dkok)}
+.fxStEd .m{border-color:color-mix(in srgb,var(--dkr) 50%,transparent);color:var(--dkr)}
+.fxStEd .m:hover:not([disabled]){background:var(--dkr);color:var(--dkbg)}
+.fxStEd button:active:not([disabled]){transform:scale(.9)}
+.fxStEd button[disabled]{opacity:.22;cursor:not-allowed}
+.fxStEd span{display:grid;justify-items:center;font:400 13px/1 var(--term);color:var(--dkt)}
+.fxStEd small{font-size:9.5px;color:var(--dkd);letter-spacing:.04em;margin-top:2px}
+.fxSt.bloq .fxStEd .p{border-style:dashed}
+.fxSt.sobe{border-color:var(--dkok);animation:fxSobe .5s ease-out}
+.fxSt.sobe .fxStTopo b{animation:fxNumSobe .45s cubic-bezier(.2,1.6,.4,1)}
+.fxSt.desce{animation:fxDesce .35s ease-out}
+@keyframes fxSobe{0%{box-shadow:0 0 0 1px var(--dkok),0 0 40px -6px var(--dkok)}100%{box-shadow:none}}
+@keyframes fxNumSobe{0%{transform:translateY(6px) scale(.9);color:var(--dkok)}60%{transform:translateY(-3px) scale(1.12);color:#fff}100%{transform:none}}
+@keyframes fxDesce{0%,100%{transform:none}30%{transform:translateX(-3px)}60%{transform:translateX(3px)}}
+.fxFloat{position:absolute;right:12px;top:6px;font:400 16px/1 var(--pix);font-style:normal;color:var(--dkok);pointer-events:none;text-shadow:0 0 12px var(--dkok);animation:fxFloat .8s ease-out forwards}
+.fxSt.desce .fxFloat{color:var(--dkr);text-shadow:0 0 12px var(--dkr)}
+@keyframes fxFloat{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-26px)}}
+.fxStSec.edita .fxStats{gap:8px}
+.fxNota,.fxDica{margin:0;font:400 12px/1.4 var(--term);color:var(--dkd)}
+.fxStDet{display:grid;gap:10px;padding:14px 16px;border:1px solid var(--dk);background:linear-gradient(180deg,color-mix(in srgb,var(--dk) 8%,var(--dkbg2)),var(--dkbg2));animation:fxDetAbre .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fxDetAbre{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+.fxStDet header{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
+.fxStDet header b{font:400 18px/1 var(--pix);color:#fff;font-weight:400}
+.fxStDet header span{flex:1;font:400 12.5px/1.4 var(--term);color:var(--dkd)}
+.fxStX{font:400 14px/1 var(--term);color:var(--dkd);padding:4px 8px;border:1px solid var(--dkl)}.fxStX:hover{color:var(--dk2);border-color:var(--dk)}
+.fxStDetG{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+.fxStDetG>div>small{display:block;margin-bottom:6px;font:400 10.5px/1 var(--term);letter-spacing:.14em;text-transform:uppercase;color:var(--dkw)}
+.fxStDetG p{margin:0;display:flex;flex-wrap:wrap;gap:4px 8px;font:400 13px/1.4 var(--term);color:var(--dkt)}
+.fxStDetG p i{font-style:normal;color:var(--dkd)}.fxStDetG p b{color:var(--dk2);font-weight:400}
+.fxStDetG ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fxStDetG li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;opacity:.55}
+.fxStDetG li.on{opacity:1}
+.fxStDetG li b{grid-row:1/3;font:400 15px/1.2 var(--pix);color:var(--dkok);font-weight:400;min-width:52px}
+.fxStDetG li span{font:400 13px/1.3 var(--term);color:var(--dk2)}
+.fxStDetG li u{text-decoration:none;font:400 11px/1.3 var(--term);color:var(--dkd)}
+@container ficha (max-width:760px){.fxStDetG{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- habilidades ---------- */
+.hbFiltro{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px}
+.hbFiltro button{padding:7px 12px;border:1px solid var(--dkl);font:400 12px/1 var(--term);letter-spacing:.08em;text-transform:uppercase;color:var(--dkt);transition:.15s}
+.hbFiltro button:hover{border-color:var(--dkf)}
+.hbFiltro button.on{border-color:var(--dk);background:var(--dk);color:var(--dkbg)}
+.hbFiltro .hbNovo{margin-left:auto;border-color:var(--dkw);color:var(--dkw)}
+.hbFiltro .hbNovo:hover{background:var(--dkw);color:var(--dkbg)}
+.hbSec{display:grid;gap:12px;margin-bottom:22px;animation:fxEntra .45s both}
+.hbSec>header{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;padding-bottom:8px;border-bottom:1px solid var(--dkl)}
+.hbSec>header h4{margin:0;display:flex;align-items:center;gap:10px;font:400 14px/1 var(--term);letter-spacing:.16em;text-transform:uppercase;color:var(--dkw)}
+.hbSec>header h4 i{font:400 11px/1 var(--term);font-style:normal;padding:3px 6px;background:var(--dkl);color:var(--dkt);letter-spacing:.04em}
+.hbSec>header small{font:400 12px/1 var(--term);color:var(--dkd)}
+.hbTp{display:grid;gap:8px;margin-bottom:6px}
+.hbTp>small{font:400 11px/1 var(--term);letter-spacing:.14em;text-transform:uppercase;color:var(--t)}
+.hbGrade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;align-items:start}
+.hbCx{position:relative;display:grid;gap:12px;padding:16px 18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 32%,var(--dkl));
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 9%,var(--dkbg2)),var(--dkbg) 70%);
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);transition:border-color .2s,transform .2s,box-shadow .2s}
+.hbCx:hover{border-color:color-mix(in srgb,var(--c) 70%,transparent);transform:translateY(-2px);box-shadow:0 18px 34px -22px var(--c)}
+.hbCx.un{--c:#ff79c6;border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.hbCxFundo{position:absolute;right:-50px;top:-50px;width:170px;height:170px;pointer-events:none;opacity:.32;border:1px solid var(--c);clip-path:polygon(50% 0,100% 86%,0 86%);transition:transform 1.2s}
+.hbCx:hover .hbCxFundo{transform:rotate(60deg)}
+.hbCx.un .hbCxFundo{animation:unGira 26s linear infinite;opacity:.5}
+.hbCx>*:not(.hbCxFundo){position:relative}
+.hbCx.trava{opacity:.55;filter:saturate(.4)}
+.hbCxCab{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center}
+.hbIco{width:52px;height:52px;display:grid;place-items:center;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);background:var(--dkbg);
+  box-shadow:inset 0 0 18px -6px var(--c)}
+.hbIco i{font-style:normal;font-size:22px;color:var(--c);text-shadow:0 0 12px var(--c)}
+.hbIco img{width:100%;height:100%}
+.hbIco.sm{width:42px;height:42px}
+.hbCxT{display:grid;gap:5px}
+.hbCxT small{font:400 10.5px/1 var(--term);letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.hbCxT h3{margin:0;font:400 clamp(18px,2.2vw,24px)/1.05 var(--pix);color:#fff;font-weight:400;text-shadow:0 0 18px color-mix(in srgb,var(--c) 45%,transparent)}
+.hbChips{display:flex;flex-wrap:wrap;gap:4px}
+.hbChips span{padding:2px 7px;border:1px solid var(--dkl);font:400 10.5px/1.3 var(--term);letter-spacing:.06em;color:var(--dkd);text-transform:lowercase}
+.hbChips span.tp{border-color:var(--t);color:var(--t);text-transform:uppercase;letter-spacing:.12em}
+.hbNv{display:grid;justify-items:end;gap:4px}
+.hbPips{display:flex;gap:3px}
+.hbPips i{min-width:26px;height:20px;padding:0 4px;display:grid;place-items:center;font:400 10.5px/1 var(--term);font-style:normal;color:var(--dkd);border:1px solid var(--dkl);transform:skewX(-14deg)}
+.hbPips i.on{background:var(--c);border-color:var(--c);color:var(--dkbg);box-shadow:0 0 12px -2px var(--c)}
+.hbNv u{text-decoration:none;font:400 10.5px/1 var(--term);letter-spacing:.1em;text-transform:uppercase;color:var(--dkd)}
+.hbTrava{margin:0;font:400 12px/1.3 var(--term);color:var(--dkw)}
+.hbDs{margin:0;font:400 14px/1.55 var(--term);color:var(--dkt);max-width:70ch}
+.hbNums{display:flex;flex-wrap:wrap;gap:6px}
+.hbNums span{padding:5px 9px;border:1px solid var(--dkl);font:400 12px/1.3 var(--term);color:var(--dkt);background:color-mix(in srgb,var(--dkbg) 80%,transparent)}
+.hbNums span.d{display:grid;gap:2px;padding:7px 12px;border-color:color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 7%,var(--dkbg))}
+.hbNums span.d small{font:400 9.5px/1 var(--term);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.hbNums span.d b{font:400 22px/1 var(--pix);color:#fff;font-weight:400}
+.hbNums span.d u{text-decoration:none;font:400 10.5px/1.2 var(--term);color:var(--dkd)}
+.hbNums span.e{border-color:color-mix(in srgb,var(--dkok) 35%,var(--dkl));color:var(--dk2)}
+.hbNums span.c{color:var(--dkd)}.hbNums span.r{color:var(--dkok)}
+.hbNiveis{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.hbNiveis li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:7px 10px;border-left:2px solid var(--dkl);opacity:.45}
+.hbNiveis li.on{opacity:.85;border-left-color:var(--c)}
+.hbNiveis li.agora{opacity:1;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.hbNiveis b{font:400 11.5px/1.3 var(--term);letter-spacing:.08em;text-transform:uppercase;color:var(--c);font-weight:400}
+.hbNiveis span{font:400 13px/1.4 var(--term);color:var(--dkt)}
+.hbPe{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--dkl) 70%,transparent)}
+.hbBt{padding:7px 12px;border:1px solid var(--dk);color:var(--dk);font:400 11.5px/1 var(--term);letter-spacing:.1em;text-transform:uppercase;transition:.15s}
+.hbBt:hover:not([disabled]){background:var(--dk);color:var(--dkbg)}
+.hbBt.s{border-color:var(--dkl);color:var(--dkt)}.hbBt.s:hover:not([disabled]){border-color:var(--dkf);background:var(--dkf);color:var(--dk2)}
+.hbBt.nv{border-color:var(--dkw);color:var(--dkw)}.hbBt.nv:hover:not([disabled]){background:var(--dkw);color:var(--dkbg);box-shadow:0 0 18px -6px var(--dkw)}
+.hbBt[disabled]{opacity:.3}
+.hbBt.x{margin-left:auto}
+.hbNota{font:400 11.5px/1 var(--term);color:var(--dkd)}
+.hbVazio{display:grid;gap:4px;justify-items:start;width:100%;padding:22px;border:1px dashed var(--dkf);text-align:left;transition:.15s}
+.hbVazio b{font:400 16px/1 var(--term);color:var(--dkw);font-weight:400}.hbVazio span{font:400 12.5px/1.4 var(--term);color:var(--dkd)}
+.hbVazio:hover{border-color:var(--dkw);background:color-mix(in srgb,var(--dkw) 5%,transparent)}
+.hbItem{display:grid;gap:10px;padding:12px;border:1px solid var(--dkl);background:var(--dkbg2)}
+.hbItem>header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;--c:#ffd84a}
+.hbItem>header>div{flex:1 1 200px;display:grid;gap:3px}
+.hbItem>header b{font:400 16px/1.1 var(--term);color:var(--dk2);font-weight:400}
+.hbItem>header small{font:400 11.5px/1.2 var(--term);color:var(--dkd)}
+.hbItNv{display:flex;gap:4px}
+.hbLinhas{display:flex;flex-wrap:wrap;gap:6px 18px;font:400 12.5px/1.4 var(--term);color:var(--dkt)}
+.hbLinhas b{color:var(--dkw);font-weight:400;text-transform:uppercase;letter-spacing:.1em;font-size:11px;margin-right:4px}
+@media (max-width:520px){.hbCxCab{grid-template-columns:44px minmax(0,1fr)}.hbNv{grid-column:1/-1;justify-items:start;grid-auto-flow:column;align-items:center}.hbIco{width:44px;height:44px}.hbNiveis li{grid-template-columns:1fr;gap:2px}}
+
+/* ---------- editor de criação ---------- */
+.ed2{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;max-height:min(92vh,980px)}
+.edCab{display:flex;align-items:center;gap:12px}
+.edIco{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--dk);color:var(--dk);font-size:18px;box-shadow:inset 0 0 14px -4px var(--dk)}
+.edTit{display:grid;gap:3px;flex:1;min-width:0}
+.edTit b{font:400 20px/1.1 var(--pix);color:#fff;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.edCab .itSelo{margin:0}
+.edAbas{display:flex;gap:2px;padding:0 14px;border-bottom:1px solid var(--dkl);overflow-x:auto;scrollbar-width:none}
+.edAbas::-webkit-scrollbar{display:none}
+.itTab{position:relative;display:flex;align-items:center;gap:7px;padding:11px 14px 10px;white-space:nowrap;font:400 12px/1 var(--term);letter-spacing:.1em;text-transform:uppercase;color:var(--dkd);border-bottom:2px solid transparent;transition:.15s}
+.itTab i{font-style:normal;font-size:13px;color:var(--dkf);transition:.15s}
+.itTab:hover{color:var(--dkt)}
+.itTab.on{color:var(--dk2);border-bottom-color:var(--dk);background:linear-gradient(0deg,color-mix(in srgb,var(--dk) 10%,transparent),transparent)}
+.itTab.on i{color:var(--dk)}
+.itTab em{position:absolute;top:8px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--dkw);box-shadow:0 0 8px var(--dkw)}
+.edCorpo{display:grid!important;grid-template-columns:250px minmax(0,1fr);gap:0!important;padding:0!important;min-height:0;overflow:hidden!important}
+.edLado{display:grid;align-content:start;gap:12px;padding:16px;border-right:1px solid var(--dkl);overflow:auto;background:color-mix(in srgb,var(--dkbg) 60%,transparent)}
+.edLado .janFoto{display:grid;gap:8px}
+.edLado .janRet{display:grid;place-items:center;aspect-ratio:1;width:100%;border:1px solid var(--dkl);background:var(--dkbg);overflow:hidden}
+.edLado .janRet i{font-style:normal;font-size:40px;color:var(--dkf)}
+.edLado .janRet small{font:400 11px/1 var(--term);color:var(--dkd);letter-spacing:.1em;margin-top:-30px}
+.edFotoBts{display:flex;gap:6px}.edFotoBts>*{flex:1}
+.fAjBox summary{cursor:pointer;font:400 11px/1 var(--term);letter-spacing:.1em;text-transform:uppercase;color:var(--dkd);padding:4px 0}
+.edPrevT{font:400 10px/1 var(--term);letter-spacing:.16em;text-transform:uppercase;color:var(--dkw)}
+#itPrev .hbCx{padding:12px;gap:8px}
+#itPrev .hbCxCab{grid-template-columns:38px minmax(0,1fr)}#itPrev .hbIco{width:38px;height:38px}
+#itPrev .hbNv{grid-column:1/-1;justify-items:start}
+#itPrev .hbCxT h3{font-size:16px}
+#itPrev .hbDs{font-size:12px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.edPrev{display:grid;gap:8px;padding:12px;border:1px solid var(--dkl);background:linear-gradient(160deg,color-mix(in srgb,var(--dk) 8%,var(--dkbg2)),var(--dkbg))}
+.edPrev>header{display:grid;gap:3px}
+.edPrev>header b{font:400 16px/1.1 var(--pix);color:#fff;font-weight:400}
+.edPrev>header span{font:400 11px/1.2 var(--term);color:var(--dkd);letter-spacing:.06em}
+.edPrev .itPrev{border:0;padding:0;background:none}
+.edPrevV{margin:0;font:400 12px/1.4 var(--term);color:var(--dkd)}
+.edPrevSoma{display:flex;flex-wrap:wrap;gap:4px}
+.edPrevSoma span{padding:3px 7px;border:1px solid color-mix(in srgb,var(--dkok) 40%,var(--dkl));font:400 11.5px/1.2 var(--term);color:var(--dkok)}
+.edSecs{display:grid;align-content:start;gap:14px;padding:18px 20px;overflow:auto!important;min-height:0}
+.edSec{border:0!important;background:none!important;padding:0!important;animation:edAba .25s cubic-bezier(.2,.8,.2,1) both}
+@keyframes edAba{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+.edSec>h5{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:400 15px/1 var(--term);letter-spacing:.14em;text-transform:uppercase;color:var(--dkw);font-weight:400}
+.edSec>h5 i{font-style:normal;color:var(--dk)}
+.edSec>h5 small{margin-left:auto;font-size:11px;color:var(--dkd);letter-spacing:.08em}
+.ed2 .janCampos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px 14px}
+.ed2 .janC>span{font:400 10.5px/1.2 var(--term);letter-spacing:.14em;text-transform:uppercase;color:var(--dkw)}
+.ed2 .janC input,.ed2 .janC select,.ed2 .janC textarea{border:1px solid var(--dkl);background:var(--dkbg);transition:border-color .15s,box-shadow .15s}
+.ed2 .janC input:focus,.ed2 .janC select:focus,.ed2 .janC textarea:focus{border-color:var(--dk);box-shadow:0 0 0 1px var(--dk),0 0 22px -8px var(--dk);outline:0}
+.ed2 .janC textarea{min-height:96px}
+.ed2 [data-itc="n"]{font:400 18px/1.2 var(--pix)!important;padding:10px 12px!important}
+.edSel{display:grid;gap:6px}
+.edChips{display:flex;flex-wrap:wrap;gap:4px}
+.edChip{padding:7px 11px;border:1px solid var(--dkl);font:400 12.5px/1.1 var(--term);color:var(--dkt);background:var(--dkbg);transition:.12s}
+.edChip:hover{border-color:var(--dkf);color:var(--dk2)}
+.edChip.on{border-color:var(--dk);background:color-mix(in srgb,var(--dk) 16%,var(--dkbg));color:#fff;box-shadow:inset 0 -2px 0 var(--dk)}
+.ed2 .itLista{display:grid;gap:10px}
+.ed2 .itLinha{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:14px 14px 12px;border:1px solid var(--dkl);border-left:3px solid var(--dk);background:var(--dkbg2)}
+.ed2 .itLinha>.sysBt{justify-self:start;grid-column:1/-1}
+.ed2 .itEfV{grid-column:1/-1;padding:6px 10px;background:color-mix(in srgb,var(--dkok) 8%,transparent);border-left:2px solid var(--dkok);font:400 12.5px/1.35 var(--term);color:var(--dk2)}
+.ed2 [data-itadd]{justify-self:start;border:1px dashed var(--dk)!important;background:none!important;color:var(--dk)!important}
+.edMods{border:1px solid var(--dkl);padding:10px 12px;background:var(--dkbg2)}
+.edMods>summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font:400 12.5px/1 var(--term);letter-spacing:.12em;text-transform:uppercase;color:var(--dkw)}
+.edMods>summary small{text-transform:none;letter-spacing:.02em;font-size:11.5px;color:var(--dkd)}
+.edNav{display:flex;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px dashed var(--dkl)}
+.edPe{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:flex-end}
+.edPe .sysBt.r{border-color:var(--dkr)!important;color:var(--dkr)!important}
+.edAviso{margin-right:auto;font:400 12px/1 var(--term);color:var(--dkw)}
+@media (max-width:760px){.edCorpo{grid-template-columns:minmax(0,1fr);overflow:auto!important}.edLado{border-right:0;border-bottom:1px solid var(--dkl);grid-template-columns:96px minmax(0,1fr);align-items:start}
+  .edLado .janFoto{grid-row:1/3}.edSecs{overflow:visible!important}.ed2{max-height:100dvh}.ed2 .janCampos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ed2 .janC.larga,.edSel.larga{grid-column:1/-1}}
+
+/* ---------- perks ---------- */
+.pkGrade{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:12px!important}
+.pk2{position:relative;display:grid!important;gap:10px!important;align-content:start;padding:14px 16px!important;border:1px solid color-mix(in srgb,var(--c) 22%,var(--dkl))!important;
+  background:linear-gradient(170deg,color-mix(in srgb,var(--c) 6%,var(--dkbg2)),var(--dkbg) 75%)!important;transition:border-color .2s,transform .2s,box-shadow .2s!important}
+.pk2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);opacity:.45;transition:.2s}
+.pk2:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 55%,transparent)!important;box-shadow:0 16px 30px -22px var(--c)}
+.pk2.tem{border-color:color-mix(in srgb,var(--c) 60%,transparent)!important;box-shadow:inset 0 0 40px -28px var(--c)}
+.pk2.tem::before{opacity:1;box-shadow:0 0 14px var(--c)}
+.pk2>header{display:flex!important;align-items:flex-start;justify-content:space-between;gap:10px}
+.pk2>header>div{display:grid;gap:4px}
+.pk2>header small{font:400 10px/1 var(--term);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.pk2>header small abbr{text-decoration:none;cursor:help;color:var(--dkd)}
+.pk2>header b{font:400 17px/1.1 var(--term)!important;color:var(--dk2)!important;font-weight:400}
+.pkPips{display:flex;gap:2px;flex:none}
+.pkPips i{width:22px;height:18px;display:grid;place-items:center;font:400 9.5px/1 var(--term);font-style:normal;color:var(--dkd);border:1px solid var(--dkl);transform:skewX(-14deg)}
+.pkPips i.on{background:var(--c);border-color:var(--c);color:var(--dkbg);box-shadow:0 0 10px -2px var(--c)}
+.pk2 .pkFr{font:400 12.5px/1.4 var(--term);color:color-mix(in srgb,var(--c) 70%,var(--dkt));font-style:italic}
+.pkNv2{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.pkNv2 li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:5px 8px;opacity:.42;border-left:2px solid transparent}
+.pkNv2 li b{font:400 11px/1.5 var(--term);color:var(--dkd);font-weight:400}
+.pkNv2 li span{font:400 12.6px/1.4 var(--term);color:var(--dkt)}
+.pkNv2 li.on{opacity:1;border-left-color:var(--c);background:color-mix(in srgb,var(--c) 7%,transparent)}
+.pkNv2 li.on b{color:var(--c)}
+.pkNv2 li.prox{opacity:.8;border-left:2px dashed color-mix(in srgb,var(--c) 60%,transparent)}
+.pk2>footer{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--dkl) 70%,transparent)}
+.pk2>footer .pkModo{margin-right:auto}
+.pk2 .pkBt{padding:7px 11px!important}
+.pk2 .pkBt.pri{background:var(--c)!important;color:var(--dkbg)!important;border-color:var(--c)!important}
+.pk2 .pkBt.pri:hover{box-shadow:0 0 18px -4px var(--c)}
+.pk2 .pkMax{font:400 11px/1 var(--term);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.pk2 .pkPq{flex-basis:100%;font:400 11px/1.3 var(--term);color:var(--dkd)}
+.pkPool{transition:.2s}.pkPool:hover{transform:translateY(-2px)}
+.pkChip{transition:.15s}
+
+/* ---------- arena: impacto ---------- */
+.arTopo{position:sticky;top:0;z-index:5;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.arFlash{position:fixed;left:50%;top:42%;z-index:60;display:grid;justify-items:center;gap:4px;pointer-events:none;transform:translate(-50%,-50%);animation:arFlash 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.arFlash b{font:400 clamp(54px,9vw,110px)/1 var(--pix);color:#fff;text-shadow:0 0 40px var(--dk),0 0 6px var(--dk);letter-spacing:.02em}
+.arFlash small{font:400 16px/1 var(--term);letter-spacing:.5em;color:var(--dkw);text-shadow:0 0 16px var(--dkw)}
+.arFlash u{text-decoration:none;font:400 13px/1 var(--term);letter-spacing:.2em;color:var(--dkt)}
+.fx-crit .arFlash b{color:#fff3c4;text-shadow:0 0 50px var(--dkw),0 0 8px var(--dkw)}
+.arFlash.dano b{color:var(--dkr);text-shadow:0 0 40px var(--dkr)}
+@keyframes arFlash{0%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}12%{opacity:1;transform:translate(-50%,-50%) scale(.94)}22%{transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
+.fx-golpe .arGrade,.fx-crit .arGrade{animation:arTreme .32s steps(4)}
+.fx-crit .arGrade{animation-duration:.45s}
+.fx-dano .arTopo{animation:arDano .5s ease-out}
+.fx-crit::before{content:"";position:fixed;inset:0;z-index:59;pointer-events:none;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--dkw) 30%,transparent),transparent 60%);animation:arLuz .7s ease-out forwards}
+.fx-dano::before{content:"";position:fixed;inset:0;z-index:59;pointer-events:none;box-shadow:inset 0 0 120px color-mix(in srgb,var(--dkr) 70%,transparent);animation:arLuz .7s ease-out forwards}
+.fx-erra .arResCx{animation:fxDesce .35s}
+.fx-turno .arTurno b{animation:fxNumSobe .5s}
+@keyframes arTreme{25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,0)}}
+@keyframes arDano{0%{box-shadow:inset 0 0 0 2px var(--dkr),0 0 40px -6px var(--dkr)}100%{box-shadow:none}}
+@keyframes arLuz{from{opacity:1}to{opacity:0}}
+.arLog li{grid-template-columns:52px minmax(0,1fr)!important}
+.arLog li i{display:flex;align-items:baseline;gap:6px;font-size:13px!important;color:var(--dk)!important}
+.arLog li i small{font-size:10.5px;color:var(--dkd)}
+.arLog li.dano i{color:var(--dkr)!important}.arLog li.cura i{color:var(--dkok)!important}.arLog li.crit i{color:var(--dkw)!important}.arLog li.buff i{color:var(--dkm)!important}
+.arAc{transition:transform .15s,border-color .15s,background-color .15s,box-shadow .15s}
+.arAc:active{transform:scale(.97)}
+.arBt:active:not([disabled]){transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.arFlash,.fx-golpe .arGrade,.fx-crit .arGrade,.fxSt.sobe,.fxFloat,.hbCx.un .hbCxFundo,.fxPts.on{animation:none!important}.arFlash{display:none}}
+.hbPe .hbBt.x{order:9;margin-left:auto}
+.hbNiveis li:not(.on) span{font-style:italic}
+@media (max-width:760px){
+  .edLado{grid-template-columns:minmax(0,1fr)!important}
+  .edLado .janFoto{grid-row:auto!important;grid-template-columns:72px minmax(0,1fr);align-items:center}
+  .edLado .janRet{width:72px}.edLado .janRet small{display:none}
+  .edLado .fAjBox{grid-column:1/-1}
+  .edFotoBts{flex-direction:column}
+}
+
 </style>
 
 <div id="app">
@@ -16028,6 +16315,38 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   if(b.dataset.certo!=="1"){b.dataset.certo="1";b.textContent="apagar tudo mesmo?";return}
   _chMsgsOrig(b.dataset.chlimpa).forEach(m=>nvTira("msg",m.id));nvToast&&nvToast("Canal limpo.")});
 
+/* ===== sfx-up.js: efeitos sonoros curtos, feitos na hora (nada de arquivo novo) ===== */
+const SFX={_ult:0,
+  _osc(f,t0,dur,tipo,vol,f2){if(!S.som||!AC||!gSfx)return;try{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(t0||0);
+    o.type=tipo||"sine";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.03,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(gSfx);o.start(t);o.stop(t+dur+.02)}catch(e){}},
+  _ruido(t0,dur,vol,freq,q){if(!S.som||!AC||!gSfx)return;try{const t=AC.currentTime+(t0||0),n=Math.floor(AC.sampleRate*dur),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+    const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;fl.type="bandpass";fl.frequency.value=freq||1800;fl.Q.value=q||1.2;
+    g.gain.value=vol||.05;s.connect(fl);fl.connect(g);g.connect(gSfx);s.start(t)}catch(e){}},
+  /* + num status: sobe o tom conforme o valor */
+  sobe(v){const f=520+Math.min(40,(v||0)%40)*9;this._osc(f,0,.07,"triangle",.035);this._osc(f*1.5,.045,.08,"sine",.025)},
+  desce(){this._osc(560,0,.06,"triangle",.03);this._osc(390,.04,.08,"sine",.022)},
+  abre(){this._ruido(0,.12,.025,2600,.8);this._osc(880,0,.05,"sine",.012,1320)},
+  fecha(){this._ruido(0,.09,.018,1400,.8)},
+  tick(){const a=performance.now();if(a-this._ult<45)return;this._ult=a;this._osc(1900,0,.018,"square",.006)},
+  nivel(){[0,.07,.14,.24].forEach((t,i)=>this._osc([523,659,784,1046][i],t,.16,"triangle",.03));this._ruido(.24,.25,.015,5200,.6)},
+  golpe(){this._ruido(0,.16,.07,900,.7);this._osc(140,0,.18,"sine",.06,55)},
+  crit(){this._ruido(0,.22,.08,1400,.5);this._osc(180,0,.22,"sawtooth",.035,60);[0,.05,.1].forEach((t,i)=>this._osc([1318,1568,2093][i],.04+t,.12,"triangle",.022))},
+  erra(){this._ruido(0,.18,.03,500,.6);this._osc(220,0,.14,"sine",.02,160)},
+  dano(){this._osc(95,0,.22,"sine",.07,40);this._ruido(0,.1,.04,300,.8)},
+  cura(){[0,.06,.12].forEach((t,i)=>this._osc([660,880,1100][i],t,.18,"sine",.022))},
+  turno(){this._osc(700,0,.05,"square",.012);this._osc(1050,.09,.06,"square",.012)},
+  salva(){this._osc(990,0,.06,"sine",.02);this._osc(1480,.05,.09,"sine",.018)}
+};
+/* um tique leve ao passar o mouse nos cartões (desliga sozinho no celular) */
+document.addEventListener("pointerover",e=>{
+  if(e.pointerType!=="mouse"||!e.target.closest)return;
+  const c=e.target.closest(".fxSt,.hbCx,.arAc,.pkCard,.itTab,.edChip,.itModB,.fxG,.fxD");
+  if(!c||c.contains(e.relatedTarget))return; SFX.tick();
+},true);
+
 /* ===== arena.js: o combate inteiro num lugar só (substitui Batalha + Calculadora) =====
    Solo: a ficha calcula tudo e guarda vida, turno, cooldowns e o registro em d.luta.
    Em grupo: cada um entra numa sala; o que um faz no outro (curar, escudo, buff, dano)
@@ -16214,7 +16533,7 @@ function arPodeUsar(f,info,a){
 }
 function arAcerta(f){
   const a=AR.acao, b=arLuta(f), t=calcFicha(f), info=arAcaoInfo(f,a); if(!info)return;
-  const bloq=arPodeUsar(f,info,a); if(bloq){btLog(f,bloq,"erro");return}
+  const bloq=arPodeUsar(f,info,a); if(bloq){btLog(f,bloq,"erro");return null}
   /* Roleta Russa: o d20 sai na hora */
   if(arPk(f,"roletarussa")&&AR.tog.roletaLiga){AR.tog.roleta=1+Math.floor(Math.random()*20)}
   const R=arCalcula(f,a);
@@ -16255,6 +16574,7 @@ function arAcerta(f){
   if(info.mag)b.ultMagia={n:info.n,v:R.total};
   b.acoes=(b.acoes||0)+((info.h&&info.h.acao==="livre")?0:1);
   arPublica(f);
+  return R;
 }
 function arErra(f){
   const b=arLuta(f), info=arAcaoInfo(f,AR.acao); if(!info)return;
@@ -16307,7 +16627,10 @@ FC_PAG.batalha=f=>{
   if(!Array.isArray(d.contas))d.contas=[]; contaRes=d.contas;
   const pct=h.hp/h.mx*100, ac=t["ações por turno"]+b.buffs.reduce((s,z)=>s+(+z.acao||0),0);
   const ip=arPk(f,"impetoavassalador");
-  return `<div class="arWrap ${fo?"forma":""} ${b.caido?"caido":""}">
+  const efx=AR.fx||"", ult=AR.ult||{}; AR.fx="";
+  return `<div class="arWrap ${fo?"forma":""} ${b.caido?"caido":""} ${efx?"fx-"+efx:""}">
+  ${efx==="golpe"||efx==="crit"?`<div class="arFlash" aria-hidden="true"><b>${num(ult.v||0)}</b>${efx==="crit"?"<small>CRÍTICO</small>":""}${ult.hits>1?`<u>${ult.hits} acertos</u>`:""}</div>`:""}
+  ${efx==="dano"?`<div class="arFlash dano" aria-hidden="true"><b>−${num(ult.v||0)}</b></div>`:""}
   ${arTopo(f,h,pct,ac,ip,fo,r,c)}
   ${arSalaBloco(f)}
   <div class="arGrade">
@@ -16500,7 +16823,7 @@ function arLogBloco(f){
   const b=arLuta(f), d=fx(f);
   return `<div class="arBaixo">
     <section class="arLog"><header><b>04</b><h5>registro da luta</h5><small>fica gravado na ficha</small></header>
-      ${b.log.length?`<ol>${b.log.map(l=>`<li class="${esc(l.k||"")}"><i>t${l.n||1}</i><span>${esc(l.t)}</span></li>`).join("")}</ol>`:`<p class="vazio">Tudo que acontecer aparece aqui.</p>`}</section>
+      ${b.log.length?`<ol>${b.log.map(l=>`<li class="${esc(l.k||"")}"><i>${({dano:"▼",cura:"✚",esc:"◈",crit:"✸",hab:"⚔",buff:"▲",morte:"☠",erro:"✕",turno:"⟳",forma:"☾"})[l.k]||"·"}<small>t${l.n||1}</small></i><span>${esc(l.t)}</span></li>`).join("")}</ol>`:`<p class="vazio">Tudo que acontecer aparece aqui.</p>`}</section>
     <section class="arExtra">
       <details class="arMini" ${AR.abre.hist?"open":""} data-arabre="hist"><summary>lutas anteriores · ${(d.lutas||[]).length}</summary>
         ${(d.lutas||[]).length?(d.lutas||[]).map((L,i)=>`<details class="arHist"><summary>${quando(L.at)} · ${L.turnos} turno${L.turnos>1?"s":""}${L.sala?" · sala "+esc(L.sala):""}</summary><ol>${L.log.map(l=>`<li class="${esc(l.k||"")}">${esc(l.t)}</li>`).join("")}</ol></details>`).join(""):`<p class="vazio">Quando você começa uma batalha nova, a anterior fica guardada aqui.</p>`}</details>
@@ -16533,20 +16856,21 @@ document.addEventListener("click",e=>{
   const gd=t.closest("[data-argd]"); if(gd){m.guardiao=gd.dataset.argd;tClick();arRepinta();return}
   const cl=t.closest("[data-arcl]"); if(cl){arClasse(f,cl.dataset.arcl);tClick();arPublica(f);arRepinta();return}
   const a=t.closest("[data-ar]"); if(!a)return; const k=a.dataset.ar;
-  if(k==="acerta")arAcerta(f);
-  if(k==="erra")arErra(f);
-  if(k==="turno")arTurno(f);
+  if(k==="acerta"){const R=arAcerta(f)||{total:0,hits:[]};AR.fx=R.total?(R.crit?"crit":"golpe"):"usa";AR.ult={v:R.total,crit:R.crit,hits:R.hits.length};
+    R.total?(R.crit?SFX.crit():SFX.golpe()):SFX.salva()}
+  if(k==="erra"){arErra(f);AR.fx="erra";SFX.erra()}
+  if(k==="turno"){arTurno(f);AR.fx="turno";SFX.turno()}
   if(k==="nova"){if(a.dataset.certo!=="1"){a.dataset.certo="1";a.textContent="certeza? toca de novo";setTimeout(()=>{if(a.isConnected){a.dataset.certo="";a.textContent="nova batalha"}},2600);return}arNovaBatalha(f,false)}
   if(k==="d20"){const T=arCritLimite(f,arAlvoInfo(f));b.d20=1+Math.floor(Math.random()*20);const cr=b.d20>=T.lim;if(cr)AR.tog.crit=true;
     btLog(f,"d20: "+b.d20+(cr?" · CRÍTICO":b.d20===1?" · falha crítica":""),cr?"crit":"")}
   if(k==="recebe"){const Rc=AR.receb,v=+Rc.v||0;if(!v)return;const keep=Object.assign({},m.r),ar=m.area;
     m.r={dano:v,positiva:Rc.pos,reds:Rc.muralha&&arPk(f,"muralhaviva")>=2?[["Muralha Viva",30]]:[]};b.buffs.forEach(z=>{if(+z.red)m.r.reds.push(["buff "+z.n,+z.red])});m.area=Rc.area;
     const R=recebido(f);m.r=keep;m.area=ar;b.ultDano=R.final;
-    arTomaDano(f,R.final,"",v);
+    arTomaDano(f,R.final,"",v);AR.fx="dano";AR.ult={v:R.final};SFX.dano();
     const esp=arPk(f,"espinhosdeosso");if(esp&&Rc.corpo)btLog(f,"Espinhos de Osso: o atacante leva "+num(Math.floor(R.final*[.05,.1,.15][esp-1]))+" de dano verdadeiro","hab");
     AR.receb.v=""}
-  if(k==="cura"){const v=+AR.cura||0;if(v){const h=btHp(f);b.hp=Math.min(h.mx,h.hp+v);if(b.hp>0)b.caido=false;btLog(f,"curou "+num(v),"cura")}AR.cura=""}
-  if(k==="escudo"){const v=+AR.cura||0;if(v){b.esc=(b.esc||0)+v;btLog(f,"escudo de "+num(v),"esc")}AR.cura=""}
+  if(k==="cura"){const v=+AR.cura||0;if(v){SFX.cura();AR.fx="cura";const h=btHp(f);b.hp=Math.min(h.mx,h.hp+v);if(b.hp>0)b.caido=false;btLog(f,"curou "+num(v),"cura")}AR.cura=""}
+  if(k==="escudo"){const v=+AR.cura||0;if(v){SFX.cura();b.esc=(b.esc||0)+v;btLog(f,"escudo de "+num(v),"esc")}AR.cura=""}
   if(k==="cheia"){const h=btHp(f);b.hp=h.mx;b.caido=false;btLog(f,"vida cheia","cura")}
   if(k==="morte"){const r=1+Math.floor(Math.random()*20), tm=arPk(f,"teimosiadacarne"), bo=tm?[2,4,4][tm-1]:0;
     if(r+bo>=b.dt){b.caido=false;let v=1;if(tm>=3&&!b.usosPk.teimosia){b.usosPk.teimosia=1;v=Math.floor(calcFicha(f).vida*.3)}b.hp=v;btLog(f,"d20: "+r+(bo?" +"+bo:"")+" contra DT "+b.dt+" · continua vivo"+(v>1?" com 30% da vida (Teimosia Ⅲ)":""),"cura")}
@@ -16758,12 +17082,24 @@ function pkValor(f,id){
   }
   return "";
 }
-/* o cartão da perk ganha o selo e o valor */
-{const _pc=pkCard;pkCard=function(f,p){
-  const h=_pc(f,p), m=pkModo(p), R=PK_ROT[m[0]], v=pkValor(f,p.id);
-  const selo=`<span class="pkModo m-${m[0]}" title="${esc(m[1]||R[1])}"><i>${R[0]}</i>${esc(R[1])}</span>`;
-  return h.replace(`<i class="pkFr">`,`${selo}${v?`<p class="pkVal"><b>na sua ficha</b> ${esc(v)}</p>`:""}<i class="pkFr">`);
-}}
+/* o cartão da perk, refeito: cor do status, os três níveis à vista, o que vale na sua ficha */
+const PK_COR={for:"#ff7a59",con:"#ffcf5a",agi:"#7dffb4",pod:"#c792ea",int:"#6ff0ff",sor:"#b8f05a",car:"#ff79c6",geral:"#a9b8c6"};
+pkCard=function(f,p){
+  const d=fx(f), n=PL(d,p.id), pode=pkPode(f,p), m=pkModo(p), R=PK_ROT[m[0]], v=pkValor(f,p.id), cor=PK_COR[p.cat]||"#a9b8c6";
+  const catN=(PCAT.find(x=>x[0]===p.cat)||["",p.cat])[1];
+  return `<article class="pkCard pk2 ${n?"tem":""} ${n>=3?"max":""}" style="--c:${cor}">
+    <header><div><small>${esc(catN)} · <abbr title="AC = acumulável (os níveis somam) · NC = não acumulável (o nível novo substitui)">${esc(p.tag)}</abbr></small><b>${esc(p.nome)}</b></div>
+      <span class="pkPips" aria-label="nível ${n} de 3">${[1,2,3].map(k=>`<i class="${k<=n?"on":""}">${RN(k)}</i>`).join("")}</span></header>
+    <i class="pkFr">${esc(p.fr)}</i>
+    <ol class="pkNv2">${p.nv.map((t,i)=>`<li class="${i<n?"on":i===n?"prox":""}"><b>${RN(i+1)}</b><span>${esc(t)}</span></li>`).join("")}</ol>
+    ${v?`<p class="pkVal"><b>na sua ficha</b> ${esc(v)}</p>`:""}
+    <footer><span class="pkModo m-${m[0]}" title="${esc(m[1]||R[1])}"><i>${R[0]}</i>${esc(R[1])}</span>
+      ${n?`<button type="button" class="pkBt" data-pkdown="${p.id}" title="devolver o nível ${RN(n)}">−</button>`:""}
+      ${n<3?`<button type="button" class="pkBt ${pode==="ok"?"pri":""}" data-pkbuy="${p.id}" ${pode==="ok"?"":"disabled"}>${n?"evoluir pra "+RN(n+1):"comprar Ⅰ"}</button>`:`<span class="pkMax">máximo</span>`}
+      ${pode&&pode!=="ok"&&n<3?`<small class="pkPq">${esc(pode)}</small>`:""}</footer>
+  </article>`;
+};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pkbuy],[data-pkdown]");if(!b||b.disabled)return;b.dataset.pkbuy?SFX.nivel():SFX.desce()},true);
 /* "bônus no dado": as perks de dado aparecem sozinhas, no nível que você tem */
 {const _dd=dadosDe;dadosDe=function(f){
   const L=_dd(f), ja=new Set(L.map(x=>x[0]));
@@ -16801,59 +17137,94 @@ function unicaGarante(f){
   return u;
 }
 
-/* ---------- a aba Habilidades, refeita ---------- */
+/* ---------- a aba Habilidades: tudo no formato de cartão, cada origem na sua caixa ---------- */
 const HAB_TIPO_COR={ativa:"#6ff0ff",passiva:"#9fe8d8",reação:"#ffa14d",suporte:"#7dffb4",única:"#ff79c6",desvantagem:"#ff6b82"};
-function habCartao(f,h,i){
-  const H=habCalc(h,f), cor=HAB_COR[h.cat]||"#a9b8c6";
-  const usos=[h.acao==="livre"?"livre":h.acao==="reacao"?"reação":"",h.usos?AR_USOS[h.usos]:"",+h.cd?"cd "+h.cd:""].filter(Boolean);
-  return `<article class="hbCard" data-itv="hab:${i}" style="--c:${cor};--t:${HAB_TIPO_COR[h.tipo]||"#6ff0ff"}" tabindex="0">
-    <span class="hbFoto">${h.foto?fotoImg(h):`<i>${HAB_ICO[h.cat]||"✦"}</i>`}</span>
-    <div class="hbTx">
-      <header><b>${esc(h.n||"sem nome")}</b><span class="hbTipo">${esc(h.tipo||"ativa")}</span></header>
-      <u class="hbCat">${esc((HAB_CAT.find(c=>c[0]===h.cat)||["",""])[1]||"")}${h.alcance?" · "+esc(h.alcance):""}${h.energia?" · "+esc(h.energia):""}${+h.nv?" · nível "+esc(h.nv):""}</u>
-      ${h.ds?`<p>${esc(h.ds.slice(0,150))}${h.ds.length>150?"…":""}</p>`:""}
-      <div class="hbNums">${H.dano?`<span class="d"><b>${num(H.dano)}</b> de dano</span>`:""}${H.efs.slice(0,3).map(x=>`<span>${esc(x)}</span>`).join("")}
-        ${H.custo?`<span class="c">${esc(H.custo)}</span>`:usos.length?`<span class="c">${esc(usos.join(" · "))}</span>`:""}${H.bonusRaca?`<span class="r">${esc(H.bonusRaca)}</span>`:""}</div>
-    </div>
-    <button type="button" class="x" data-del="hab" data-i="${i}" aria-label="Apagar ${esc(h.n||"habilidade")}">✕</button>
+let HB_F="tudo";
+const hbNvMax=h=>Math.max(3,(h.nvs||[]).length,Math.round(+h.nv||1));
+/* um cartão grande, igual pra todas (a Única só muda a cor) */
+function hbCx(f,h,o){
+  o=o||{}; const H=habCalc(h,f), cor=o.cor||(h.unica?"#ff79c6":HAB_COR[h.cat])||"#a9b8c6", tCor=HAB_TIPO_COR[h.tipo]||"#6ff0ff";
+  const nv=Math.max(1,Math.round(+h.nv||1)), mx=o.semNivel?0:hbNvMax(h);
+  const nvs=(h.nvs||[]).filter(x=>x&&(x.ef||x.n));
+  const usos=[h.acao==="livre"?"não gasta ação":h.acao==="reacao"?"reação":"",h.usos&&!/1x/.test(H.custo||"")?AR_USOS[h.usos]:"",+h.cd&&!/cooldown/.test(H.custo||"")?"cooldown "+h.cd:""].filter(Boolean);
+  const cat=(HAB_CAT.find(c=>c[0]===h.cat)||["",""])[1];
+  const chips=[h.tipo||"ativa",cat&&cat.replace(/ \(.*\)/,""),h.alcance,h.energia,h.jogo==="sim"?"aprendida em jogo":""].filter(Boolean);
+  const daArena=!o.semUso&&(h.tipo||"ativa")!=="passiva"&&h.tipo!=="desvantagem";
+  return `<article class="hbCx ${h.unica?"un":""} ${o.trava?"trava":""}" style="--c:${cor};--t:${tCor}">
+    <div class="hbCxFundo" aria-hidden="true"></div>
+    <header class="hbCxCab">
+      <span class="hbIco">${h.foto?fotoImg(h):`<i>${o.ico||HAB_ICO[h.cat]||"✦"}</i>`}</span>
+      <div class="hbCxT"><small>${esc(o.sobre||"")}</small><h3>${esc(h.n||"sem nome")}</h3>
+        <div class="hbChips">${chips.map((x,k)=>`<span class="${k?"":"tp"}">${esc(x)}</span>`).join("")}</div></div>
+      ${mx?`<div class="hbNv" title="nível ${nv}"><div class="hbPips">${Array.from({length:mx},(_,k)=>`<i class="${k<nv?"on":""}">${RN(k+1)}</i>`).join("")}</div><u>nível ${nv}${mx>3||nv>3?"":" de "+mx}</u></div>`:""}
+    </header>
+    ${o.trava?`<p class="hbTrava">🔒 ${esc(o.trava)}</p>`:""}
+    ${h.ds||h.ef?`<p class="hbDs">${esc(h.ds||h.ef)}</p>`:""}
+    ${(H.dano||H.efs.length||usos.length||H.custo||o.extra)?`<div class="hbNums">${H.dano?`<span class="d"><small>dano</small><b>${num(H.dano)}</b>${H.danoTxt?`<u>${esc(H.danoTxt)}</u>`:""}</span>`:""}
+      ${o.extra||""}${H.efs.map(x=>`<span class="e">${esc(x)}</span>`).join("")}${H.custo?`<span class="c">custo · ${esc(H.custo)}</span>`:""}${usos.map(x=>`<span class="c">${esc(x)}</span>`).join("")}${H.bonusRaca?`<span class="r">${esc(H.bonusRaca)}</span>`:""}</div>`:""}
+    ${nvs.length&&mx?`<ol class="hbNiveis">${nvs.map((x,k)=>`<li class="${k<nv?"on":""} ${k===nv-1?"agora":""}"><b>${esc(x.n||"Nível "+RN(k+1))}</b><span>${esc(x.ef||(k<nv?"o que faz nesse nível? escreve no editor":"libera no nível "+RN(k+1)))}</span></li>`).join("")}</ol>`:""}
+    ${o.acoes!==false?`<footer class="hbPe">${o.acoes||""}
+      ${daArena&&o.i!=null?`<button type="button" class="hbBt" data-hbusa="${o.i}">⚔ usar na arena</button>`:""}
+      ${mx&&ADM()&&o.nvAttr?`<button type="button" class="hbBt nv" ${o.nvAttr}="1" ${(h.unica&&nv>=3)?"disabled":""}>+1 nível</button><button type="button" class="hbBt s" ${o.nvAttr}="-1" ${nv<=1?"disabled":""}>−1</button>`:""}
+      ${mx&&!ADM()&&o.nvAttr?`<small class="hbNota">o nível quem sobe é o mestre</small>`:""}</footer>`:""}
   </article>`;
 }
+function hbSecao(id,titulo,sub,cont,n){
+  if(HB_F!=="tudo"&&HB_F!==id)return "";
+  return `<section class="hbSec" id="hb-${id}"><header><h4>${titulo}${n!=null?`<i>${n}</i>`:""}</h4>${sub?`<small>${sub}</small>`:""}</header>${cont}</section>`;
+}
 FC_PAG.habilidades=f=>{
-  const c=CID(f.classe), d=fx(f), u=unicaGarante(f), ui=u?d.hab.indexOf(u):-1;
-  const outras=(d.hab||[]).map((h,i)=>[h,i]).filter(([h])=>h&&!h.unica);
+  const c=CID(f.classe), r=RID(f.raca), d=fx(f), u=unicaGarante(f), ui=u?d.hab.indexOf(u):-1;
+  const minhas=(d.hab||[]).map((h,i)=>[h,i]).filter(([h])=>h&&!h.unica);
+  const eq=equipados(f);
+  const armas=eq.filter(([k,it])=>(it.cat==="arma"||it.cat==="catalisador")&&(it.habs||[]).some(h=>h&&h.n));
+  const outros=eq.filter(([k,it])=>it.cat!=="arma"&&it.cat!=="catalisador"&&(it.habs||[]).some(h=>h&&h.n));
+  const CT=CLASSE_TXT[c.id]||{hab:[]}, RT=RACA_TXT[r.id]||{};
   const ordem=["ativa","reação","suporte","passiva","desvantagem","única"];
-  const grupos=ordem.map(tp=>[tp,outras.filter(([h])=>(h.tipo||"ativa")===tp)]).filter(([,L])=>L.length);
-  const UH=u?habCalc(u,f):null, nvU=u?u.nv:0;
-  return `${fcCab("habilidades",c.n,"as da classe + as suas")}
-  ${u?`<div class="unCx" style="--n:${nvU}">
-    <div class="unFundo" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="unTopo"><small>habilidade única · ${esc(f.nome.split(" ")[0])}</small>
-      <h3>${esc(u.n)}</h3>
-      <div class="unNv">${[1,2,3].map(n=>`<span class="${n<=nvU?"on":""}"><b>${RN(n)}</b></span>`).join("")}<u>nível ${nvU} de 3</u></div></div>
-    ${u.ds?`<p class="unDs">${esc(u.ds)}</p>`:""}
-    <ol class="unNiveis">${u.nvs.map((x,k)=>`<li class="${k<nvU?"on":""} ${k===nvU-1?"agora":""}"><b>${esc(x.n||"Nível "+RN(k+1))}</b><span>${esc(x.ef||(k<nvU?"o que faz nesse nível? escreve no editor":"bloqueado até o mestre liberar"))}</span></li>`).join("")}</ol>
-    ${UH&&(UH.dano||UH.efs.length)?`<div class="hbNums">${UH.dano?`<span class="d"><b>${num(UH.dano)}</b> de dano</span>`:""}${UH.efs.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
-    <div class="sysAcao"><button type="button" class="sysBt" data-itv="hab:${ui}">editar a única</button>
-      ${ADM()?`<button type="button" class="sysBt s" data-unnv="1" ${nvU>=3?"disabled":""}>subir pro nível ${Math.min(3,nvU+1)}</button><button type="button" class="sysBt s" data-unnv="-1" ${nvU<=1?"disabled":""}>baixar</button>`:`<small class="unNota">o nível quem sobe é o mestre</small>`}</div>
-  </div>`:`<div class="sysAviso">Sem habilidade única registrada. ${ADM()?"Escreve o nome dela em editar (no cartão do lado).":"O mestre confirma a sua."}</div>`}
-  ${(f.raca==="humano"||f.raca==="meiosangue")?`<div class="sysAviso">${f.raca==="humano"?"Humano":"Meio-Sangue"}: cada habilidade <b>aprendida em jogo</b> dá +${f.raca==="humano"?10:15} no status ligado a ela ao ser adquirida, e mais +${f.raca==="humano"?10:15} a cada evolução. Marca "aprendida em jogo", o status ligado e o nível — a ficha soma sozinha.</div>`:""}
-  <div class="sysBloco"><h4>minhas habilidades · ${outras.length}<button type="button" class="admBt hbNova" data-itv="hab:-1">+ criar</button></h4>
-    ${grupos.length?grupos.map(([tp,L])=>`<div class="hbGrupo"><small style="--t:${HAB_TIPO_COR[tp]||"#6ff0ff"}">${esc(tp)} · ${L.length}</small>
-      <div class="hbGrade">${L.map(([h,i])=>habCartao(f,h,i)).join("")}</div></div>`).join("")
-    :`<p class="vazio">Nenhuma técnica registrada. Cria uma: tem modelos prontos (golpe, magia, cura, buff...).</p>`}
-    <div class="sysAcao"><button class="sysBt" type="button" data-itv="hab:-1">+ criar habilidade</button></div></div>
-  <div class="sysBloco"><h4>da classe · ${esc(c.n)}</h4>
-    <div class="sysLinhas">${((CLASSE_TXT[c.id]||{}).hab||[]).map(([tp,n,x])=>`<div class="sysLinha"><b>✮ ${esc(tp)}</b><span><b>${esc(n)}.</b> ${esc(x)}</span></div>`).join("")}
-      <div class="sysLinha"><b>traço</b><span>${esc(c.dado)}</span></div>
-      <div class="sysLinha"><b>pontos</b><span>+${c.pts} iniciais em ${esc(c.em)}</span></div>
-      <div class="sysLinha"><b>proficiência</b><span>${c.prof} uma vez, na criação, pra perks de ${esc(c.pkEm||c.em)}</span></div></div></div>`;
+  const nArmas=armas.reduce((a,[,it])=>a+(it.habs||[]).filter(h=>h&&h.n).length,0), nItens=outros.reduce((a,[,it])=>a+(it.habs||[]).filter(h=>h&&h.n).length,0);
+  const filtros=[["tudo","tudo"],["unica","única"],["minhas","minhas · "+minhas.length],["armas","armas · "+nArmas],["itens","itens · "+nItens],["classe","classe e raça"]];
+  /* habilidade de item vira cartão (com trava pelo nível do item) */
+  const deItem=(k,it)=>{const nvIt=Math.max(1,+it.nv||1);
+    return `<div class="hbItem"><header><span class="hbIco sm">${it.foto?fotoImg(it):`<i>${it.cat==="arma"?"⚔":it.cat==="catalisador"?"✦":"◈"}</i>`}</span>
+      <div><b>${esc(it.n)}</b><small>${esc((SLOTS[k]||[k])[0])}${it.rank?" · rank "+esc(it.rank):""} · nível do item ${nvIt}${it.ok?"":" · aguardando o mestre"}</small></div>
+      ${ADM()?`<span class="hbItNv"><button type="button" class="hbBt s" data-hbitnv="${k}" data-v="-1" ${nvIt<=1?"disabled":""}>−1</button><button type="button" class="hbBt nv" data-hbitnv="${k}" data-v="1">+1 nível do item</button></span>`:""}
+      <button type="button" class="hbBt s" data-itv="eq:${k}">editar item</button></header>
+      <div class="hbGrade">${(it.habs||[]).map((h,j)=>[h,j]).filter(([h])=>h&&h.n).map(([h,j])=>{
+        const trava=+h.lib&&+h.lib>nvIt?"libera no nível "+h.lib+" do item":"";
+        const hh={n:h.n,tipo:h.tp||"passiva",ds:h.ef,cat:"utilidade",cd:h.cd,usos:h.usos};
+        const dn=h.dano?(()=>{try{const m=sim(f),keep=Object.assign({},m.g);m.g={tipo:"fis",armaSlot:k,hab:"a:"+k+":"+j,skill:0,arma:0,bonus:0,crit:false,resAlvo:0,umHit:true};const G=golpe(f);m.g=keep;return G.final}catch(e){return 0}})():0;
+        const ex=[dn?`<span class="d"><small>dano</small><b>${num(dn)}</b><u>${esc(({arma:"golpe da arma",fis:"físico",dist:"à distância",mag:"mágico",mist:"místico"})[h.dano]||"")}${+h.x&&h.st?" + "+h.x+"×"+stAb(h.st):""}</u></span>`:"",
+          +h.bx?`<span class="e">+${fmtX(+h.bx)}x de dano${(h.tp||"passiva")==="passiva"?" em todo golpe com ela":""}</span>`:"",+h.dado?`<span class="e">${+h.dado>0?"+":""}${h.dado} no dado${h.dadoEm?" de "+esc(h.dadoEm):""}</span>`:""].join("");
+        return hbCx(f,hh,{sobre:"habilidade de "+it.n,semNivel:true,trava,extra:ex,acoes:false,cor:"#ffd84a",ico:"⚔"})}).join("")}</div></div>`};
+  return `${fcCab("habilidades",c.n,"tudo que "+esc(f.nome.split(" ")[0])+" sabe fazer, de onde vem cada coisa")}
+  <nav class="hbFiltro" aria-label="filtrar habilidades">${filtros.map(([k,n])=>`<button type="button" class="${HB_F===k?"on":""}" data-hbf="${k}">${esc(n)}</button>`).join("")}
+    <button type="button" class="hbNovo" data-itv="hab:-1">+ criar habilidade</button></nav>
+  ${(f.raca==="humano"||f.raca==="meiosangue")&&(HB_F==="tudo"||HB_F==="minhas")?`<div class="sysAviso">${f.raca==="humano"?"Humano":"Meio-Sangue"}: habilidade <b>aprendida em jogo</b> dá +${f.raca==="humano"?10:15} no status ligado a ela, e mais +${f.raca==="humano"?10:15} a cada nível. O +1 nível já soma sozinho.</div>`:""}
+  ${hbSecao("unica","habilidade única","só uma por personagem · até o nível Ⅲ",u?hbCx(f,u,{sobre:"única de "+f.nome.split(" ")[0],i:ui,nvAttr:"data-unnv",acoes:`<button type="button" class="hbBt" data-itv="hab:${ui}">editar</button>`}):`<p class="vazio">Sem habilidade única registrada.</p>`)}
+  ${hbSecao("minhas","minhas habilidades","criadas na ficha",minhas.length?ordem.map(tp=>{const L=minhas.filter(([h])=>(h.tipo||"ativa")===tp);if(!L.length)return "";
+      return `<div class="hbTp"><small style="--t:${HAB_TIPO_COR[tp]}">${esc(tp)} · ${L.length}</small><div class="hbGrade">${L.map(([h,i])=>hbCx(f,h,{i,nvAttr:`data-hbnv="${i}" data-v`,
+        acoes:`<button type="button" class="hbBt" data-itv="hab:${i}">editar</button><button type="button" class="hbBt s x" data-del="hab" data-i="${i}" aria-label="apagar ${esc(h.n||"")}">✕</button>`})).join("")}</div></div>`}).join("")
+    :`<button type="button" class="hbVazio" data-itv="hab:-1"><b>+ criar a primeira</b><span>tem modelos prontos: golpe, rajada, magia, cura, escudo, buff, stun…</span></button>`,minhas.length)}
+  ${hbSecao("armas","das armas","vem com a arma equipada · o nível do item libera as travadas",armas.length?armas.map(([k,it])=>deItem(k,it)).join(""):`<p class="vazio">Nenhuma arma equipada tem habilidade.</p>`,nArmas)}
+  ${hbSecao("itens","dos itens","armadura e acessórios equipados",outros.length?outros.map(([k,it])=>deItem(k,it)).join(""):`<p class="vazio">Nenhum item equipado tem habilidade.</p>`,nItens)}
+  ${hbSecao("classe","da classe e da raça","",`<div class="hbGrade">
+      ${(CT.hab||[]).map(([tp,n,x])=>hbCx(f,{n,tipo:tp.toLowerCase(),ds:x,cat:/passiva/i.test(tp)?"passiva":"buff"},{sobre:"classe · "+c.n,semNivel:true,acoes:false,cor:"#8fdcff",ico:"✮"})).join("")}
+      ${RT.hab?hbCx(f,{n:"Racial · "+r.n,tipo:"passiva",ds:RT.hab,cat:"passiva"},{sobre:"raça",semNivel:true,acoes:false,cor:r.ac||"#c792ea",ico:"❖"}):""}</div>
+    <div class="hbLinhas"><span><b>traço</b> ${esc(c.dado)}</span><span><b>pontos</b> +${c.pts} iniciais em ${esc(c.em)}</span><span><b>proficiência</b> ${c.prof} uma vez, na criação, pra perks de ${esc(c.pkEm||c.em)}</span></div>`)}`;
 };
 document.addEventListener("click",e=>{
-  const b=e.target.closest&&e.target.closest("[data-unnv]"); if(!b||!ADM()||!S.ficha)return;
-  const u=unicaGarante(S.ficha); if(!u)return;
-  const antes=u.nv; u.nv=Math.max(1,Math.min(3,u.nv+(+b.dataset.unnv)));
-  if(u.nv>antes){fx(S.ficha).ganhos=fx(S.ficha).ganhos||[];fx(S.ficha).ganhos.unshift({at:Date.now(),visto:false,id:"g"+Date.now().toString(36),tipo:"outro",txt:u.n+" subiu pro nível "+RN(u.nv),motivo:"habilidade única"})}
-  sOk&&sOk(); fichaSalva(S.ficha); fcPinta();
+  const t=e.target; if(!t.closest||!S.ficha)return; const f=S.ficha, d=fx(f);
+  const fl=t.closest("[data-hbf]"); if(fl){HB_F=fl.dataset.hbf;SFX.abre();fcPinta();return}
+  const us=t.closest("[data-hbusa]"); if(us){AR.acao={k:"hab",i:+us.dataset.hbusa};fcAba="batalha";SFX.abre();fcPinta(true);try{abaNaVista()}catch(x){}return}
+  const loga=(txt,mot)=>{d.ganhos=d.ganhos||[];d.ganhos.unshift({at:Date.now(),visto:false,id:"g"+Date.now().toString(36)+Math.random().toString(36).slice(2,4),tipo:"outro",txt,motivo:mot})};
+  const un=t.closest("[data-unnv]"); if(un&&ADM()){const u=unicaGarante(f);if(!u)return;const antes=u.nv;u.nv=Math.max(1,Math.min(3,u.nv+(+un.dataset.unnv)));
+    if(u.nv>antes){loga(u.n+" subiu pro nível "+RN(u.nv),"habilidade única");SFX.nivel()}else SFX.desce();fichaSalva(f);fcPinta();return}
+  const hn=t.closest("[data-hbnv]"); if(hn&&ADM()){const h=(d.hab||[])[+hn.dataset.hbnv];if(!h)return;const v=+hn.dataset.v;
+    const nv=Math.max(1,Math.round(+h.nv||1)+v);h.nv=nv;
+    if(v>0){h.nvs=Array.isArray(h.nvs)?h.nvs:[];while(h.nvs.length<nv)h.nvs.push({n:"Nível "+RN(h.nvs.length+1),ef:""});loga((h.n||"habilidade")+" subiu pro nível "+RN(nv),"habilidade");SFX.nivel()}else SFX.desce();
+    fichaSalva(f);fcPinta();return}
+  const it=t.closest("[data-hbitnv]"); if(it&&ADM()){const x=(d.eq||{})[it.dataset.hbitnv];if(!x)return;const v=+it.dataset.v;x.nv=Math.max(1,(+x.nv||1)+v);
+    if(v>0){loga(x.n+" subiu pro nível "+x.nv,"item");SFX.nivel()}else SFX.desce();fichaSalva(f);fcPinta();return}
 });
 /* nome da Única editado → a ficha acompanha (exportar, fita, cartão) */
 {const _is=itSalva;itSalva=function(){
@@ -16898,27 +17269,8 @@ const IT_MODELOS=[
  ["🛡","armadura",{cat:"armadura"}],
  ["💍","acessório",{cat:"acessorio"}],
  ["🧪","consumível",{cat:"consumivel"}]];
-{const _ip=itPinta;itPinta=function(){
-  _ip.apply(this,arguments);
-  const {molde,obj,i,onde}=itJan; if(molde!=="hab"&&molde!=="item")return;
-  if(molde==="hab"&&obj.unica){document.querySelectorAll(".itSec").forEach(d=>{const s=d.querySelector("summary");if(s&&/evolu/.test(s.textContent)){d.open=true;s.textContent="os 3 níveis da única"}});return}
-  const L=molde==="hab"?HAB_MODELOS:IT_MODELOS, novo=i<0&&!obj.n;
-  const box=document.querySelector(".itSecs"); if(!box)return;
-  const el=document.createElement("details"); el.className="itSec itMod"; if(novo)el.open=true;
-  el.innerHTML=`<summary>${novo?"começa por um modelo":"modelos (preenche os campos)"}</summary>
-    <div class="itModG">${L.map(([ic,n],k)=>`<button type="button" class="itModB" data-itmod="${k}"><i>${ic}</i><span>${esc(n)}</span></button>`).join("")}</div>
-    <p class="itNota">O modelo só preenche tipo, categoria, base do dano e efeitos. Nome, foto, descrição e números ficam do jeito que estão.</p>`;
-  box.prepend(el);
-  /* selo de aprovação no topo do item */
-  if(molde==="item"){const cab=document.querySelector(".itCaixa .janCab");if(cab&&!cab.querySelector(".itSelo")){const s=document.createElement("span");s.className="itSelo "+(obj.ok?"ok":"pend");
-    s.textContent=obj.ok?"✓ aprovado":"aguardando o mestre";cab.insertBefore(s,cab.querySelector(".janX"))}
-    const pe=document.querySelector(".itCaixa .janPe");if(pe&&ADM()&&!pe.querySelector("[data-itaprova]")){const b=document.createElement("button");b.type="button";b.className="sysBt s";b.dataset.itaprova="1";b.textContent=obj.ok?"tirar aprovação":"aprovar";pe.insertBefore(b,pe.querySelector("[data-itsalva]"))}}
-};}
 document.addEventListener("click",e=>{
   const t=e.target; if(!itJan||!t.closest)return;
-  const m=t.closest("[data-itmod]"); if(m){const L=itJan.molde==="hab"?HAB_MODELOS:IT_MODELOS, M=JSON.parse(JSON.stringify(L[+m.dataset.itmod][2]));
-    const o=itJan.obj; Object.keys(M).forEach(k=>{if(k==="efs"&&Array.isArray(o.efs)&&o.efs.length)return;o[k]=M[k]});
-    tClick&&tClick(); itRepinta(); const p=$("#itPrev"); if(p)p.innerHTML=itPreview(); return}
   if(t.closest("[data-itaprova]")&&ADM()){itJan.obj.ok=!itJan.obj.ok;sOk&&sOk();itRepinta();return}
 },true);
 
@@ -16951,6 +17303,109 @@ document.addEventListener("click",e=>{
   if(!pe&&!va)return h;
   return h.replace(/(<h4>mochila · \d+)/,`$1<span class="mcTot">${pe?(pe.toLocaleString("pt-BR",{maximumFractionDigits:1})+" kg"):""}${pe&&va?" · ":""}${va?"vale Ƶ "+num(va):""}</span>`);
 }}
+
+/* ===== editor-up.js: o editor de tudo que é criável (habilidade, item, companion, forma) =====
+   Abas em vez de sanfona, escolhas curtas viram botões, prévia ao vivo do cartão final. */
+const ED_TIT={item:["ficha de material","◈"],comp:["companion","❖"],forma:["transformação","☾"],hab:["habilidade","✦"]};
+const ED_ICO={"o básico":"①","dano":"⚔","defesa, status e bônus no dado":"◈","habilidades e efeitos":"✦","loja e mochila":"Ƶ","números":"#","habilidades":"✦",
+  "a forma":"☾","vida e dano":"♥","habilidades e limites":"✦","efeitos calculados":"✚","custo e uso":"⏱","evolução":"Ⅲ"};
+function edSecs(){
+  const {molde,obj}=itJan, M=MOLDE[molde], secs=[]; let cur=null;
+  M.forEach(c=>{if(c[0]==="sec"){if(c[2]&&!c[2](obj)){cur=null;return}cur={t:c[1],cs:[]};secs.push(cur)}else if(cur)cur.cs.push(c)});
+  if(molde==="hab"&&obj.unica)secs.forEach(s=>{if(/evolu/.test(s.t))s.t="os 3 níveis"});
+  return secs;
+}
+/* o que falta preencher em cada aba (bolinha no título) */
+function edFalta(sec){const o=itJan.obj;
+  if(sec.t==="o básico"&&!String(o.n||"").trim())return "falta o nome";
+  if(sec.t==="dano"&&itJan.molde==="item"&&(o.cat==="arma"||o.cat==="catalisador")&&!+o.fixo&&!(o.scales||[]).length&&!(o.soma||[]).length)return "sem dano próprio";
+  return "";
+}
+itPinta=function(){
+  const {molde,onde,k,i,obj}=itJan, secs=edSecs(), [tit,ico]=ED_TIT[molde]||["",""];
+  if(itJan.aba==null||itJan.aba>=secs.length)itJan.aba=(molde==="hab"&&obj.unica)?Math.max(0,secs.findIndex(s=>/níveis/.test(s.t))):0;
+  const A=itJan.aba, sec=secs[A]||secs[0];
+  const slotsOk=molde==="item"?Object.keys(SLOTS).filter(s=>SLOTS[s][1]===obj.cat):[];
+  const novo=i<0&&!obj.n, mods=molde==="hab"&&!obj.unica?HAB_MODELOS:molde==="item"?IT_MODELOS:null;
+  $("#fcJan").innerHTML=`<div class="janCaixa itCaixa ed2 m-${molde}" role="dialog" aria-modal="true" aria-label="${esc(tit)}">
+    <div class="janCab edCab"><span class="edIco">${ico}</span><div class="edTit"><span class="et">${esc(tit)}${novo?" · nova":""}</span><b>${esc(obj.n||"sem nome")}</b></div>
+      ${molde==="item"?`<span class="itSelo ${obj.ok?"ok":"pend"}">${obj.ok?"✓ aprovado":"aguardando o mestre"}</span>`:""}
+      <button type="button" class="janX" id="janX" aria-label="Fechar">✕</button></div>
+    <nav class="edAbas" role="tablist">${secs.map((s,j)=>{const fl=edFalta(s);return `<button type="button" role="tab" class="itTab ${j===A?"on":""}" data-ittab="${j}" aria-selected="${j===A}"><i>${ED_ICO[s.t]||(j+1)}</i><span>${esc(s.t)}</span>${fl?`<em title="${esc(fl)}"></em>`:""}</button>`}).join("")}</nav>
+    <div class="janCorpo itCorpo edCorpo">
+      <aside class="edLado">
+        <div class="janFoto">
+          <span class="janRet" id="janRet">${obj.foto?fotoImg(obj):`<i>${ico}</i><small>sem foto</small>`}</span>
+          <div class="edFotoBts"><label class="janUp">${obj.foto?"trocar":"escolher foto"}<input type="file" accept="image/*" id="itFile" hidden></label>
+            ${obj.foto?`<button type="button" class="janTira" data-itfoto="0">tirar</button>`:""}</div>
+          ${obj.foto?`<details class="fAjBox"><summary>ajustar foto</summary><div class="fAjModo">${[["","inteira"],["cobrir","preencher"]].map(([k2,n])=>`<button type="button" class="${((obj.fotoAj||{}).modo||"")===k2?"on":""}" data-fajm="${k2}">${n}</button>`).join("")}</div>
+            ${[["z","zoom",1,4,.05,1],["x","← →",0,100,1,50],["y","↑ ↓",0,100,1,50]].map(([k2,n,a,b,st,pd])=>{const v=(obj.fotoAj||{})[k2];return `<label><span>${n}</span><input type="range" min="${a}" max="${b}" step="${st}" value="${v==null?pd:v}" data-faj="${k2}"></label>`}).join("")}
+            <button type="button" class="fAjZera" data-fajm="zera">voltar ao padrão</button></details>`:""}
+        </div>
+        <div class="edPrevT">prévia · com os status de agora</div>
+        <div id="itPrev">${itPreview()}</div>
+      </aside>
+      <div class="itSecs edSecs">
+        ${A===0&&mods?`<details class="edMods" ${novo?"open":""}><summary>${novo?"começa por um modelo":"trocar o modelo"}<small>preenche tipo, base do dano e efeitos · nome, foto e números ficam</small></summary>
+          <div class="itModG">${mods.map(([ic,n],k2)=>`<button type="button" class="itModB" data-itmod="${k2}"><i>${ic}</i><span>${esc(n)}</span></button>`).join("")}</div></details>`:""}
+        <section class="itSec edSec" data-sec="${esc(sec.t)}">
+          <h5><i>${ED_ICO[sec.t]||A+1}</i>${esc(sec.t)}<small>${A+1} de ${secs.length}</small></h5>
+          <div class="janCampos">${sec.cs.map(c=>itCampo(c,obj)).join("")}</div>
+        </section>
+        <div class="edNav">${A>0?`<button type="button" class="sysBt s" data-ittab="${A-1}">← ${esc(secs[A-1].t)}</button>`:"<span></span>"}
+          ${A<secs.length-1?`<button type="button" class="sysBt s" data-ittab="${A+1}">${esc(secs[A+1].t)} →</button>`:""}</div>
+      </div>
+    </div>
+    <div class="janPe edPe">
+      ${!String(obj.n||"").trim()?`<small class="edAviso">dá um nome antes de guardar</small>`:""}
+      ${slotsOk.length&&onde==="itens"&&i>=0?`<select id="itSlot">${slotsOk.map(s=>`<option value="${s}">${esc(SLOTS[s][0])}</option>`).join("")}</select><button type="button" class="sysBt s" data-itequipa="1">equipar</button>`:""}
+      ${onde==="eq"&&obj.n?`<button type="button" class="sysBt s" data-itguarda="1">tirar e guardar na mochila</button>`:""}
+      ${(onde==="eq"&&obj.n)||i>=0?`<button type="button" class="sysBt s r" data-itapaga="1">apagar</button>`:""}
+      ${molde==="item"&&obj.cat==="magia"&&onde!=="loja"?`<button type="button" class="sysBt s" data-itmagia="1">mover pra habilidades</button>`:""}
+      ${molde==="item"&&ADM()?`<button type="button" class="sysBt s" data-itaprova="1">${obj.ok?"tirar aprovação":"aprovar"}</button>`:""}
+      <button type="button" class="sysBt" data-itsalva="1">guardar</button>
+    </div></div>`;
+};
+itRepinta=function(){
+  const foco=document.activeElement, key=foco&&foco.dataset?foco.dataset.itc:null, pos=foco&&foco.selectionStart;
+  const c=$(".edSecs"), sc=c?c.scrollTop:0;
+  itPinta();
+  const c2=$(".edSecs"); if(c2)c2.scrollTop=sc;
+  if(key){const e=document.querySelector(`[data-itc="${key}"]`);if(e){e.focus();try{e.setSelectionRange(pos,pos)}catch(x){}}}
+};
+/* escolhas curtas viram botões */
+{const _ic=itCampo;itCampo=function(c,o){
+  const [p,rot,tp,ops,cond]=c;
+  if(tp==="sel"&&!(itJan&&itJan.molde==="hab"&&o.unica&&(p==="tipo"||p==="nv"))&&!p.includes(".")&&Array.isArray(ops)&&ops.length>=2&&ops.length<=7&&ops.every(([,b])=>String(b).length<=26)&&(!cond||cond(o))){
+    const v=String(o[p]==null?"":o[p]), tem=ops.some(([a])=>String(a)===v);
+    return `<div class="janC edSel ${ops.length>4?"larga":""}"><span>${esc(rot)}</span><div class="edChips" role="radiogroup" aria-label="${esc(rot)}">${ops.map(([a,b],k)=>{const on=String(a)===v||(!tem&&k===0&&v==="");
+      return `<button type="button" class="edChip ${on?"on":""}" role="radio" aria-checked="${on}" data-itch="${esc(p)}" data-v="${esc(String(a))}">${esc(b)}</button>`}).join("")}</div></div>`}
+  return _ic.apply(this,arguments);
+}}
+/* prévia: o cartão de verdade */
+{const _pv=itPreview;itPreview=function(){
+  if(!itJan)return "";
+  const {molde,obj}=itJan, f=S.ficha;
+  if(molde==="hab"&&f){try{return hbCx(f,obj,{sobre:obj.unica?"única":"prévia",acoes:false,semUso:true})}catch(e){}}
+  const dentro=_pv.apply(this,arguments);
+  const cat=molde==="item"?((IT_CAT.find(x=>x[0]===obj.cat)||["",""])[1]):molde==="comp"?(obj.tipo||"companion"):(obj.preset||"forma");
+  return `<div class="edPrev m-${molde}"><header><b>${esc(obj.n||"sem nome")}</b><span>${esc(cat||"")}${obj.rank?" · rank "+esc(obj.rank):""}${+obj.ref?" · +"+obj.ref:""}${+obj.nv?" · nv "+obj.nv:""}</span></header>
+    ${dentro||`<p class="edPrevV">${molde==="item"?"Escolhe arma ou catalisador pra ver o dano. Armadura e acessório mostram o que somam quando aprovados.":"Preenche os números pra ver o resultado."}</p>`}
+    ${molde==="item"&&(+obj.vida||+obj.res||+obj.red||Object.values(obj.st||{}).some(x=>+x))?`<div class="edPrevSoma">${[+obj.vida?"+"+num(+obj.vida)+" vida":"",+obj.res?"+"+num(+obj.res)+" resistência":"",+obj.red?"−"+obj.red+"% de dano recebido":""].concat(STATS.filter(s=>+(obj.st||{})[s.k]).map(s=>(+obj.st[s.k]>0?"+":"")+obj.st[s.k]+" "+s.ab)).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
+  </div>`;
+}}
+document.addEventListener("click",e=>{
+  const t=e.target; if(!itJan||!t.closest)return;
+  const tb=t.closest("[data-ittab]"); if(tb){itJan.aba=+tb.dataset.ittab;SFX.abre();itPinta();const c=$(".edSecs");if(c)c.scrollTop=0;return}
+  const ch=t.closest("[data-itch]"); if(ch){itSet(ch.dataset.itch,ch.dataset.v);SFX.sobe(4);itRepinta();return}
+  const m=t.closest("[data-itmod]"); if(m){const L=itJan.molde==="hab"?HAB_MODELOS:IT_MODELOS, M=JSON.parse(JSON.stringify(L[+m.dataset.itmod][2]));
+    const o=itJan.obj; Object.keys(M).forEach(k=>{if(k==="efs"&&Array.isArray(o.efs)&&o.efs.length)return;o[k]=M[k]});
+    SFX.salva(); itRepinta(); e.stopImmediatePropagation(); return}
+  if(t.closest("[data-itsalva]"))SFX.salva();
+},true);
+/* Enter num campo de texto pula pro próximo */
+document.addEventListener("keydown",e=>{if(!itJan||e.key!=="Enter"||e.target.tagName!=="INPUT")return;
+  const L=[...document.querySelectorAll(".edSec input,.edSec select,.edSec textarea")],i=L.indexOf(e.target);if(i>=0&&L[i+1]){e.preventDefault();L[i+1].focus()}});
 
 /* ===== ficha-up.js: a aba Ficha redesenhada (mesmos números, outra leitura) ===== */
 FC_PAG.ficha=f=>{
@@ -16987,24 +17442,7 @@ FC_PAG.ficha=f=>{
     <div class="fxHeroBts">${admBt("ficha","ajustar números")}<button type="button" class="sysBt" data-fcaba="batalha">⚔ arena</button></div>
   </header>
 
-  <section class="fxSec">
-    <h4><b>01</b>status<small>toca num pra ver de onde vem cada ponto e o próximo marco</small></h4>
-    <div class="fxStats">${STATS.map((s,i)=>{
-      const v=t._st[s.k]||0, cru=f.st[s.k]||0, ef=(EFEITOS[s.k]||[]).filter(([n])=>v>=n);
-      const prox=(EFEITOS[s.k]||[]).concat([[50]]).map(([n])=>n*(Math.floor(v/n)+1)).sort((a,b)=>a-b)[0];
-      const ant=(EFEITOS[s.k]||[]).concat([[50]]).map(([n])=>n*Math.floor(v/n)).sort((a,b)=>b-a)[0]||0;
-      const det=(t._st._det||{})[s.k]||[];
-      return `<details class="fxSt" data-dk="st:${s.k}" ${abriu("st:"+s.k)} style="--i:${i}">
-        <summary><span class="fxStAb">${s.ab}</span><b data-numk="st${s.k}">${v}</b>${v!==cru?`<em title="${cru} na ficha">${v>cru?"▲":"▼"}${Math.abs(v-cru)}</em>`:""}
-          <span class="fxStBar"><i style="height:${Math.min(100,v/maxSt*100)}%"></i></span>
-          <span class="fxStProx"><i style="width:${Math.max(0,Math.min(100,(v-ant)/Math.max(1,prox-ant)*100))}%"></i></span><u>${prox-v} até ${prox}</u></summary>
-        <div class="fxStMais">
-          <p>${esc(s.n)} · ${esc(s.d)}</p>
-          ${det.length>1?`<p class="fxStDet">${det.map(([n,q],k)=>k?`${q<0?"−":"+"} ${num(Math.abs(q))} ${esc(n)}`:`${num(q)} ${esc(n)}`).join(" ")} = <b>${v}</b></p>`:""}
-          ${ef.length?`<ul>${ef.map(([n,nome,q])=>`<li><b>+${num(Math.floor(v/n)*q)}</b> ${esc(nome)} <small>a cada ${n}</small></li>`).join("")}</ul>`:`<p class="vazio">sem efeito ainda</p>`}
-          <small>${t.profSt[s.k]} de proficiência pra perks de ${esc(s.n)}${(t._st._elb||{})[s.k]?" (os "+t._st._elb[s.k]+" do Elbazes não contam)":""}</small>
-        </div></details>`}).join("")}</div>
-  </section>
+  ${fxStatus(f,t)}
 
   <section class="fxSec">
     <h4><b>02</b>em combate<small>toca num número pra ver a conta</small></h4>
@@ -17027,7 +17465,7 @@ FC_PAG.ficha=f=>{
           <div><b>carisma</b><span>+${t.recomp}% nas recompensas · aliados ao redor +${t.aliados}% de dano · inimigos ao redor −${t.inimigos}% · +${t.dadoCar} no dado de carisma</span></div></div></section>
     </div>
     <div class="fxCol">
-      ${blocoGanhos(f)}
+      ${blocoGanhos(f).replace(blocoPontos(f),"")}
       ${blocoPedidos(f)}
     </div>
   </div>
@@ -17046,6 +17484,65 @@ FC_PAG.ficha=f=>{
     <div class="fxLinhas"><div><b>${+d.vit||0} vitória${(+d.vit||0)===1?"":"s"} · ${+d.der||0} derrota${(+d.der||0)===1?"":"s"}</b><span>+5 em todos os status por vitória, −10 por derrota (nenhum status cai abaixo de 0). Já está somado nos números acima. Quem marca é o mestre.</span></div></div></section>`:""}
   </div>`;
 };
+
+/* ---------- status: ver e distribuir no mesmo lugar ---------- */
+let FX_ST="", FX_PULSO=null;
+function fxStatus(f,t){
+  const d=fx(f), g=Math.max(0,+d.guardados||0), piso=gnPiso(f), rc=gnRegraClasse(f), ed=GN_ED||g>0;
+  const maxSt=Math.max(60,...STATS.map(s=>t._st[s.k]||0));
+  const aviso=ADM()?(()=>{const G=gnConta(f);if(!G.falta&&!G.sobra)return "";
+    const r=RID(f.raca)||{},c=CID(f.classe)||{};
+    const conta=`${r.livres||3} livres × nível ${Math.max(1,+f.nv||1)} + ${+c.pts||0} da classe${G.doMestre?" "+(G.doMestre<0?"− ":"+ ")+Math.abs(G.doMestre)+" do mestre":""}${G.ajuste?" "+(G.ajuste<0?"− ":"+ ")+Math.abs(G.ajuste)+" de ajuste":""} = ${G.esperado} · a ficha tem ${G.tem}`;
+    return `<div class="fxAviso ${G.falta?"falta":"sobra"}"><b>${G.falta?"faltam "+G.falta:"sobram "+G.sobra} pontos</b><span>${esc(conta)}</span>
+      ${G.falta?`<button type="button" class="sysBt" data-gnfalta="1">dar os ${G.falta}</button>`:""}<button type="button" class="sysBt s" data-gnaceita="1">está certo assim</button></div>`})():"";
+  const st=FX_ST&&STATS.find(s=>s.k===FX_ST);
+  return `<section class="fxSec fxStSec ${ed?"edita":""} ${g?"temPts":""}">
+    <h4><b>01</b>status
+      <span class="fxPts ${g?"on":""}" aria-live="polite"><i>${g}</i> ponto${g===1?"":"s"} livre${g===1?"":"s"}</span>
+      <button type="button" class="fxDist ${ed?"on":""}" data-gned="1">${ed?(g?"distribuindo":"pronto"):"distribuir pontos"}</button></h4>
+    ${aviso}
+    <div class="fxStats">${STATS.map((s,i)=>{
+      const v=t._st[s.k]||0, cru=+f.st[s.k]||0, marcos=(EFEITOS[s.k]||[]).concat([[50]]).map(([n])=>n);
+      const prox=Math.min(...marcos.map(n=>n*(Math.floor(v/n)+1))), ant=Math.max(0,...marcos.map(n=>n*Math.floor(v/n)));
+      const podeMenos=cru>piso[s.k], bloq=rc&&rc.c.emK.indexOf(s.k)<0&&rc.fora>=rc.livre, podeMais=g>0&&!bloq;
+      const pulso=FX_PULSO&&FX_PULSO.k===s.k;
+      return `<div class="fxSt ${FX_ST===s.k?"on":""} ${pulso?(FX_PULSO.d>0?"sobe":"desce"):""} ${bloq&&g?"bloq":""}" style="--i:${i}">
+        <button type="button" class="fxStTopo" data-fxst="${s.k}" aria-expanded="${FX_ST===s.k}" aria-label="${esc(s.n)}: ${v}">
+          <span class="fxStAb">${s.ab}</span><b data-numk="st${s.k}">${v}</b>${v!==cru?`<em title="${cru} na ficha, o resto vem de itens, forma ou vitórias">${v>cru?"+":"−"}${Math.abs(v-cru)}</em>`:""}
+          <span class="fxStBar"><i style="height:${Math.min(100,v/maxSt*100)}%"></i></span>
+          <span class="fxStProx"><i style="width:${Math.max(0,Math.min(100,(v-ant)/Math.max(1,prox-ant)*100))}%"></i></span><u>${prox-v} até ${prox}</u></button>
+        ${ed?`<div class="fxStEd"><button type="button" class="m" data-gnmenos="${s.k}" ${podeMenos?"":"disabled"} aria-label="tirar 1 de ${esc(s.n)}">−</button>
+          <span>${cru}${piso[s.k]?`<small>piso ${piso[s.k]}</small>`:""}</span>
+          <button type="button" class="p" data-gnmais="${s.k}" ${podeMais?"":"disabled"} aria-label="pôr 1 em ${esc(s.n)}" title="${bloq&&g?"os pontos da classe só entram em "+esc(rc.c.em):""}">+</button></div>`:""}
+        ${pulso?`<i class="fxFloat">${FX_PULSO.d>0?"+1":"−1"}</i>`:""}
+      </div>`}).join("")}</div>
+    ${ed&&rc?`<p class="fxNota">os ${rc.c.pts} pontos da classe (${esc(rc.c.n)}) só entram em ${esc(rc.c.em)}${rc.livre>rc.fora?"":" · os livres que sobraram já são da classe"}</p>`:""}
+    ${st?fxStDetalhe(f,t,st):`<p class="fxDica">toca num status pra ver o que ele dá${ed?"":" · "+"“distribuir pontos” abre o + e o −"}</p>`}
+  </section>`;
+}
+function fxStDetalhe(f,t,s){
+  const v=t._st[s.k]||0, det=(t._st._det||{})[s.k]||[], todos=EFEITOS[s.k]||[];
+  return `<div class="fxStDet" role="region" aria-label="${esc(s.n)}">
+    <header><b>${esc(s.n)}</b><span>${esc(s.d)}</span><button type="button" class="fxStX" data-fxst="${s.k}" aria-label="fechar">✕</button></header>
+    <div class="fxStDetG">
+      <div><small>de onde vem</small><p>${det.length?det.map(([n,q],k)=>k?`<span>${q<0?"−":"+"} ${num(Math.abs(q))} <i>${esc(n)}</i></span>`:`<span>${num(q)} <i>${esc(n)}</i></span>`).join(""):`<span>${v}</span>`}<b>= ${v}</b></p></div>
+      <div><small>o que dá</small><ul>${todos.map(([n,nome,q])=>{const tem=Math.floor(v/n), prox=n*(tem+1);
+        return `<li class="${tem?"on":""}"><b>${tem?"+"+num(tem*q):"0"}</b><span>${esc(nome)}</span><u>+${num(q)} a cada ${n} · próximo no ${prox}</u></li>`}).join("")||`<li><span>nenhum efeito direto</span></li>`}</ul></div>
+      <div><small>proficiência</small><p><span>${t.profSt[s.k]} ponto${t.profSt[s.k]===1?"":"s"} pra perks de ${esc(s.n)} (1 a cada 50, sem itens)${(t._st._elb||{})[s.k]?" · os "+t._st._elb[s.k]+" do Elbazes não contam":""}</span></p></div>
+    </div></div>`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-fxst]"); if(!b||!S.ficha)return;
+  FX_ST=FX_ST===b.dataset.fxst?"":b.dataset.fxst; FX_ST?SFX.abre():SFX.fecha(); fcPinta();
+});
+/* + e −: som, número subindo e o "+1" flutuando */
+document.addEventListener("click",e=>{
+  const m=e.target.closest&&e.target.closest("[data-gnmais],[data-gnmenos]"); if(!m||m.disabled||!S.ficha)return;
+  const k=m.dataset.gnmais||m.dataset.gnmenos, d=m.dataset.gnmais?1:-1;
+  FX_PULSO={k,d}; d>0?SFX.sobe(+S.ficha.st[k]||0):SFX.desce();
+  clearTimeout(FX_PULSO._t); setTimeout(()=>{FX_PULSO=null},60);
+},true);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-gned]");if(b&&S.ficha)setTimeout(()=>SFX.abre(),0)},true);
 
 /* número que mudou pisca (vida, status, dano) */
 let FX_NUMS={};
