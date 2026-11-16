@@ -7196,6 +7196,143 @@ html.leve .fxHeroFundo::after,html.leve .fxId h2::after{animation:none;display:n
   .edLado .fAjBox{grid-column:1/-1}
   .edFotoBts{flex-direction:column}
 }
+.hbDs{white-space:pre-line}
+.hbOrig p{margin:0;padding:10px 12px;border-left:2px solid var(--dk);background:color-mix(in srgb,var(--dk) 6%,var(--dkbg));font:400 13.4px/1.5 var(--term);color:var(--dkt)}
+
+/* ===== s-jornal2.css: O ARAUTO refeito ===== */
+.site.jn .siteCorpo{--tinta:#15120e;--tinta2:#3a332a;--apagado:#6f6553;--papel:#f1eadb;--papel2:#e7dec9;--fio:#b8ab90;
+  background:var(--papel);color:var(--tinta);
+  background-image:radial-gradient(rgba(110,90,60,.06) 1px,transparent 1px),linear-gradient(180deg,rgba(255,255,255,.35),transparent 30%,rgba(120,95,55,.06));
+  background-size:4px 4px,100% 100%}
+#jnCorpo{container-type:inline-size;container-name:jornal;width:100%;box-sizing:border-box;max-width:1180px;margin:0 auto;padding:clamp(14px,3vw,30px) clamp(12px,3vw,34px) 26px;animation:jn2Entra .35s ease both}
+@keyframes jn2Entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* cabeçalho */
+.jn2Mast{display:grid;justify-items:center;gap:8px;padding-bottom:12px;border-bottom:4px double var(--tinta);margin-bottom:12px}
+.jn2MastTopo{display:flex;justify-content:space-between;width:100%;gap:10px;padding-bottom:7px;border-bottom:1px solid var(--tinta);
+  font:400 11px/1 var(--term);letter-spacing:.14em;text-transform:uppercase;color:var(--apagado)}
+.jn2Mast h1{margin:4px 0 0;font:900 clamp(40px,9vw,96px)/.9 "UnifrakturMaguntia","Cinzel",serif;color:var(--tinta);letter-spacing:.01em;text-align:center}
+.jn2Mast h1 span{font-size:.62em;vertical-align:.18em;margin-right:.08em}
+.jn2Mast.mini h1{font-size:clamp(32px,6vw,56px)}
+.jn2Lema{margin:0;font:italic 400 13px/1.2 "IM Fell English","Playfair Display",serif;color:var(--tinta2);letter-spacing:.04em}
+.jn2Adm{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-bottom:10px}
+.jn2Adm:empty{display:none}
+
+/* grade da página */
+.jn2Grade{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:26px;align-items:start}
+.jn2Principal{display:grid;gap:22px;min-width:0}
+.jn2Chapeu{justify-self:start;display:inline-block;padding:4px 10px;background:var(--tinta);color:var(--papel);font:400 10.5px/1 var(--term);letter-spacing:.2em;text-transform:uppercase}
+.jn2Man{display:grid;gap:12px;min-width:0;padding-bottom:20px;border-bottom:1px solid var(--tinta)}
+.jn2Man h2,.jn2Ler h2{margin:0;font:900 clamp(30px,5.4vw,58px)/.98 "Playfair Display","Cinzel",serif;color:var(--tinta);letter-spacing:-.01em;text-wrap:balance}
+.jn2Man h2 button,.jn2Mat h3 button{all:unset;cursor:pointer;background-image:linear-gradient(var(--tinta),var(--tinta));background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s}
+.jn2Man h2 button:hover,.jn2Mat h3 button:hover{background-size:100% 1px}
+.jn2Man h2 button:focus-visible,.jn2Mat h3 button:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.jn2Fina{margin:0;font:italic 400 clamp(16px,1.8vw,20px)/1.45 "IM Fell English","Playfair Display",serif;color:var(--tinta2);max-width:70ch}
+.jn2Fina.sm{font-size:14.5px}
+.jn2Man.vazio h2{color:#8a7f69}
+
+/* imagens: proporção fixa, cortam bonito, não estouram */
+.jn2Foto{margin:0;display:grid;gap:6px;min-width:0}
+.jn2FotoB{all:unset;display:block;position:relative;overflow:hidden;cursor:zoom-in;aspect-ratio:16/9;background:var(--papel2);border:1px solid var(--fio);
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
+.jn2Foto.grande .jn2FotoB{aspect-ratio:16/8}
+.jn2FotoB img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.28) contrast(1.06) saturate(.85);transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .4s}
+.jn2FotoB::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.22;
+  background:radial-gradient(circle,rgba(0,0,0,.6) .6px,transparent .9px);background-size:3px 3px}
+.jn2FotoB:hover img{transform:scale(1.035);filter:sepia(.1) contrast(1.04) saturate(1)}
+.jn2FotoB:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.jn2Foto figcaption{font:italic 400 12.5px/1.35 "IM Fell English",serif;color:var(--apagado);padding-left:8px;border-left:2px solid var(--fio)}
+.jn2Foto.quebrou .jn2FotoB{display:grid;place-items:center;cursor:default}
+.jn2Foto.quebrou img{display:none}
+.jn2Foto.quebrou .jn2FotoB::before{content:"imagem indisponível";font:400 11px/1 var(--term);letter-spacing:.14em;text-transform:uppercase;color:var(--apagado)}
+
+/* texto em colunas, com capitular */
+.jn2Texto{font:400 15.5px/1.7 "Old Standard TT","IM Fell English",Georgia,serif;color:var(--tinta);hyphens:auto;-webkit-hyphens:auto;text-align:justify}
+.jn2Texto p{margin:0 0 .8em}
+.jn2Texto.cols{column-count:2;column-gap:26px;column-rule:1px solid var(--fio)}
+.jn2Texto p.cap::first-letter{float:left;font:900 3.6em/.82 "Playfair Display","Cinzel",serif;margin:.06em .08em 0 0;color:var(--tinta)}
+.jn2Mais{justify-self:start;padding:6px 0;font:400 12px/1 var(--term);letter-spacing:.14em;text-transform:uppercase;color:var(--tinta);border-bottom:1px solid var(--tinta);transition:.2s}
+.jn2Mais:hover{letter-spacing:.2em}
+
+/* matérias */
+.jn2Mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 26px}
+.jn2Mat{display:grid;gap:10px;align-content:start;padding-bottom:18px;border-bottom:1px solid var(--fio);animation:jn2Entra .4s calc(var(--i)*.05s) both}
+.jn2Mat .jn2FotoB{aspect-ratio:4/3}
+.jn2MatTx{display:grid;gap:7px}
+.jn2Ed{font:400 10px/1 var(--term);letter-spacing:.18em;text-transform:uppercase;color:var(--apagado)}
+.jn2Mat h3{margin:0;font:800 clamp(19px,2.2vw,25px)/1.08 "Playfair Display","Cinzel",serif;color:var(--tinta)}
+.jn2Res{margin:0;font:400 14.5px/1.6 "Old Standard TT",Georgia,serif;color:var(--tinta2)}
+.jn2MatPe{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.jn2MatPe>span{font:italic 400 12.5px/1 "IM Fell English",serif;color:var(--apagado)}
+.jn2MatPe .jn2Mais{margin-right:auto}
+.jn2Chams{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding-top:14px;border-top:3px double var(--tinta)}
+.jn2Cham{display:grid;gap:6px;align-content:start}
+.jn2Cham b{font:700 13px/1 "Cinzel",serif;letter-spacing:.14em;text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid var(--tinta)}
+.jn2Cham button{all:unset;cursor:pointer;font:700 15px/1.25 "Playfair Display",serif;color:var(--tinta);padding:4px 0;border-bottom:1px dotted var(--fio)}
+.jn2Cham button:hover{color:#5a3b1c}
+
+/* lateral */
+.jn2Lado{display:grid;gap:14px;position:sticky;top:10px}
+.jn2Box{display:grid;gap:9px;padding:13px 14px;border:1px solid var(--tinta);background:rgba(255,255,255,.38);box-shadow:3px 3px 0 var(--papel2)}
+.jn2Box>b{font:700 13px/1 "Cinzel",serif;letter-spacing:.14em;text-transform:uppercase;padding-bottom:8px;border-bottom:3px double var(--tinta)}
+.jn2Box ol{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.jn2Box li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:baseline}
+.jn2Box li span{font:900 20px/1 "Playfair Display",serif;color:#a2957b}
+.jn2Box li em{font:700 14px/1.3 "Playfair Display",serif;font-style:normal;color:var(--tinta)}
+.jn2Clas{display:grid;gap:7px}
+.jn2Clas span{padding:7px 9px;border:1px dashed var(--tinta2);font:400 13px/1.35 "Old Standard TT",serif;color:var(--tinta);background:rgba(255,255,255,.4)}
+.jn2Tempo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.jn2Tempo i{font-style:normal;font-size:34px;line-height:1}
+.jn2Tempo span{font:700 16px/1.25 "Playfair Display",serif}
+.jn2Nada{margin:0;font:italic 400 13px/1.4 "IM Fell English",serif;color:var(--apagado)}
+.jn2Pe{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px;padding-top:10px;border-top:4px double var(--tinta);
+  font:400 10.5px/1 var(--term);letter-spacing:.12em;text-transform:uppercase;color:var(--apagado)}
+
+/* leitura de uma matéria */
+.jn2Ler{display:grid;gap:14px;max-width:760px;margin:0 auto;animation:jn2Entra .35s ease both}
+.jn2Ler h2{font-size:clamp(32px,5.6vw,60px)}
+.jn2Assina{display:flex;flex-wrap:wrap;gap:6px 16px;padding:8px 0;border-top:1px solid var(--tinta);border-bottom:1px solid var(--tinta);
+  font:400 11.5px/1.2 var(--term);letter-spacing:.1em;text-transform:uppercase;color:var(--apagado)}
+.jn2Assina b{color:var(--tinta);font-weight:400}
+.jn2Texto.ler{font-size:17px;line-height:1.75}
+.jn2Volta{justify-self:start;padding:6px 0;font:400 12px/1 var(--term);letter-spacing:.12em;text-transform:uppercase;color:var(--tinta2);border-bottom:1px solid transparent;transition:.15s}
+.jn2Volta:hover{border-bottom-color:var(--tinta);color:var(--tinta)}
+.jn2LerPe{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-top:12px;border-top:4px double var(--tinta)}
+
+/* página vazia */
+.jn2Fantasma{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:12px;border-top:1px solid var(--fio)}
+.jn2Fantasma div{display:grid;gap:7px}
+.jn2Fantasma i{height:5px;width:var(--w);background:#d3c8b0}
+
+/* banca */
+.jn2Banca{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px;padding:8px 4px 4px}
+.jn2Papel{all:unset;cursor:pointer;display:grid;gap:8px;padding:12px 12px 10px;background:#fbf7ee;border:1px solid #cdbf9f;
+  box-shadow:0 12px 22px -14px rgba(40,25,5,.7),3px 3px 0 #e5dbc5;transform:rotate(var(--r));transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.jn2Papel:hover,.jn2Papel:focus-visible{transform:rotate(0) translateY(-5px);box-shadow:0 22px 34px -18px rgba(40,25,5,.75),3px 3px 0 #e5dbc5}
+.jn2Papel.atual{outline:2px solid var(--tinta);outline-offset:3px}
+.jn2PTopo{display:flex;justify-content:space-between;gap:6px;padding-bottom:5px;border-bottom:1px solid var(--tinta);font:400 9.5px/1 var(--term);letter-spacing:.1em;text-transform:uppercase;color:var(--apagado)}
+.jn2PNome{font:900 24px/1 "UnifrakturMaguntia","Cinzel",serif;text-align:center;color:var(--tinta);padding-bottom:6px;border-bottom:3px double var(--tinta)}
+.jn2PFoto{display:block;aspect-ratio:4/3;overflow:hidden;background:repeating-linear-gradient(45deg,#e1d7c1 0 3px,#d6caaf 3px 6px)}
+.jn2PFoto img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.3) contrast(1.05)}
+.jn2PFoto.quebrou img{display:none}
+.jn2PMan{font:800 15px/1.15 "Playfair Display",serif;color:var(--tinta);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.jn2PPe{font:400 9.5px/1 var(--term);letter-spacing:.12em;text-transform:uppercase;color:var(--apagado);border-top:1px solid #cdbf9f;padding-top:6px}
+
+/* imagem ampliada */
+#jnLuz{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:rgba(10,8,5,.88);backdrop-filter:blur(4px);cursor:zoom-out;animation:jn2Luz .22s ease both}
+#jnLuz.sai{opacity:0;transition:opacity .2s}
+@keyframes jn2Luz{from{opacity:0}to{opacity:1}}
+#jnLuz figure{margin:0;display:grid;gap:10px;justify-items:center;max-width:min(1200px,94vw)}
+#jnLuz img{max-width:100%;max-height:82vh;object-fit:contain;box-shadow:0 30px 60px -20px #000;border:6px solid #f1eadb;animation:jn2Zoom .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes jn2Zoom{from{transform:scale(.94)}to{transform:none}}
+#jnLuz figcaption{font:italic 400 15px/1.4 "IM Fell English",serif;color:#efe6d2;text-align:center;max-width:70ch}
+#jnLuz>button{position:absolute;top:14px;right:16px;width:40px;height:40px;border:1px solid #efe6d2;color:#efe6d2;font-size:16px}
+
+/* telas menores (pela largura do jornal) */
+@container jornal (max-width:900px){.jn2Grade{grid-template-columns:minmax(0,1fr)}.jn2Lado{position:static;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@container jornal (max-width:640px){.jn2Mats{grid-template-columns:minmax(0,1fr)}.jn2Texto.cols{column-count:1}.jn2Foto.grande .jn2FotoB{aspect-ratio:4/3}
+  .jn2MastTopo span:nth-child(3){display:none}.jn2Fantasma{grid-template-columns:minmax(0,1fr)}.jn2Texto{text-align:left}}
+@media (prefers-reduced-motion:reduce){#jnCorpo,.jn2Mat,.jn2Ler,#jnLuz,#jnLuz img{animation:none!important}}
 
 </style>
 
@@ -16692,7 +16829,7 @@ function arAcoes(f){
   const temArma=equipados(f).filter(([k,it])=>it.cat==="arma"||it.cat==="catalisador");
   const ch=arPk(f,"chuvadeaco");
   const basicos=[["fis","corpo a corpo","⚔"],["dist","à distância","➶"],["mag","magia","✦"]];
-  const habs=(d.hab||[]).map((h,i)=>[h,i]).filter(([h])=>h&&h.n&&h.tipo!=="passiva"&&h.tipo!=="desvantagem");
+  const habs=(d.hab||[]).map((h,i)=>[h,i]).filter(([h])=>h&&h.n&&!h.base&&h.tipo!=="passiva"&&h.tipo!=="desvantagem");
   const aHabs=equipados(f).flatMap(([k,it])=>itHabsOk(it).map(h=>[k,it,h,(it.habs||[]).indexOf(h)])).filter(([,,h])=>h.tp==="ativa");
   const on=x=>JSON.stringify(x)===JSON.stringify(a)?"on":"";
   const cartao=(x,ic,n,sub,cl,extra)=>`<button type="button" class="arAc ${on(x)} ${cl||""}" data-arsel='${esc(JSON.stringify(x))}'><i>${ic}</i><b>${esc(n)}</b><u>${sub}</u>${extra||""}</button>`;
@@ -17175,7 +17312,7 @@ function hbSecao(id,titulo,sub,cont,n){
 }
 FC_PAG.habilidades=f=>{
   const c=CID(f.classe), r=RID(f.raca), d=fx(f), u=unicaGarante(f), ui=u?d.hab.indexOf(u):-1;
-  const minhas=(d.hab||[]).map((h,i)=>[h,i]).filter(([h])=>h&&!h.unica);
+  const minhas=(d.hab||[]).map((h,i)=>[h,i]).filter(([h])=>h&&!h.unica&&!h.base);
   const eq=equipados(f);
   const armas=eq.filter(([k,it])=>(it.cat==="arma"||it.cat==="catalisador")&&(it.habs||[]).some(h=>h&&h.n));
   const outros=eq.filter(([k,it])=>it.cat!=="arma"&&it.cat!=="catalisador"&&(it.habs||[]).some(h=>h&&h.n));
@@ -17207,13 +17344,41 @@ FC_PAG.habilidades=f=>{
     :`<button type="button" class="hbVazio" data-itv="hab:-1"><b>+ criar a primeira</b><span>tem modelos prontos: golpe, rajada, magia, cura, escudo, buff, stun…</span></button>`,minhas.length)}
   ${hbSecao("armas","das armas","vem com a arma equipada · o nível do item libera as travadas",armas.length?armas.map(([k,it])=>deItem(k,it)).join(""):`<p class="vazio">Nenhuma arma equipada tem habilidade.</p>`,nArmas)}
   ${hbSecao("itens","dos itens","armadura e acessórios equipados",outros.length?outros.map(([k,it])=>deItem(k,it)).join(""):`<p class="vazio">Nenhum item equipado tem habilidade.</p>`,nItens)}
-  ${hbSecao("classe","da classe e da raça","",`<div class="hbGrade">
-      ${(CT.hab||[]).map(([tp,n,x])=>hbCx(f,{n,tipo:tp.toLowerCase(),ds:x,cat:/passiva/i.test(tp)?"passiva":"buff"},{sobre:"classe · "+c.n,semNivel:true,acoes:false,cor:"#8fdcff",ico:"✮"})).join("")}
-      ${RT.hab?hbCx(f,{n:"Racial · "+r.n,tipo:"passiva",ds:RT.hab,cat:"passiva"},{sobre:"raça",semNivel:true,acoes:false,cor:r.ac||"#c792ea",ico:"❖"}):""}</div>
+  ${hbSecao("classe","da classe e da raça","a regra fica igual pra todo mundo · o nível e o que você acrescenta são da sua ficha",`<div class="hbGrade">
+      ${(CT.hab||[]).map(([tp,n,x],j)=>hbBaseCx(f,"cls:"+c.id+":"+j,{n,tipo:tp.toLowerCase(),orig:x,cat:/passiva/i.test(tp)?"passiva":"buff"},{sobre:"classe · "+c.n,cor:"#8fdcff",ico:"✮"})).join("")}
+      ${RT.hab?hbBaseCx(f,"raca:"+r.id,{n:"Racial · "+r.n,tipo:"passiva",orig:RT.hab,cat:"passiva"},{sobre:r.id==="maliss"?"raça · o nível é o dos olhos":"raça",cor:r.ac||"#c792ea",ico:"❖"}):""}</div>
     <div class="hbLinhas"><span><b>traço</b> ${esc(c.dado)}</span><span><b>pontos</b> +${c.pts} iniciais em ${esc(c.em)}</span><span><b>proficiência</b> ${c.prof} uma vez, na criação, pra perks de ${esc(c.pkEm||c.em)}</span></div>`)}`;
 };
+/* habilidade de classe/raça: a regra é fixa, mas cada ficha guarda o nível, os níveis escritos e o que acrescentou */
+function hbBaseDe(f,key){return (fx(f).hab||[]).find(h=>h&&h.base===key)||null}
+function hbBaseGarante(f,key,mod){const d=fx(f);d.hab=d.hab||[];let h=hbBaseDe(f,key);
+  if(!h){h={base:key,n:mod.n,tipo:mod.tipo,cat:mod.cat,orig:mod.orig,ds:"",nv:1,nvs:[],jogo:"não",usaSkill:false};d.hab.push(h)}
+  h.orig=mod.orig; if(key==="raca:maliss")h.nv=Math.max(1,+d.olhos||1);
+  return h}
+function hbBaseCx(f,key,mod,o){
+  const d=fx(f), ov=hbBaseDe(f,key);
+  const h=Object.assign({},mod,ov||{},{n:mod.n,orig:mod.orig});
+  if(key==="raca:maliss")h.nv=Math.max(1,+d.olhos||1);
+  h.ds=mod.orig+(ov&&ov.ds?"\n\n"+ov.ds:"");
+  const mexeu=ov&&(ov.ds||(ov.nvs||[]).some(x=>x&&x.ef)||(ov.efs||[]).length||+ov.nv>1);
+  return hbCx(f,h,Object.assign({},o,{semUso:true,nvAttr:`data-hbbnv="${esc(key)}" data-v`,
+    acoes:`<button type="button" class="hbBt" data-hbbase="${esc(key)}">${mexeu?"editar":"acrescentar"}</button>`}));
+}
+/* o modelo de cada carta de classe/raça, pra criar a entrada quando alguém mexe */
+function hbBaseMod(f,key){
+  const c=CID(f.classe), r=RID(f.raca);
+  if(key.startsWith("raca:")){const RT=RACA_TXT[r.id]||{};return {n:"Racial · "+r.n,tipo:"passiva",orig:RT.hab||"",cat:"passiva"}}
+  const j=+key.split(":")[2], x=((CLASSE_TXT[c.id]||{}).hab||[])[j]; if(!x)return null;
+  return {n:x[1],tipo:x[0].toLowerCase(),orig:x[2],cat:/passiva/i.test(x[0])?"passiva":"buff"};
+}
 document.addEventListener("click",e=>{
   const t=e.target; if(!t.closest||!S.ficha)return; const f=S.ficha, d=fx(f);
+  const hb=t.closest("[data-hbbase]"); if(hb){const mod=hbBaseMod(f,hb.dataset.hbbase);if(!mod)return;const h=hbBaseGarante(f,hb.dataset.hbbase,mod);SFX.abre();itAbre("hab",d.hab.indexOf(h));return}
+  const bn=t.closest("[data-hbbnv]"); if(bn&&ADM()){const key=bn.dataset.hbbnv, mod=hbBaseMod(f,key);if(!mod)return;const h=hbBaseGarante(f,key,mod),v=+bn.dataset.v;
+    h.nv=Math.max(1,Math.round(+h.nv||1)+v);if(key==="raca:maliss")d.olhos=h.nv;
+    if(v>0){h.nvs=Array.isArray(h.nvs)?h.nvs:[];while(h.nvs.length<h.nv)h.nvs.push({n:"Nível "+RN(h.nvs.length+1),ef:""});
+      d.ganhos=d.ganhos||[];d.ganhos.unshift({at:Date.now(),visto:false,id:"g"+Date.now().toString(36),tipo:"outro",txt:(key==="raca:maliss"?"olhos do Maliss":h.n)+" subiu pro nível "+RN(h.nv),motivo:"habilidade de "+(key.startsWith("raca")?"raça":"classe")});SFX.nivel()}else SFX.desce();
+    fichaSalva(f);fcPinta();return}
   const fl=t.closest("[data-hbf]"); if(fl){HB_F=fl.dataset.hbf;SFX.abre();fcPinta();return}
   const us=t.closest("[data-hbusa]"); if(us){AR.acao={k:"hab",i:+us.dataset.hbusa};fcAba="batalha";SFX.abre();fcPinta(true);try{abaNaVista()}catch(x){}return}
   const loga=(txt,mot)=>{d.ganhos=d.ganhos||[];d.ganhos.unshift({at:Date.now(),visto:false,id:"g"+Date.now().toString(36)+Math.random().toString(36).slice(2,4),tipo:"outro",txt,motivo:mot})};
@@ -17294,6 +17459,12 @@ document.addEventListener("click",e=>{
     if(!ADM())return `<p class="janC itNota">nível ${v} de 3 · quem sobe é o mestre</p>`;
     return `<label class="janC"><span>nível da única</span><select data-itc="nv" data-num="1">${[1,2,3].map(n=>`<option value="${n}" ${v===n?"selected":""}>${RN(n)}</option>`).join("")}</select></label>`}
   if(p==="tipo"&&itJan&&itJan.molde==="hab"&&o.unica)return `<p class="janC itNota">tipo: única</p>`;
+  if(itJan&&itJan.molde==="hab"&&o.base){
+    if(p==="n"||p==="tipo")return `<p class="janC itNota">${p==="n"?"<b>"+esc(o.n)+"</b> · habilidade de "+(o.base.startsWith("raca")?"raça":"classe"):"tipo: "+esc(o.tipo)}</p>`;
+    if(p==="ds")return `<div class="janC larga hbOrig"><span>a regra (igual pra todo mundo)</span><p>${esc(o.orig||"")}</p></div>
+      <label class="janC larga"><span>o que você acrescenta</span><textarea data-itc="ds" rows="4" placeholder="variação, como você usa, o que o mestre liberou...">${esc(o.ds||"")}</textarea></label>`;
+    if(p==="jogo"||p==="st")return "";
+  }
   return _ic.apply(this,arguments);
 }}
 /* mochila com total de peso e valor */
@@ -17326,7 +17497,7 @@ itPinta=function(){
   if(itJan.aba==null||itJan.aba>=secs.length)itJan.aba=(molde==="hab"&&obj.unica)?Math.max(0,secs.findIndex(s=>/níveis/.test(s.t))):0;
   const A=itJan.aba, sec=secs[A]||secs[0];
   const slotsOk=molde==="item"?Object.keys(SLOTS).filter(s=>SLOTS[s][1]===obj.cat):[];
-  const novo=i<0&&!obj.n, mods=molde==="hab"&&!obj.unica?HAB_MODELOS:molde==="item"?IT_MODELOS:null;
+  const novo=i<0&&!obj.n, mods=molde==="hab"&&!obj.unica&&!obj.base?HAB_MODELOS:molde==="item"?IT_MODELOS:null;
   $("#fcJan").innerHTML=`<div class="janCaixa itCaixa ed2 m-${molde}" role="dialog" aria-modal="true" aria-label="${esc(tit)}">
     <div class="janCab edCab"><span class="edIco">${ico}</span><div class="edTit"><span class="et">${esc(tit)}${novo?" · nova":""}</span><b>${esc(obj.n||"sem nome")}</b></div>
       ${molde==="item"?`<span class="itSelo ${obj.ok?"ok":"pend"}">${obj.ok?"✓ aprovado":"aguardando o mestre"}</span>`:""}
@@ -17360,7 +17531,7 @@ itPinta=function(){
       ${!String(obj.n||"").trim()?`<small class="edAviso">dá um nome antes de guardar</small>`:""}
       ${slotsOk.length&&onde==="itens"&&i>=0?`<select id="itSlot">${slotsOk.map(s=>`<option value="${s}">${esc(SLOTS[s][0])}</option>`).join("")}</select><button type="button" class="sysBt s" data-itequipa="1">equipar</button>`:""}
       ${onde==="eq"&&obj.n?`<button type="button" class="sysBt s" data-itguarda="1">tirar e guardar na mochila</button>`:""}
-      ${(onde==="eq"&&obj.n)||i>=0?`<button type="button" class="sysBt s r" data-itapaga="1">apagar</button>`:""}
+      ${(onde==="eq"&&obj.n)||i>=0?`<button type="button" class="sysBt s r" data-itapaga="1">${obj.base?"zerar o que acrescentei":"apagar"}</button>`:""}
       ${molde==="item"&&obj.cat==="magia"&&onde!=="loja"?`<button type="button" class="sysBt s" data-itmagia="1">mover pra habilidades</button>`:""}
       ${molde==="item"&&ADM()?`<button type="button" class="sysBt s" data-itaprova="1">${obj.ok?"tirar aprovação":"aprovar"}</button>`:""}
       <button type="button" class="sysBt" data-itsalva="1">guardar</button>
@@ -17376,7 +17547,7 @@ itRepinta=function(){
 /* escolhas curtas viram botões */
 {const _ic=itCampo;itCampo=function(c,o){
   const [p,rot,tp,ops,cond]=c;
-  if(tp==="sel"&&!(itJan&&itJan.molde==="hab"&&o.unica&&(p==="tipo"||p==="nv"))&&!p.includes(".")&&Array.isArray(ops)&&ops.length>=2&&ops.length<=7&&ops.every(([,b])=>String(b).length<=26)&&(!cond||cond(o))){
+  if(tp==="sel"&&!(itJan&&itJan.molde==="hab"&&(o.unica||o.base)&&(p==="tipo"||p==="nv"||p==="jogo"))&&!p.includes(".")&&Array.isArray(ops)&&ops.length>=2&&ops.length<=7&&ops.every(([,b])=>String(b).length<=26)&&(!cond||cond(o))){
     const v=String(o[p]==null?"":o[p]), tem=ops.some(([a])=>String(a)===v);
     return `<div class="janC edSel ${ops.length>4?"larga":""}"><span>${esc(rot)}</span><div class="edChips" role="radiogroup" aria-label="${esc(rot)}">${ops.map(([a,b],k)=>{const on=String(a)===v||(!tem&&k===0&&v==="");
       return `<button type="button" class="edChip ${on?"on":""}" role="radio" aria-checked="${on}" data-itch="${esc(p)}" data-v="${esc(String(a))}">${esc(b)}</button>`}).join("")}</div></div>`}
@@ -17552,6 +17723,128 @@ let FX_NUMS={};
       if(FX_NUMS[k]!==undefined&&FX_NUMS[k]!==v){el.classList.remove("fxMuda");void el.offsetWidth;el.classList.add("fxMuda")}});
     if(Object.keys(novo).length)FX_NUMS=novo}catch(e){}
   return r}}
+
+/* ===== jornal-up.js: O ARAUTO refeito (página de jornal de verdade, imagens que não quebram, leitura e banca) ===== */
+let jnLer="";   /* id da matéria aberta inteira ("" = página da editoria) */
+const jnFoto=(src,pos,leg,cl,alt)=>src?`<figure class="jn2Foto ${cl||""}"><button type="button" class="jn2FotoB" data-jnluz="${esc(src)}" data-leg="${esc(leg||"")}" aria-label="ampliar a imagem">
+  <img src="${esc(src)}" alt="${esc(alt||leg||"")}" loading="lazy" decoding="async" style="object-position:${esc(pos||"center")}" onerror="this.closest('figure').classList.add('quebrou')"></button>
+  ${leg?`<figcaption>${esc(leg)}</figcaption>`:""}</figure>`:"";
+const jnParas=t=>String(t||"").split(/\n+/).map(p=>p.trim()).filter(Boolean);
+const jnResumo=(t,n)=>{const s=jnParas(t).join(" ");return s.length>n?s.slice(0,n).replace(/\s+\S*$/,"")+"…":s};
+function jnTempoIco(t){t=String(t||"").toLowerCase();return /tempest|raio|trov/.test(t)?"⛈":/chuv|garoa/.test(t)?"☂":/nev|frio|gel/.test(t)?"❄":/nubl|nuve|cinz/.test(t)?"☁":/névoa|nevoa|bruma/.test(t)?"≋":/sol|quente|calor|limp/.test(t)?"☀":"✦"}
+jnPagina=function(){
+  const eds=jnEdicoes(), E=eds.find(e=>+e.n===+jnEd), ed=JN_ED[jnAba]||JN_ED.capa, capa=jnAba==="capa";
+  const mats=jnMaterias(jnEd,capa?null:jnAba).filter(m=>capa?(!m.editoria||m.editoria==="capa"||m.destaque):true);
+  const lida=jnLer&&(nvPega("materias")||{})[jnLer];
+  const mast=`<header class="jn2Mast">
+      <div class="jn2MastTopo"><span>edição nº ${jnEd}</span><span>${esc(E&&E.data||"sem data")}</span><span>capa Ƶ2</span></div>
+      <h1><span>O</span> ARAUTO</h1>
+      <p class="jn2Lema">diário do mundo · impresso nos treze territórios</p>
+    </header>`;
+  if(lida)return mast+jnLeitura(lida,E);
+  const mestre=`<div class="jn2Adm">${E?admBt("jnEdita","editar edição"):admBt("jnNova","criar a edição nº "+jnEd)}${E?admBt("jnMat","+ matéria em "+ed[0]):""}</div>`;
+  /* destaque: na capa é a manchete da edição; nas editorias é a primeira matéria */
+  let destaque="", resto=mats;
+  if(capa&&E&&E.manchete){
+    destaque=`<article class="jn2Man">
+      <span class="jn2Chapeu">manchete</span>
+      <h2>${esc(E.manchete)}</h2>
+      ${E.fina?`<p class="jn2Fina">${esc(E.fina)}</p>`:""}
+      ${jnFoto(E.img,E.imgPos,E.imgLeg,"grande",E.manchete)}
+      ${E.texto?`<div class="jn2Texto cols">${jnParas(E.texto).map((p,i)=>`<p${i?"":` class="cap"`}>${esc(p)}</p>`).join("")}</div>`:""}
+    </article>`;
+  }else if(mats.length){const m=mats[0];resto=mats.slice(1);
+    destaque=`<article class="jn2Man">
+      <span class="jn2Chapeu">${esc(capa?"manchete":ed[0])}</span>
+      <h2><button type="button" data-jnler="${esc(m._id)}">${esc(m.t||"sem título")}</button></h2>
+      ${m.fina?`<p class="jn2Fina">${esc(m.fina)}</p>`:""}
+      ${jnFoto(m.img,m.imgPos,m.imgLeg,"grande",m.t)}
+      <div class="jn2Texto cols">${jnParas(m.txt).slice(0,4).map((p,i)=>`<p${i?"":` class="cap"`}>${esc(p)}</p>`).join("")}</div>
+      ${jnParas(m.txt).length>4?`<button type="button" class="jn2Mais" data-jnler="${esc(m._id)}">continua →</button>`:""}
+      ${admBt("jnMatEdita","editar matéria",`data-id="${esc(m._id)}"`)}
+    </article>`}
+  else destaque=`<article class="jn2Man vazio"><span class="jn2Chapeu">${capa?"manchete":esc(ed[0])}</span>
+      <h2>sem matéria publicada</h2><p class="jn2Fina">${esc(ed[1])}. A tinta está esperando o mestre.</p>
+      <div class="jn2Fantasma">${[0,1,2].map(()=>`<div>${Array.from({length:8},(_,k)=>`<i style="--w:${60+(k*23%38)}%"></i>`).join("")}</div>`).join("")}</div></article>`;
+  const cartoes=resto.map((m,i)=>`<article class="jn2Mat ${m.img?"comFoto":""}" style="--i:${i}">
+      ${m.img?jnFoto(m.img,m.imgPos,"","",m.t):""}
+      <div class="jn2MatTx">${!capa||!m.editoria?"":`<span class="jn2Ed">${esc((JN_ED[m.editoria]||[""])[0])}</span>`}
+        <h3><button type="button" data-jnler="${esc(m._id)}">${esc(m.t||"sem título")}</button></h3>
+        ${m.fina?`<p class="jn2Fina sm">${esc(m.fina)}</p>`:""}
+        <p class="jn2Res">${esc(jnResumo(m.txt,190))}</p>
+        <div class="jn2MatPe">${m.autor?`<span>por ${esc(m.autor)}</span>`:""}<button type="button" class="jn2Mais" data-jnler="${esc(m._id)}">ler →</button>
+          ${admBt("jnMatEdita","editar",`data-id="${esc(m._id)}"`)}</div></div>
+    </article>`).join("");
+  /* na capa também aparecem as chamadas das outras editorias */
+  const chamadas=capa?Object.keys(JN_ED).filter(k=>k!=="capa").map(k=>{const L=jnMaterias(jnEd,k);if(!L.length)return "";
+    return `<div class="jn2Cham"><b>${esc(JN_ED[k][0])}</b>${L.slice(0,3).map(m=>`<button type="button" data-jnler="${esc(m._id)}">${esc(m.t||"")}</button>`).join("")}</div>`}).join(""):"";
+  return mast+mestre+`<div class="jn2Grade">
+      <div class="jn2Principal">${destaque}${cartoes?`<div class="jn2Mats">${cartoes}</div>`:""}${chamadas?`<div class="jn2Chams">${chamadas}</div>`:""}</div>
+      ${jnLado(E)}
+    </div>
+    <footer class="jn2Pe"><span>O ARAUTO · edição nº ${jnEd}</span><span>${E?"impresso e distribuído":"as matérias entram quando o mestre publicar"}</span></footer>`;
+};
+function jnLado(E){
+  return `<aside class="jn2Lado">
+    <div class="jn2Box"><b>mais lidas</b>
+      ${E&&E.lidas&&E.lidas.length?`<ol>${E.lidas.map((t,i)=>`<li><span>${i+1}</span><em>${esc(t)}</em></li>`).join("")}</ol>`:`<p class="jn2Nada">sem ranking nesta edição</p>`}</div>
+    <div class="jn2Box clas"><b>classificados</b>
+      ${E&&E.clas&&E.clas.length?`<div class="jn2Clas">${E.clas.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:`<p class="jn2Nada">nenhum anúncio</p>`}</div>
+    <div class="jn2Box tempo"><b>o tempo</b><div class="jn2Tempo"><i>${jnTempoIco(E&&E.tempo)}</i><span>${esc(E&&E.tempo||"sem boletim")}</span></div></div>
+  </aside>`;
+}
+function jnLeitura(m,E){
+  const ps=jnParas(m.txt);
+  return `<article class="jn2Ler">
+    <button type="button" class="jn2Volta" data-jnvolta="1">← voltar pra ${esc((JN_ED[m.editoria]||JN_ED.capa)[0])}</button>
+    <span class="jn2Chapeu">${esc((JN_ED[m.editoria]||JN_ED.capa)[0])}</span>
+    <h2>${esc(m.t||"sem título")}</h2>
+    ${m.fina?`<p class="jn2Fina">${esc(m.fina)}</p>`:""}
+    <div class="jn2Assina">${m.autor?`<span>por <b>${esc(m.autor)}</b></span>`:""}<span>edição nº ${+m.ed||jnEd}${E&&E.data?" · "+esc(E.data):""}</span><span>${Math.max(1,Math.round(ps.join(" ").split(/\s+/).length/200))} min de leitura</span></div>
+    ${jnFoto(m.img,m.imgPos,m.imgLeg,"grande",m.t)}
+    <div class="jn2Texto ler">${ps.map((p,i)=>`<p${i?"":` class="cap"`}>${esc(p)}</p>`).join("")||"<p>…</p>"}</div>
+    <div class="jn2LerPe">${admBt("jnMatEdita","editar matéria",`data-id="${esc(m._id||jnLer)}"`)}<button type="button" class="jn2Volta" data-jnvolta="1">← voltar</button></div>
+  </article>`;
+}
+jnBanca=function(){
+  const eds=jnEdicoes();
+  return `<header class="jn2Mast mini"><h1><span>O</span> ARAUTO</h1><p class="jn2Lema">a banca · ${eds.length?eds.length+(eds.length===1?" edição impressa":" edições impressas"):"nenhuma edição ainda"}</p></header>
+    <div class="jn2Adm">${admBt("jnNova","+ nova edição")}</div>
+    <div class="jn2Banca">${eds.map((e,i)=>{const nm=jnMaterias(e.n).length;
+      return `<button type="button" class="jn2Papel ${+e.n===+jnEd?"atual":""}" data-jned="${+e.n}" style="--r:${((i*37)%5-2)*.6}deg">
+        <span class="jn2PTopo"><span>nº ${+e.n}</span><span>${esc(e.data||"")}</span></span>
+        <b class="jn2PNome">O ARAUTO</b>
+        ${e.img?`<span class="jn2PFoto"><img src="${esc(e.img)}" alt="" loading="lazy" style="object-position:${esc(e.imgPos||"center")}" onerror="this.parentNode.classList.add('quebrou')"></span>`:`<span class="jn2PFoto vazio"></span>`}
+        <span class="jn2PMan">${esc(e.manchete||"sem manchete")}</span>
+        <span class="jn2PPe">${i===0?"na banca":"arquivada"} · ${nm} matéria${nm===1?"":"s"}</span>
+      </button>`}).join("")||`<p class="jn2Nada">Quando o mestre imprimir a primeira edição, ela aparece aqui.</p>`}</div>`;
+};
+/* campos novos: legenda, enquadramento, autor e destaque na capa */
+(function(){
+  const POS=["imgPos","enquadramento da imagem","sel",[["center","centro"],["top","topo"],["bottom","baixo"],["left","esquerda"],["right","direita"]]];
+  const add=(L,depois,novos)=>{const i=L.findIndex(c=>c[0]===depois);if(i>=0)L.splice(i+1,0,...novos)};
+  if(!JN_CAMPOS.some(c=>c[0]==="imgLeg"))add(JN_CAMPOS,"img",[["imgLeg","legenda da imagem","txt",{larga:1}],POS]);
+  if(!MAT_CAMPOS.some(c=>c[0]==="imgLeg")){add(MAT_CAMPOS,"img",[["imgLeg","legenda da imagem","txt",{larga:1}],POS]);
+    add(MAT_CAMPOS,"fina",[["autor","assinado por","txt"]]);MAT_CAMPOS.push(["destaque","aparece também na capa","chk"])}
+})();
+/* cliques */
+document.addEventListener("click",e=>{
+  const t=e.target; if(!t.closest)return;
+  const l=t.closest("[data-jnler]"); if(l){jnLer=l.dataset.jnler;try{SFX.abre()}catch(x){}jnRepintaTopo();return}
+  if(t.closest("[data-jnvolta]")){jnLer="";try{SFX.fecha()}catch(x){}jnRepintaTopo();return}
+  const a=t.closest("[data-jnaba]"); if(a&&t.closest("#jnCorpo")){jnAba=a.dataset.jnaba;jnLer="";try{SFX.abre()}catch(x){}muRepinta();return}
+  const z=t.closest("[data-jnluz]"); if(z){jnLuz(z.dataset.jnluz,z.dataset.leg);return}
+  if(t.closest("#jnLuz")){const L=$("#jnLuz");if(L){L.classList.add("sai");setTimeout(()=>L.remove(),220)}return}
+},true);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-jnaba]");if(b&&!b.closest("#jnCorpo"))jnLer=""},true);
+function jnRepintaTopo(){const c=$("#jnCorpo");if(!c){muRepinta();return}c.innerHTML=jnConteudo();const s=c.closest(".siteCorpo")||c;s.scrollTop=0;try{c.scrollIntoView({block:"start"})}catch(x){}}
+function jnLuz(src,leg){
+  let L=$("#jnLuz"); if(L)L.remove();
+  L=document.createElement("div"); L.id="jnLuz"; L.setAttribute("role","dialog"); L.setAttribute("aria-label","imagem ampliada");
+  L.innerHTML=`<figure><img src="${esc(src)}" alt="${esc(leg||"")}">${leg?`<figcaption>${esc(leg)}</figcaption>`:""}</figure><button type="button" aria-label="fechar">✕</button>`;
+  document.body.appendChild(L); try{SFX.abre()}catch(x){}
+}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#jnLuz")){e.stopPropagation();$("#jnLuz").remove()}},true);
 
 /* ===== terminal.disk: o terminal com a cara de cada ficha ===== */
 const TC_FUNDOS=[
