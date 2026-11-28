@@ -1,24 +1,24 @@
-# API//CULTURA · versão Netlify
+# KON//FUSÃO
 
-- `public/` — o site (index.html, imagens, vídeos, sons)
-- `public/nuvem-netlify.js` — liga o site ao banco do Netlify (faz o papel do banco do Claude)
-- `netlify/functions/nv.mjs` — a API que guarda tudo no Netlify Blobs
-- `package.json` / `netlify.toml` — configuração
+RPG de Naruto (clãs, classes, Chaos) mesclado com a escala do API//CULTURA. Site de uma página só, com ficha, arena, mesa tática e o Palco (arena cinematográfica).
 
-## Como subir (pelo GitHub, igual antes)
-1. No repositório, apague tudo que tem lá.
-2. Add file → Upload files → arraste TODO o conteúdo desta pasta (`public`, `netlify`, `package.json`, `netlify.toml`, este README).
-3. Commit. O Netlify publica sozinho.
+## Páginas
+- `index.html`: o site principal (já minificado, é o que o Netlify serve)
+- `mesa-livre.html`: Mesa Tática avulsa (serve pra outros RPGs)
+- `palco.html`: protótipo do Palco, a arena em cenas ligadas por distância
+- `assets/`: imagens, músicas, vídeos e sons
+- `netlify/functions/`: `arena.mjs` e `dados.mjs` (sincronização online via Netlify Blobs)
 
-Arrastar a pasta direto no Netlify Drop NÃO serve: lá a função não roda e o site fica só local.
+## Deploy no Netlify
+Conecte este repositório no Netlify. Não precisa de comando de build: o `netlify.toml` já publica a raiz (`publish = "."`) e as functions.
 
-## O que fica compartilhado
-Fichas, ZYX, Ao-Connect, chat, figurinhas, reinos, calendário, procurados, timeline, perfis, lixeira:
-todo mundo com o link vê o mesmo. Atualiza sozinho a cada ~4 s (com a aba aberta).
-Dados em Netlify → teu projeto → Blobs → stores `mesa-apicultura` e `arquivos-apicultura`.
+## Editar o site
+O código-fonte fica em `fonte/`. Depois de mexer:
 
-## Diferenças pro link do Claude
-- Começa vazio: o que foi criado no artifact do Claude não vem junto.
-- "Digitando..." e ligação no chat não funcionam (as mensagens funcionam).
-- Imagem/vídeo enviado: até ~5,8 MB por arquivo.
-- Admin continua sendo `zarakiadmin` em Extras.
+```
+cd fonte
+npm install
+python3 build.py
+```
+
+Isso regenera `index.html`, `mesa-livre.html` e `palco.html` na raiz. Faça o commit dos arquivos gerados também, porque o Netlify serve o que está na raiz.

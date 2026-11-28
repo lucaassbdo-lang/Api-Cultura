@@ -1,59 +1,64 @@
-// Backup da mesa (só o mestre)
-// GET  /api/mestre/mesa            → contas com o resumo do 2d20 de cada uma
-// GET  /api/mestre/backup          → tudo: fichas, lixeira, contas (sem senha), parties, guildas, hall, lugares, rolagens
-// POST /api/mestre/restaurar {fichas:[...], hall?, lugares?}  → grava de volta
+// Porta do mestre no servidor.
+// POST /api/mestre {acao:"entra", senha}      -> confere a senha e guarda o aparelho; devolve {chave}
+// POST /api/mestre {acao:"confere", chave}    -> o aparelho ainda é do mestre? (atualiza IP e último acesso)
+// POST /api/mestre {acao:"lista", chave}      -> aparelhos guardados (IP, navegador, datas)
+// POST /api/mestre {acao:"tira", chave, id}   -> tira um aparelho da lista
 import { getStore } from "@netlify/blobs";
-import { social, contas, json, quem, pub, ehMestre, listaJSON } from "../lib/auth.mjs";
-import { rolStore } from "../lib/trava.mjs";
+import { randomBytes } from "node:crypto";
+import { selar, PORTA_SELO, hashChave, lerAparelhos, ipDe } from "../lib/mestre.mjs";
 
-const fichasSt = () => getStore({ name: "fichas-mounteria", consistency: "strong" });
-const lugaresSt = () => getStore({ name: "lugares-mounteria", consistency: "strong" });
-const okId = (id) => typeof id === "string" && /^[a-z0-9]{4,24}$/.test(id);
+const json = (o, status = 200) => Response.json(o, { status, headers: { "cache-control": "no-store" } });
+const MAX_TENTATIVAS = 8;
+const JANELA = 15 * 60 * 1000;
 
-export default async (req) => {
-  const acao = new URL(req.url).pathname.replace(/^\/api\/mestre\/?/, "").split("/")[0];
-  try {
-    const eu = await quem(req);
-    if (!ehMestre(eu)) return json({ erro: "Só o mestre." }, 403);
-    if (req.method === "GET" && acao === "backup") {
-      const fs = fichasSt(), so = social();
-      const [fichas, lixeira, cs, parties, guildas, lugares, rolPc, rolConta] = await Promise.all([
-        listaJSON(fs, "f/"), listaJSON(fs, "t/"), listaJSON(contas(), "c/"), listaJSON(so, "p/"), listaJSON(so, "g/"), listaJSON(lugaresSt(), ""), listaJSON(rolStore(), "pc/"), listaJSON(rolStore(), "conta/")]);
-      const hall = { locais: await so.get("hall/locais", { type: "json" }), mural: await so.get("hall/mural", { type: "json" }) };
-      const caderno = (await so.get("caderno/itens", { type: "json" })) || [];
-      const mapa = (await so.get("mapa/estado", { type: "json" })) || null;
-      return json({ versao: 1, feito: Date.now(), por: eu.nome, fichas, lixeira, contas: cs.map(pub), parties, guildas, hall, caderno, mapa, lugares, rolagens: { pcs: rolPc.length, contas: rolConta.length } });
+export default async (req, context) => {
+  if (req.method !== "POST") return new Response("Método não aceito", { status: 405 });
+  const store = getStore({ name: "konfusao", consistency: "strong" });
+  let b;
+  try { b = await req.json(); } catch { return json({ erro: "JSON inválido" }, 400); }
+  const ip = ipDe(req, context);
+  const nav = (req.headers.get("user-agent") || "").slice(0, 200);
+  const agora = Date.now();
+
+  if (b.acao === "entra") {
+    /* trava chute de senha: 8 erros em 15 minutos por IP */
+    const kt = "mestre:tentativas:" + ip;
+    let t = (await store.get(kt, { type: "json" })) || { n: 0, em: agora };
+    if (agora - t.em > JANELA) t = { n: 0, em: agora };
+    if (t.n >= MAX_TENTATIVAS) return json({ erro: "Muitas tentativas. Espere 15 minutos." }, 429);
+    if (typeof b.senha !== "string" || !b.senha || selar(b.senha) !== PORTA_SELO) {
+      t.n++;
+      await store.setJSON(kt, t);
+      return json({ erro: "O selo não reconhece essa voz." }, 403);
     }
-    if (req.method === "GET" && acao === "mesa") {
-      const cs = await listaJSON(contas(), "c/");
-      const rs = rolStore();
-      const resumo = (r) => { if (!r) return null; const tent = Array.isArray(r.tent) ? r.tent : Array.isArray(r.d) ? [r.d] : []; return { melhor: r.d && r.d.length ? Math.max(...r.d) : 0, usadas: tent.length }; };
-      const L = await Promise.all(cs.map(async (c) => { const r = (await rs.get("conta/" + c.id, { type: "json" })) || {}; return Object.assign(pub(c), { rol: { raca: resumo(r.raca), classe: resumo(r.classe) } }); }));
-      return json({ contas: L.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")) });
-    }
-    if (req.method === "POST" && acao === "restaurar") {
-      let b; try { b = await req.json(); } catch { return json({ erro: "json inválido" }, 400); }
-      const fs = fichasSt();
-      let n = 0;
-      for (const f of Array.isArray(b.fichas) ? b.fichas : []) {
-        if (!f || !okId(f.id)) continue;
-        f.upd = Date.now();
-        await fs.setJSON("f/" + f.id, f);
-        n++;
-      }
-      if (b.hall && b.hall.locais) await social().setJSON("hall/locais", b.hall.locais);
-      if (b.hall && b.hall.mural) await social().setJSON("hall/mural", b.hall.mural);
-      if (b.mapa && Array.isArray(b.mapa.sessoes)) await social().setJSON("mapa/estado", b.mapa);
-      if (Array.isArray(b.caderno)) {
-        await social().setJSON("caderno/itens", b.caderno);
-        await social().setJSON("hall/npcs", b.caderno.filter((x) => x && x.tipo === "npc" && x.pub).map((n) => ({ id: n.id, nome: n.titulo || "NPC", idade: n.idade || "", profissao: n.profissao || "", desc: n.texto || "", img: n.img || "", local: n.local || "" })));
-        await social().setJSON("hall/bichos", b.caderno.filter((x) => x && x.tipo === "bicho" && x.pub).map((n) => ({ id: n.id, nome: n.titulo || "Bicho", rank: n.rank || "", local: n.local || "", desc: n.texto || "", img: n.img || "" })));
-      }
-      return json({ ok: true, fichas: n });
-    }
-    return json({ erro: "rota" }, 404);
-  } catch (e) {
-    return json({ erro: "falha no servidor", detalhe: String((e && e.message) || e) }, 500);
+    const chave = randomBytes(24).toString("base64url");
+    const L = await lerAparelhos(store);
+    L.push({ id: randomBytes(5).toString("hex"), h: hashChave(chave), ip, ipUlt: ip, nav, em: agora, ult: agora });
+    while (L.length > 20) L.shift();
+    await store.setJSON("mestre:aparelhos", L);
+    return json({ ok: true, chave });
   }
+
+  const L = await lerAparelhos(store);
+  const eu = typeof b.chave === "string" ? L.find((a) => a.h === hashChave(b.chave)) : null;
+  if (!eu) return json({ erro: "Este aparelho não está na lista do mestre." }, 403);
+
+  if (b.acao === "confere") {
+    eu.ult = agora;
+    eu.ipUlt = ip;
+    eu.nav = nav || eu.nav;
+    await store.setJSON("mestre:aparelhos", L);
+    return json({ ok: true, id: eu.id });
+  }
+  if (b.acao === "lista") {
+    return json({ ok: true, eu: eu.id, aparelhos: L.map(({ h, ...a }) => a) });
+  }
+  if (b.acao === "tira") {
+    const N = L.filter((a) => a.id !== (b.id || eu.id));
+    await store.setJSON("mestre:aparelhos", N);
+    return json({ ok: true });
+  }
+  return json({ erro: "ação inválida" }, 400);
 };
-export const config = { path: ["/api/mestre", "/api/mestre/*"] };
+
+export const config = { path: "/api/mestre" };

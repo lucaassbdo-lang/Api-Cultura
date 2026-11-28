@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KON//FUSÃO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@500;600;700&family=Shippori+Mincho:wght@500;700&family=Yuji+Syuku&display=swap">
+<style>/*CSS*/</style></head><body>
+<div id="portao" class="cena" role="button" tabindex="0" aria-label="Entrar"><div><b>混</b><span>CLIQUE PRA ENTRAR</span></div></div>
+
+<section id="titulo" class="cena" hidden>
+  <div class="tArte" aria-hidden="true"><img class="tPoster" src="assets/titulo.webp" alt=""><video id="tVid" muted playsinline preload="auto"></video>
+    <div class="tFx"><i class="aura"></i><i class="raio"></i><i class="wash"></i><i class="grao"></i><i class="barra cima"></i><i class="barra baixo"></i></div></div>
+  <p class="tLegenda" id="tLeg" aria-hidden="true" hidden></p>
+  <canvas id="ceu" aria-hidden="true"></canvas>
+  <div class="tPalco">
+    <svg class="logo" viewBox="0 -34 640 252" role="img" aria-label="KON//FUSÃO">
+      <defs><linearGradient id="lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff4df"/><stop offset="1" stop-color="#e3cfa6"/></linearGradient></defs>
+      <text class="lgKanji" x="318" y="156" text-anchor="middle" font-family="Shippori Mincho,serif" font-weight="700" font-size="196" fill="#d7263d" opacity=".46">混</text>
+      <text x="54" y="168" font-family="Anton,Impact,sans-serif" font-size="104" fill="url(#lg)" letter-spacing="2">KON</text>
+      <text x="348" y="168" font-family="Anton,Impact,sans-serif" font-size="104" fill="url(#lg)" letter-spacing="2">FUSÃO</text>
+      <image href="assets/kunai.png" x="-95" y="-17" width="190" height="34" transform="translate(282 118) rotate(134)"/>
+    </svg>
+    <div class="sub">Nem toda Vontade do Fogo aquece.</div>
+    <nav class="menu" aria-label="Menu principal">
+      <button class="mItem" data-ir="fichas"><img class="kn" src="assets/kunai.png" alt=""><i>続</i>Continuar<small id="mCont"></small></button>
+      <button class="mItem" data-ir="novo"><img class="kn" src="assets/kunai.png" alt=""><i>新</i>Novo ninja</button>
+      <button class="mItem" data-ir="compendio"><img class="kn" src="assets/kunai.png" alt=""><i>巻</i>Compêndio</button>
+      <button class="mItem" data-ir="cronica"><img class="kn" src="assets/kunai.png" alt=""><i>史</i>Crônica</button>
+      <button class="mItem" data-ir="mapa"><img class="kn" src="assets/kunai.png" alt=""><i>地</i>Mapa</button>
+      <button class="mItem" data-ir="arena"><img class="kn" src="assets/kunai.png" alt=""><i>闘</i>Arena</button>
+      <button class="mItem" data-ir="config"><img class="kn" src="assets/kunai.png" alt=""><i>設</i>Configurações</button>
+    </nav>
+  </div>
+  
+</section>
+
+<section id="fichas" class="cena" hidden>
+  <div class="topo"><button class="voltar" data-ir="titulo">← Menu</button><h1>Escolha seu <em>ninja</em></h1>
+    <div class="acoes"><button class="bt" id="btMinhas">Minhas fichas</button><button class="bt" id="btExport">Exportar</button><button class="bt" id="btImport">Importar</button></div></div>
+  <div class="wrap wide selWrap"><div class="vitrine" id="selVitrine"></div><div class="selLado"><p id="selVazio" style="color:var(--mut)">Nenhum ninja registrado ainda. As fichas ficam salvas neste navegador; use Exportar pra guardar ou levar pra outro lugar.</p><div class="elenco" id="selGrade"></div></div></div>
+</section>
+
+<section id="compendio" class="cena" hidden>
+  <div class="topo"><button class="voltar" data-ir="titulo">← Menu</button><h1 class="placa">Compêndio</h1><div class="acoes"><input class="busca" id="compBusca" type="search" placeholder="Buscar" aria-label="Buscar no compêndio"></div></div>
+  <div class="wrap"><div class="abas" id="compAbas"></div><div id="compCorpo"></div></div>
+</section>
+
+<section id="novo" class="cena" hidden>
+  <div class="topo"><button class="voltar" id="pCancel">← Cancelar</button><h1>Novo <em>ninja</em></h1></div>
+  <div class="wrap"><div class="trilha" id="trilha"></div><div class="passo" id="passo"></div>
+  <div class="navPasso"><span class="st" id="navSt"></span><button class="bt" id="pAnt">Voltar</button><button class="bt pri" id="pProx">Próximo</button></div></div>
+</section>
+
+<section id="ficha" class="cena" hidden>
+  <div class="fFundo" id="fFundo" aria-hidden="true"></div>
+  <div class="topo"><button class="voltar" data-ir="fichas">← Ninjas</button>
+    <div class="acoes"><button class="bt" id="fEditaM">✎ Editar</button><button class="bt" id="fCalc">∑ Calculadora</button><button class="bt" id="fExp">Exportar</button><button class="bt" id="fMorto">Caído / vivo</button><button class="bt red" id="fApaga">Apagar</button></div></div>
+  <div class="wrap"><div class="fCab" id="fichaCab"></div><div class="abas" id="fichaAbas"></div><div class="rolo" id="rolo"><div class="rFim" aria-hidden="true"></div><div class="rPapel"><div id="fichaCorpo"></div></div><div class="rVara" aria-hidden="true"><i></i></div></div></div>
+</section>
+
+<section id="arena" class="cena" hidden>
+  <div class="topo"><button class="voltar" data-ir="titulo">← Menu</button><h1>A<em>rena</em></h1><div class="acoes"><span class="arModo" id="arModo"></span><button class="bt" id="arQuemBt"><span id="arQuem">Entrar</span></button></div></div>
+  <div class="wrap wide" id="arCorpo"></div>
+</section>
+
+<section id="cronica" class="cena" hidden>
+  <div class="topo"><button class="voltar" data-ir="titulo">← Menu</button><h1>Crô<em>nica</em></h1><div class="acoes" id="crAcoes"></div></div>
+  <div class="wrap wide"><div class="abas" id="crTabs"></div><div id="crCorpo"></div></div>
+</section>
+
+<section id="mapa" class="cena" hidden>
+  <div class="topo"><button class="voltar" data-ir="titulo">← Menu</button><h1>Ma<em>pa</em></h1></div>
+  <div class="wrap wide"><div class="abas" id="mpAbas"></div><div id="mpCorpo"></div></div>
+</section>
+
+<section id="creditos" class="cena" hidden>
+  <div class="topo"><button class="voltar" data-ir="titulo">← Menu</button></div>
+  <div class="cdJanela" id="cdJanela"><div class="cdRolo" id="cdRolo"></div></div><i class="cdVeu a"></i><i class="cdVeu b"></i>
+</section>
+
+<section id="config" class="cena" hidden>
+  <div class="topo"><button class="voltar" data-ir="titulo">← Menu</button><h1>Configu<em>rações</em></h1></div>
+  <div class="wrap" style="max-width:640px"><div class="bloco"><h2>Som</h2>
+    <label style="display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700"><input type="checkbox" id="cfSom" style="width:22px;height:22px;accent-color:var(--ora)"> Efeitos sonoros</label>
+    <label style="display:grid;gap:6px;font-weight:700">Volume<input type="range" id="cfVol" min="0" max="1" step=".05" style="accent-color:var(--ora)"></label>
+    <p><button class="bt" id="cfTeste">Testar</button></p>
+    <label style="display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;margin-top:8px"><input type="checkbox" id="cfMus" style="width:22px;height:22px;accent-color:var(--ora)"> Música</label>
+    <label style="display:grid;gap:6px;font-weight:700">Volume da música<input type="range" id="cfVMus" min="0" max="1" step=".05" style="accent-color:var(--ora)"></label></div>
+    <div class="bloco"><h2>Tela</h2><label style="display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700"><input type="checkbox" id="cfIntro" style="width:22px;height:22px;accent-color:var(--ora)"> Cena da Academia ao criar ninja</label><label style="display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700"><input type="checkbox" id="cfCalmo" style="width:22px;height:22px;accent-color:var(--ora)"> Reduzir movimento (desliga o filme do menu, as cenas animadas e os efeitos)</label></div>
+    <div class="bloco" id="cfMestre"></div>
+    <div class="bloco" id="cfEspaco"></div>
+    <div class="bloco"><h2>Ajuda</h2><p>Atalhos: D abre o dado rápido · Esc volta uma tela · na ficha, 1 a 0 trocam de aba.</p><button class="bt" id="cfTuto">Ver o tutorial de novo</button></div>
+    <div class="bloco"><h2>Backup completo</h2><p>Fichas, crônica, mapa, arquivos, arena e o teu visual num texto só. Guarda num lugar seguro ou leva pra outro aparelho.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="bt pri" id="bkExp">Baixar backup</button><button class="bt" id="bkImp">Restaurar backup</button></div></div>
+    <div class="bloco"><h2>Onde ficam as fichas</h2><p>No site da mesa, cada ficha sobe sozinha pra nuvem uns segundos depois de mudar, e o que os outros mudam aparece aqui em até 10 segundos, sem recarregar. Se a conexão cair, a ficha fica salva neste aparelho e sobe quando voltar. Exportar e Importar continuam servindo de backup.</p></div></div>
+</section>
+<div id="cortina" aria-hidden="true"></div><div id="toast" role="status" aria-live="polite"></div>
+<script>/*JS*/</script>
+</body></html>

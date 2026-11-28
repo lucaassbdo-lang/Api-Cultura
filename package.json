@@ -1,8 +1,6 @@
 {
-  "name": "api-cultura",
+  "name": "konfusao",
   "private": true,
   "type": "module",
-  "dependencies": {
-    "@netlify/blobs": "^9.1.6"
-  }
+  "dependencies": { "@netlify/blobs": "^8.1.0" }
 }
